@@ -495,7 +495,7 @@ $head = page_head("Services", "One experienced partner. Your whole online world.
 $t1 = ticks("ticks", [
   ["Proxmox containers", "Your own managed Linux container, not a shared account"],
   ["NVMe storage", "Fast solid-state storage on every plan"],
-  ["Web, mail and DNS", "The native MixOS service stack in one place"],
+  ["Web, mail and DNS", "The MixViu service stack in one place"],
   ["Content management", "Publish and update pages without touching the server"],
   ["Managed for you", "Updates, SSL certificates, monitoring and daily backups"],
   ["Debian VMs", "Available for workloads that need a full virtual machine"]
@@ -542,7 +542,7 @@ ${head}
 <section class="section tight">
 <div class="wrap">
 <div class="feature" id="hosting" data-reveal>
-<div><span class="num">01 / Managed hosting</span><h2>A home for your website and email.</h2><p>Proxmox containers with NVMe storage and the native MixOS service stack. Web, mail, DNS and content management, maintained under expert supervision.</p><p>Managed Debian VMs are available for workloads that need them.</p><a class="more" href="/pricing/">Plans from $79/year ${ico.arrow}</a></div>
+<div><span class="num">01 / Managed hosting</span><h2>A home for your website and email.</h2><p>Proxmox containers with NVMe storage and the <a href="https://mixviu.ai" target="_blank" rel="noopener">MixViu</a> service stack. Web, mail, DNS and content management, maintained under expert supervision.</p><p>Managed Debian VMs are available for workloads that need them.</p><a class="more" href="/pricing/">Plans from $79/year ${ico.arrow}</a></div>
 ${t1}
 </div>
 <div class="feature" id="email" data-reveal>
