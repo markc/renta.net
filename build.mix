@@ -197,7 +197,7 @@ ${o.body}
 <div class="wordmark" aria-hidden="true">RentaNET</div>
 <div class="foot-base">
 <span>&copy; ${year} RentaNet. Australian owned and operated.</span>
-<span><a href="https://www.abr.business.gov.au/SearchByAbn.aspx?SearchText=69851855459" target="_blank" rel="noreferrer noopener">ABN 69 851 855 459</a></span>
+<span><a href="https://www.abr.business.gov.au/SearchByAbn.aspx?SearchText=69851855459" target="_blank" rel="noreferrer noopener">ABN 69 851 855 459</a> · Described for AI in <a href="/ai.txt">ai.txt</a> (<a href="https://aitxt.ing" target="_blank" rel="noopener">aitxt.ing</a>)</span>
 </div>
 </div>
 </footer>
