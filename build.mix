@@ -130,6 +130,7 @@ fn layout($o)
 <link rel="preload" href="/rn/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/rn/site.css?v=${vcss}">
 <link rel="icon" href="/favicon.ico">
+<link rel="prefetch" href="/ai.txt">
 <meta property="og:site_name" content="RentaNet">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${o.title}">
