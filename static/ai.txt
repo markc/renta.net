@@ -30,7 +30,7 @@ Privacy policy: https://spiderweb.com.au/privacy-policy/
 ## Managed hosting plans
 
 Managed Linux containers on Proxmox with NVMe storage and the MixViu
-service stack (https://mixviu.ai, formerly MixOS): web, mail, DNS and
+service stack (https://mixviu.ai): web, mail, DNS and
 content management in one place. Annual prices in AUD. RentaNet is not
 registered for GST, so prices include no GST.
 
