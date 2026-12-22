@@ -62,6 +62,15 @@
     }
   }
 
+  /* ---------- .fonts-ok: the display face has really loaded ----------
+     For drawings laid over type and measured from Manrope (the lead through
+     the 8 on About). Without this class they stay hidden and the type is plain. */
+  if (document.fonts && document.fonts.load) {
+    document.fonts.load('800 1em Manrope').then((faces) => {
+      if (faces.length) root.classList.add('fonts-ok');
+    }).catch(() => {});
+  }
+
   /* ---------- the day in AEST ----------
      AEST is UTC+10 all year, so no time zone database and no place name is
      needed. The wording stays within the published hours. */

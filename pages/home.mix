@@ -1,4 +1,10 @@
 -- / (home). Styles: assets/pages/home.css.
+--
+-- Ten sections, each with its own outline: the call, the ownership line, the
+-- directory, under the bonnet, the price chart, the hours sign, three steps,
+-- the DNS fork, three answers and the other end of the line.
+
+-- ------------------------------------------------------------ 1. the call
 
 -- The opening drawing: the receiver, its lead hanging in six narrowing
 -- coils, and the last turn running under the phone number (set in HTML over
@@ -12,16 +18,35 @@ fn home_call_art()
   $t0 = hs_bez($axis, 0)
   $t1 = hs_bez($axis, 1)
   $lead = "M" .. hs_n($c[0]) .. " " .. hs_n($c[1]) .. "C" .. hs_n($c[0] + $dir[0] * 28) .. " " .. hs_n($c[1] + $dir[1] * 28) .. " " .. hs_n($coil.sx - $t0.tx * 24) .. " " .. hs_n($coil.sy - $t0.ty * 24) .. " " .. hs_n($coil.sx) .. " " .. hs_n($coil.sy)
-  $tail = "C" .. hs_n($coil.ex + $t1.tx * 16) .. " " .. hs_n($coil.ey + $t1.ty * 16) .. " 144 592 172 592H566"
+  $tail = "M" .. hs_n($coil.ex) .. " " .. hs_n($coil.ey) .. "C" .. hs_n($coil.ex + $t1.tx * 16) .. " " .. hs_n($coil.ey + $t1.ty * 16) .. " 144 596 172 596H566"
   $h = "<svg class=\"call-svg\" viewBox=\"0 0 640 650\" aria-hidden=\"true\" focusable=\"false\">" .. hs_defs("call")
-  $h = $h .. cord_run($lead) .. $coil.svg .. cord_run("M" .. hs_n($coil.ex) .. " " .. hs_n($coil.ey) .. $tail)
-  $h = $h .. "<g class=\"call-points\"><path d=\"M566 592L594 566L612 598Z\"/><circle class=\"lt\" cx=\"594\" cy=\"566\" r=\"7\"/><circle class=\"lt\" cx=\"612\" cy=\"598\" r=\"7\"/><circle class=\"rd\" cx=\"566\" cy=\"592\" r=\"9\"/></g>"
+  $h = $h .. cord_run($lead) .. $coil.svg .. cord_run($tail)
+  $h = $h .. "<path class=\"call-glint\" pathLength=\"100\" d=\"" .. $tail .. "\"/>"
+  $h = $h .. "<g class=\"call-points\"><path d=\"M566 596L594 570L612 602Z\"/><circle class=\"dw-pt\" cx=\"594\" cy=\"570\" r=\"7\"/><circle class=\"dw-pt\" cx=\"612\" cy=\"602\" r=\"7\"/><circle class=\"dw-pt-red\" cx=\"566\" cy=\"596\" r=\"9\"/></g>"
   $h = $h .. "<g class=\"call-receiver\">" .. hs_place(hs_receiver("call"), $at) .. "</g>"
+  return $h .. "</svg>"
+end
+
+-- The same receiver for narrow screens: lying almost flat, the lead climbing
+-- in five coils to run under the number, which sits above the drawing.
+fn home_call_flat()
+  $at = {x: 384, y: 186, rot: -8, scale: 1}
+  $c = hs_at($hs_cord, $at)
+  $dir = hs_turn($hs_cord_dir, $at)
+  $axis = [70, 232, 62, 190, 78, 140, 70, 96]
+  $coil = cord_coil({axis: $axis, turns: 5, r0: 27, r1: 16, lean: 0.5})
+  $lead = "M" .. hs_n($c[0]) .. " " .. hs_n($c[1]) .. "C" .. hs_n($c[0] + $dir[0] * 44) .. " " .. hs_n($c[1] + $dir[1] * 44) .. " " .. hs_n($coil.sx) .. " " .. hs_n($coil.sy + 46) .. " " .. hs_n($coil.sx) .. " " .. hs_n($coil.sy)
+  $tail = "M" .. hs_n($coil.ex) .. " " .. hs_n($coil.ey) .. "C" .. hs_n($coil.ex) .. " " .. hs_n($coil.ey - 40) .. " 66 22 104 22H536"
+  $h = "<svg class=\"call-flat\" viewBox=\"0 0 630 330\" aria-hidden=\"true\" focusable=\"false\">" .. hs_defs("flat")
+  $h = $h .. cord_run($lead) .. $coil.svg .. cord_run($tail)
+  $h = $h .. "<g class=\"call-points\"><path d=\"M536 22L566 48L590 16Z\"/><circle class=\"dw-pt\" cx=\"566\" cy=\"48\" r=\"8\"/><circle class=\"dw-pt\" cx=\"590\" cy=\"16\" r=\"8\"/><circle class=\"dw-pt-red\" cx=\"536\" cy=\"22\" r=\"10\"/></g>"
+  $h = $h .. hs_place(hs_receiver("flat"), $at)
   return $h .. "</svg>"
 end
 
 fn home_call()
   $art = home_call_art()
+  $flat = home_call_flat()
   $h = <<EOF
 <section class="call">
 <div class="wrap call-grid">
@@ -34,7 +59,292 @@ fn home_call()
 <div class="call-art">
 ${art}
 <p class="call-line"><a class="call-num" href="${tel}">${phone}</a> <span class="call-hours">${hours}</span></p>
+${flat}
 </div>
+</div>
+</section>
+EOF
+  return $h
+end
+
+-- ------------------------------------------------------ 2. ownership line
+
+fn home_own()
+  $h = <<EOF
+<div class="wrap own">
+<p class="own-a">Independent. Australian owned and operated since <span class="own-year">1998<svg viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true" focusable="false"><ellipse cx="50" cy="25" rx="46" ry="20" transform="rotate(-4 50 25)"/><ellipse cx="51" cy="25" rx="44" ry="22" transform="rotate(3 50 25)"/></svg></span></p>
+<i class="own-rule" aria-hidden="true"></i>
+<p class="own-b">28+ years of Linux experience</p>
+</div>
+EOF
+  return $h
+end
+
+-- ------------------------------------------------- 3. service directory
+
+fn home_dir()
+  $rows = [
+    {href: "/pricing/", task: "Host a website", dest: "Plans", note: "A managed Linux container for your site, mail and DNS", fact: "from $79/year"},
+    {href: "/email/", task: "Move my email", dest: "Email &amp; domains", note: "Existing mailboxes and your own domain", fact: "SPF &middot; DKIM &middot; DMARC"},
+    {href: "/development/", task: "Build a site or tool", dest: "Development", note: "AI-assisted, with experienced human oversight", fact: "$120/hour"},
+    {href: "/linux/", task: "Get help with Linux", dest: "Linux support", note: "Servers, networks and desktops", fact: "$60/hour"}
+  ]
+  $list = ""
+  for $r in $rows
+    $list = $list .. "<li><a class=\"dir-row\" href=\"" .. $r.href .. "\"><span class=\"dir-task\">" .. $r.task .. "</span><i class=\"dir-dots\" aria-hidden=\"true\"></i><span class=\"dir-dest\">" .. $r.dest .. "</span><span class=\"dir-go\">" .. $ico.arrow .. "</span><span class=\"dir-note\">" .. $r.note .. "</span><span class=\"dir-fact\">" .. $r.fact .. "</span></a></li>"
+  end
+  $h = <<EOF
+<section class="dir" id="services">
+<div class="wrap dir-grid">
+<div class="dir-q">
+<h2>What do you need a hand with?</h2>
+<p>One point of contact for your hosting, email, Linux support and next development project.</p>
+<p><a class="go" href="/services/">Everything we do ${ico.arrow}</a></p>
+</div>
+<ol class="dir-list">
+${list}
+</ol>
+</div>
+</section>
+EOF
+  return $h
+end
+
+-- ----------------------------------------------------- 4. under the bonnet
+
+-- A server in side elevation with its lid propped open like a bonnet.
+fn home_bonnet_art()
+  $h = "<svg class=\"bonnet-art\" viewBox=\"0 0 280 150\" aria-hidden=\"true\" focusable=\"false\">"
+  $h = $h .. "<rect class=\"dw-shadow\" x=\"26\" y=\"94\" width=\"236\" height=\"50\" rx=\"4\"/>"
+  $h = $h .. "<path class=\"dw-card\" d=\"M254 86L24 44L26 35L256 77Z\"/><path class=\"dw-thin\" d=\"M66 86L80 56\"/>"
+  $h = $h .. "<rect class=\"dw-card\" x=\"18\" y=\"86\" width=\"236\" height=\"50\" rx=\"4\"/>"
+  $h = $h .. "<path class=\"dw-thin\" d=\"M52 86V136M196 100H240M196 108H240M196 116H240M196 124H240\"/><path class=\"dw-line\" d=\"M34 100V122\"/>"
+  for $i in range(0, 3)
+    $x = 64 + $i * 30
+    $h = $h .. "<rect class=\"dw-blue\" x=\"" .. to_string($x) .. "\" y=\"96\" width=\"22\" height=\"30\" rx=\"2\"/><path class=\"dw-thin\" d=\"M" .. to_string($x + 6) .. " 103H" .. to_string($x + 16) .. "\"/>"
+  end
+  $h = $h .. "<rect class=\"dw-ink\" x=\"34\" y=\"136\" width=\"18\" height=\"6\"/><rect class=\"dw-ink\" x=\"220\" y=\"136\" width=\"18\" height=\"6\"/>"
+  return $h .. "</svg>"
+end
+
+fn home_bonnet()
+  $art = home_bonnet_art()
+  $h = <<EOF
+<section class="bonnet">
+<div class="wrap bonnet-in">
+${art}
+<div class="bonnet-text">
+<h2>Under the bonnet</h2>
+<p><span class="k">Proxmox</span> runs the Linux container. <span class="k">NVMe</span> is the storage. <span class="k">MixViu</span> brings web, mail, DNS and content management together. <a href="/services/#hosting">How the hosting works</a></p>
+</div>
+</div>
+</section>
+EOF
+  return $h
+end
+
+-- ---------------------------------------------------- 5. four annual prices
+
+fn home_cap()
+  $rows = ""
+  for $p in $plans
+    $n = plan_unit_count($p)
+    $label = to_string($n) .. " resource units: " .. to_string($p.cpu) .. " vCPU, " .. to_string($p.ram) .. " GB of memory and " .. to_string($p.disk) .. " GB of NVMe storage"
+    $note = ""
+    $cls = "cap-row"
+    if $p.pick then
+      $note = "<span class=\"cap-note\"><svg viewBox=\"0 0 34 20\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M32 6C22 2 12 5 4 12M4 12L13 12.500M4 12L6.500 3.500\"/></svg>Small business pick</span>"
+      $cls = "cap-row pick"
+    end
+    $rows = $rows .. "<li class=\"" .. $cls .. "\"><h3 class=\"cap-name\">" .. $p.name .. "</h3>" ..
+      "<div class=\"cap-marks\"><i class=\"u b\" aria-hidden=\"true\"></i><div class=\"cap-units\" role=\"img\" aria-label=\"" .. $label .. "\">" .. plan_units($p) .. "</div>" .. $note .. "</div>" ..
+      "<p class=\"cap-price\"><b>$" .. to_string($p.price) .. "</b><span>/year</span></p>" ..
+      "<p class=\"cap-meta\"><span class=\"cap-count\">" .. to_string($n) .. " units</span><span class=\"cap-spec\">" .. to_string($p.cpu) .. " vCPU &middot; " .. to_string($p.ram) .. " GB &middot; " .. to_string($p.disk) .. " GB NVMe</span>" ..
+      "<a href=\"mailto:admin@renta.net?subject=" .. $p.name .. "%20hosting%20enquiry\">Enquire about " .. $p.name .. "</a></p></li>"
+  end
+  $h = <<EOF
+<section class="cap" data-watch>
+<div class="wrap">
+<div class="cap-head">
+<h2>Same care. <span class="nowrap">Choose the capacity.</span></h2>
+<p>Every container runs the same services. The only thing that changes between plans is capacity, and you can count it.</p>
+</div>
+<div class="cap-chart">
+<div class="cap-axis" aria-hidden="true"><span class="cap-axis-base">$19 base</span><div class="cap-axis-units"><span class="cap-axis-label">Resource units at $20 each per year</span><i class="t5">5</i><i class="t10">10</i><i class="t15">15</i><i class="t20">20</i></div></div>
+<ol class="cap-rows">
+${rows}
+</ol>
+<ul class="cap-key">
+<li><i class="u c"></i> 1 vCPU</li>
+<li><i class="u r"></i> 1 GB of memory</li>
+<li><i class="u d"></i> 10 GB of NVMe storage</li>
+<li><i class="u b"></i> the $19 base, once a year</li>
+</ul>
+</div>
+<div class="cap-foot">
+<p>Annual prices in AUD. Every plan includes OS updates, security patches, SSL certificate renewals, monitoring, daily backups and email support. We confirm your requirements and the total with you before you order.</p>
+<p class="cap-links"><a class="go" href="/pricing/">Compare the plans ${ico.arrow}</a> <a class="go" href="/pricing/#calculator">Work out your own capacity ${ico.arrow}</a></p>
+</div>
+</div>
+</section>
+EOF
+  return $h
+end
+
+-- ------------------------------------------------------------ 6. the week
+
+fn home_week()
+  $days = ""
+  for $d in [["Mon", "Monday"], ["Tue", "Tuesday"], ["Wed", "Wednesday"], ["Thu", "Thursday"], ["Fri", "Friday"], ["Sat", "Saturday"], ["Sun", "Sunday"]]
+    $days = $days .. "<li><abbr title=\"" .. $d[1] .. "\">" .. $d[0] .. "</abbr><i aria-hidden=\"true\"></i></li>"
+  end
+  $h = <<EOF
+<section class="week">
+<div class="wide">
+<div class="week-sign">
+<i class="week-screw s1" aria-hidden="true"></i><i class="week-screw s2" aria-hidden="true"></i><i class="week-screw s3" aria-hidden="true"></i><i class="week-screw s4" aria-hidden="true"></i>
+<h2 class="week-hours"><span class="sr">Phone hours: </span>10am&ndash;6pm <span class="week-zone">AEST</span></h2>
+<ol class="week-days">
+${days}
+</ol>
+<p class="week-scale" aria-hidden="true"><span>Each bar is one day, midnight to midnight. The white part is 10am to 6pm.</span></p>
+<p class="week-call">Seven days a week. <a href="${tel}">Call ${phone}</a></p>
+</div>
+</div>
+</section>
+EOF
+  return $h
+end
+
+-- ------------------------------------------ 7. from enquiry to ongoing care
+
+fn home_step_talk()
+  $b = "M26 22H134A12 12 0 0 1 146 34V80A12 12 0 0 1 134 92H62L40 116L44 92H26A12 12 0 0 1 14 80V34A12 12 0 0 1 26 22Z"
+  $h = "<path class=\"dw-shadow\" transform=\"translate(7 7)\" d=\"" .. $b .. "\"/><path class=\"dw-red\" d=\"" .. $b .. "\"/><path class=\"dw-on-red\" d=\"M34 44H126M34 58H112M34 72H92\"/>"
+  $h = $h .. "<path class=\"dw-card\" d=\"M132 62H210A10 10 0 0 1 220 72V100A10 10 0 0 1 210 110H202L206 128L184 110H132A10 10 0 0 1 122 100V72A10 10 0 0 1 132 62Z\"/><path class=\"dw-thin\" d=\"M138 79H204M138 93H188\"/>"
+  return $h
+end
+
+fn home_step_move()
+  $h = "<rect class=\"dw-dash\" x=\"10\" y=\"84\" width=\"56\" height=\"48\" rx=\"4\"/><path class=\"dw-thin\" d=\"M20 100H56M20 116H56\"/>"
+  $h = $h .. "<rect class=\"dw-shadow\" x=\"177\" y=\"79\" width=\"60\" height=\"53\" rx=\"4\"/><rect class=\"dw-blue\" x=\"170\" y=\"72\" width=\"60\" height=\"60\" rx=\"4\"/><path class=\"dw-thin\" d=\"M170 92H230M170 112H230M180 82H196M180 102H196M180 122H196\"/>"
+  $h = $h .. "<path class=\"dw-blue-line dw-dashed\" d=\"M40 76C64 22 160 12 196 58\"/><path class=\"dw-blue-line\" d=\"M183 54L197 59L199 44\"/>"
+  $h = $h .. "<g transform=\"rotate(10 118 44)\"><path class=\"dw-shadow\" transform=\"translate(6 6)\" d=\"M96 12H128L140 24V70H96Z\"/><path class=\"dw-card\" d=\"M96 12H128L140 24V70H96Z\"/><path class=\"dw-thin\" d=\"M128 12V24H140M104 36H132M104 46H132M104 56H122\"/></g>"
+  return $h
+end
+
+fn home_step_care()
+  $sp = "M-20.500 -8L2 -8L2 8L-20.500 8A22 22 0 0 0 20.900 7L105.600 7A16 16 0 1 0 105.600 -7L20.900 -7A22 22 0 0 0 -20.500 -8Z"
+  $h = "<rect class=\"dw-shadow\" x=\"125\" y=\"73\" width=\"104\" height=\"59\" rx=\"4\"/><rect class=\"dw-blue\" x=\"118\" y=\"66\" width=\"104\" height=\"66\" rx=\"4\"/><path class=\"dw-thin\" d=\"M118 88H222M118 110H222M190 77H210M190 99H210M190 121H210\"/>"
+  $h = $h .. "<g transform=\"translate(48 104) rotate(-38)\"><path class=\"dw-shadow\" transform=\"translate(8 3)\" d=\"" .. $sp .. "\"/><path class=\"dw-card\" d=\"" .. $sp .. "\"/><circle class=\"dw-hole\" cx=\"120\" cy=\"0\" r=\"7\"/></g>"
+  $h = $h .. "<circle class=\"dw-card\" cx=\"214\" cy=\"62\" r=\"15\"/><path class=\"dw-line\" d=\"M207 62L212.500 67.500L221.500 57\"/>"
+  return $h
+end
+
+fn home_steps()
+  $svg = "<svg viewBox=\"0 0 240 140\" aria-hidden=\"true\" focusable=\"false\">"
+  $a = $svg .. home_step_talk() .. "</svg>"
+  $b = $svg .. home_step_move() .. "</svg>"
+  $c = $svg .. home_step_care() .. "</svg>"
+  $h = <<EOF
+<section class="steps">
+<div class="wrap">
+<h2>Moving a site? Here is how it goes.</h2>
+<ol class="steps-list">
+<li>${a}<h3>Tell us what runs where</h3><p>Call or email with what you have now: the website, the mailboxes, where the domain lives. We confirm the right plan and review compatibility.</p></li>
+<li>${b}<h3>Agree on the move and cost</h3><p>We agree on any migration work and what it costs before anything changes. Then we provision the container and move things across.</p></li>
+<li>${c}<h3>We look after the server</h3><p>From then on, updates, certificates, backups and monitoring are routine: done with AI-assisted tools, under the supervision of an experienced Linux engineer.</p></li>
+</ol>
+<p class="steps-more"><a class="go" href="/about/">How we work ${ico.arrow}</a></p>
+</div>
+</section>
+EOF
+  return $h
+end
+
+-- --------------------------------------------------- 8. one domain, two uses
+
+fn home_fork()
+  $web = "<svg viewBox=\"0 0 132 96\" aria-hidden=\"true\" focusable=\"false\"><rect class=\"dw-shadow\" x=\"11\" y=\"11\" width=\"114\" height=\"80\" rx=\"5\"/><rect class=\"dw-card\" x=\"4\" y=\"4\" width=\"114\" height=\"80\" rx=\"5\"/><path class=\"dw-thin\" d=\"M4 24H118M14 14H16M22 14H24M30 14H32\"/><rect class=\"dw-blue thin\" x=\"42\" y=\"9.500\" width=\"66\" height=\"9\" rx=\"4.500\"/><rect class=\"dw-blue thin\" x=\"14\" y=\"34\" width=\"40\" height=\"40\" rx=\"2\"/><path class=\"dw-thin\" d=\"M64 38H108M64 50H108M64 62H94\"/></svg>"
+  $mail = "<svg viewBox=\"0 0 132 96\" aria-hidden=\"true\" focusable=\"false\"><rect class=\"dw-shadow\" x=\"11\" y=\"15\" width=\"114\" height=\"76\" rx=\"5\"/><rect class=\"dw-card\" x=\"4\" y=\"8\" width=\"114\" height=\"76\" rx=\"5\"/><path class=\"dw-thin\" d=\"M6 12L61 52L116 12M6 80L44 40M116 80L78 40\"/><rect class=\"dw-red thin\" x=\"92\" y=\"56\" width=\"18\" height=\"20\" rx=\"1.500\"/></svg>"
+  $h = <<EOF
+<section class="fork">
+<div class="wrap">
+<div class="fork-head">
+<h2>One domain, two uses</h2>
+<p>Your web address and your mail destination are separate DNS records, so either one can change without touching the other.</p>
+</div>
+<div class="fork-fig">
+<p class="fork-tag"><span class="fork-eg">Example</span><b>example.com.au</b><span class="fork-dns">DNS</span></p>
+<svg class="fork-lines" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="fork-l-web" d="M500 0V50H250V100"/><path class="fork-l-mail" d="M500 0V50H750V100"/></svg>
+<div class="fork-end fork-web">
+${web}
+<h3>The website</h3>
+<p class="fork-addr">https://example.com.au</p>
+<p class="fork-rec">A &nbsp;&nbsp;192.0.2.10</p>
+<p>Your site and applications, served over HTTPS with the certificate renewed for you.</p>
+</div>
+<div class="fork-end fork-mail">
+${mail}
+<h3>The mail</h3>
+<p class="fork-addr">hello@example.com.au</p>
+<p class="fork-rec">MX &nbsp;10 mail.example.com.au</p>
+<p>Business email at your own domain, with SPF, DKIM and DMARC set up properly. <a href="/email/#authentication">Why a receiver checks a message</a></p>
+</div>
+<p class="fork-care"><b>One lot of care under both:</b> certificate renewals, security patches, monitoring and daily backups.</p>
+</div>
+</div>
+</section>
+EOF
+  return $h
+end
+
+-- ---------------------------------------------------- 9. three short answers
+
+fn home_ans()
+  $h = <<EOF
+<section class="ans">
+<div class="wrap">
+<div class="ans-col">
+<h2>Three short answers</h2>
+<p><b>What does management include?</b> OS updates, security patches, SSL certificate renewals, monitoring, daily backups and email support. For anything outside routine management, we agree on scope and cost with you first.</p>
+<p><b>What does an extra unit cost?</b> $20 a year. A unit is 1 vCPU, 1 GB of memory or 10 GB of NVMe storage. Another 10 GB of NVMe adds $20 a year. We confirm the new price first.</p>
+<p><b>Can a plan grow later?</b> Yes. Capacity is added one unit at a time, so a plan can grow with you without moving to a different product.</p>
+<p class="ans-more"><a class="go" href="/pricing/#faq">More questions answered ${ico.arrow}</a></p>
+</div>
+</div>
+</section>
+EOF
+  return $h
+end
+
+-- ------------------------------------------- 10. the other end of the line
+
+-- A long lead comes in from the left edge, coils, and drops into the
+-- mouthpiece, which faces down at the question. Drawn at a fixed size and
+-- hung from the centre of the page, so it always arrives from off-screen.
+fn home_end_art()
+  $coil = cord_coil({axis: [1150, 66, 1230, 66, 1310, 66, 1390, 66], turns: 8, r0: 24, r1: 24, lean: 0.5})
+  $in = "M-20 " .. hs_n($coil.sy) .. "H" .. hs_n($coil.sx)
+  $out = "M" .. hs_n($coil.ex) .. " " .. hs_n($coil.ey) .. "C1456 " .. hs_n($coil.ey) .. " 1500 44 1500 84"
+  $h = "<svg class=\"end-art\" viewBox=\"0 0 1600 240\" width=\"1600\" height=\"240\" aria-hidden=\"true\" focusable=\"false\">" .. hs_defs("end")
+  $h = $h .. cord_run($in) .. $coil.svg .. cord_run($out)
+  $h = $h .. "<path class=\"hs-boot\" d=\"M1490 74H1510L1514 94H1486Z\"/>"
+  $h = $h .. hs_place(hs_cup("end", "mouth"), {x: 1500, y: 88, cx: 70, cy: 8})
+  return $h .. "</svg>"
+end
+
+fn home_end()
+  $art = home_end_art()
+  $links = contact_links("")
+  $bar = daybar()
+  $h = <<EOF
+<section class="end">
+<div class="end-hang">${art}</div>
+<div class="wrap end-in">
+<h2>Already have a website? <span class="nowrap-wide">Tell us where it&rsquo;s hosted.</span></h2>
+${links}
+${bar}
 </div>
 </section>
 EOF
@@ -43,6 +353,8 @@ end
 
 $home_ld = "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"RentaNet\",\"url\":\"https://renta.net/\",\"foundingDate\":\"1998\",\"telephone\":\"+61419530037\",\"email\":\"admin@renta.net\",\"areaServed\":\"AU\",\"description\":\"Managed Linux hosting, business email, Linux support and AI-assisted development. Australian owned since 1998.\"}</script>"
 
+$home_body = home_call() .. home_own() .. home_dir() .. home_bonnet() .. home_cap() .. home_week() .. home_steps() .. home_fork() .. home_ans() .. home_end()
+
 write_page("/", {title: "Managed Linux Hosting &amp; Personal Support | RentaNet",
   desc: "Australian owned since 1998. Fully managed Linux hosting from $79/year, business email, Linux support and AI-assisted development. Call 0419 530 037.",
-  body: home_call(), head: $home_ld, page: "home"})
+  body: $home_body, head: $home_ld, page: "home"})

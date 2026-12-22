@@ -23,6 +23,7 @@
   --red-solid: #ba2534;       /* red fills; white on it is 6.17:1 in both themes */
   --on-red: #fff;
   --blue: #1a6a9e;            /* the machine: 5.4:1 */
+  --blue-tint: #cfe3ef;       /* fill for drawn machines */
   --ok: #17734a;
   --warn: #8a5300;
   --hard: #0d2030;            /* hard offset shadows */
@@ -39,6 +40,7 @@
   /* the handset */
   --hs-red: #d3222f;
   --hs-red-hi: #e4404b;
+  --hs-edge-o: 0; --hs-light-o: 1; --dw-shadow-o: .28;
   --hs-red2: #a81826;
   --hs-red3: #8d1220;
   --hs-line: #0d2030;
@@ -67,6 +69,7 @@
   --rule2: rgba(183, 201, 213, .55);
   --red: #ff777e;             /* 6.47:1 */
   --blue: #8ccbf5;
+  --blue-tint: #1d4763;
   --ok: #7fe0ae;
   --warn: #ffc46b;
   --hard: #050d14;
@@ -75,6 +78,7 @@
   --term: #07141f;
   --hs-red: #e23543;
   --hs-red-hi: #f25560;
+  --hs-edge-o: .5; --hs-light-o: .92; --dw-shadow-o: .6;
   --hs-red2: #b12331;
   --hs-red3: #8d1826;
   --hs-line: #050d14;
@@ -88,9 +92,9 @@
     color-scheme: dark;
     --page: #0d2030; --page2: #0a1926; --card: #132b40; --ink: #faf8f1; --ink2: #b7c9d5;
     --rule: rgba(183, 201, 213, .22); --rule2: rgba(183, 201, 213, .55);
-    --red: #ff777e; --blue: #8ccbf5; --ok: #7fe0ae; --warn: #ffc46b;
+    --red: #ff777e; --blue: #8ccbf5; --blue-tint: #1d4763; --ok: #7fe0ae; --warn: #ffc46b;
     --hard: #050d14; --art-shadow: #050d14; --paper: #f6f1e4; --term: #07141f;
-    --hs-red: #e23543; --hs-red-hi: #f25560; --hs-red2: #b12331; --hs-red3: #8d1826; --hs-line: #050d14;
+    --hs-red: #e23543; --hs-red-hi: #f25560; --hs-edge-o: .5; --hs-light-o: .92; --dw-shadow-o: .6; --hs-red2: #b12331; --hs-red3: #8d1826; --hs-line: #050d14;
     --hs-light: #faf8f1; --hs-boot: #050d14; --hs-shadow: #050d14;
   }
 }
@@ -284,8 +288,7 @@ a:hover { color: var(--red); text-decoration-color: currentColor; }
 .hs-light.w3 { stroke-width: 3; opacity: .8; }
 .hs-boot { fill: var(--hs-red3); stroke: var(--hs-line); stroke-width: 3; stroke-linejoin: round; }
 .hs-lit { fill: var(--hs-red-hi); }
-.hs-edge { fill: none; stroke: var(--hs-light); stroke-width: 1.5; stroke-linecap: round; opacity: 0; }
-:root[data-theme="dark"] .hs-edge { opacity: .5; }
+.hs-edge { fill: none; stroke: var(--hs-light); stroke-width: 1.5; stroke-linecap: round; opacity: var(--hs-edge-o); }
 .hs-hatchline { fill: none; stroke: var(--hs-line); stroke-width: 1.5; }
 .hs-shadowline { fill: none; stroke: var(--hs-shadow); stroke-width: 2; }
 .cord path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
@@ -293,7 +296,25 @@ a:hover { color: var(--red); text-decoration-color: currentColor; }
 .cord-f { stroke: var(--hs-red); stroke-width: 6.5; }
 .cord-b { stroke: var(--hs-red3); stroke-width: 6.5; }
 .cord-h { stroke: var(--hs-light); stroke-width: 1.6; opacity: .75; }
-:root[data-theme="dark"] .hs-light.w8, :root[data-theme="dark"] .hs-light.w5 { opacity: .92; }
+.hs-light.w8, .hs-light.w5 { opacity: var(--hs-light-o); }
+
+/* ---------- drawing: 3px outline, 1.5px internal marks, flat fills, hard shadow ---------- */
+.dw-line { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.dw-thin { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.dw-card { fill: var(--card); stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+.dw-blue { fill: var(--blue-tint); stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+.dw-red { fill: var(--red-solid); stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+.dw-ink { fill: var(--ink); }
+.dw-shadow { fill: var(--hard); opacity: var(--dw-shadow-o); }
+.dw-on-red { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.dw-blue-line { fill: none; stroke: var(--blue); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.dw-red-line { fill: none; stroke: var(--red); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.dw-pt { fill: var(--card); stroke: var(--ink); stroke-width: 3; }      /* the logo's light point */
+.dw-pt-red { fill: var(--red-solid); stroke: var(--ink); stroke-width: 3; } /* and its red one */
+.dw-dash { fill: none; stroke: var(--ink); stroke-width: 2; stroke-dasharray: 6 6; stroke-linejoin: round; }
+.dw-dashed { stroke-dasharray: 3 9; }
+.dw-hole { fill: var(--page); stroke: var(--ink); stroke-width: 3; }
+.dw-card.thin, .dw-blue.thin, .dw-red.thin { stroke-width: 1.5; }
 
 /* ---------- responsive frame ---------- */
 @media (max-width: 1100px) {

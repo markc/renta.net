@@ -1,69 +1,174 @@
--- /about/ (pre-redesign content, to be rebuilt)
+-- /about/. Styles: assets/pages/about.css.
+--
+-- Six sections: the year, a letter, the span from 1998 to today, who looks
+-- after the work, the business details on a letterhead, and a closing choice.
 
-$head = page_head("About RentaNet", "Independent since 1998.",
-  "We&rsquo;ve been helping Australians get online since 1998. Reliable infrastructure, straightforward pricing and an expert who answers the phone.",
-  head_actions($tel, "Call " .. $phone, $mail, "admin@renta.net"))
-$a1 = tiles("grid4", [
-  {ico: "globe", title: "Australian owned", text: "Owned and operated in Australia, and independent since the day we started."},
-  {ico: "chat", title: "Personal support", text: "Phone and email, seven days a week. You talk to someone who knows your setup."},
-  {ico: "server", title: "Fully managed", text: "Updates, security and backups are our job, not another thing on your list."},
-  {ico: "terminal", title: "Built on Linux", text: "More than 28 years of Linux experience behind every server we look after."}
-])
-$a2 = ticks("ticks one", [
-  ["Routine work, done promptly", "Package updates, certificate renewals, DNS changes and monitoring are handled with AI-assisted tools"],
-  ["A person in charge", "An experienced Linux engineer supervises the work and answers for it"],
-  ["A direct relationship", "The same people from the first conversation to the next upgrade"],
-  ["Scope agreed first", "For anything beyond routine management, we agree on what and how much before starting"]
-])
-$la1 = lede("What we stand for", "Experienced people. Personal service.", "A small, independent host is a different thing from a large one. You get fewer layers, plainer answers and someone who remembers what you run.")
-$body = <<EOF
-${head}
-<section class="section tight">
+-- ---------------------------------------------------- 1. a year worth printing
+
+-- A lead threaded through the 8: in over the top of the bowl, behind the
+-- waist, out of the lower opening and down in a short coil. The artboard is
+-- the box of that one numeral (see .yr-8 in about.css), measured from Manrope
+-- 800, so the drawing scales with the type. site.js shows it only once that
+-- font has loaded; until then, and without JavaScript, it is a plain 8.
+fn about_yr_cord()
+  -- Measured at 443.7px type: box 257 x 373; upper opening centred (138, 122),
+  -- 78 x 70; lower opening centred (138, 260), 95 x 91.
+  $coil = cord_coil({axis: [266, 392, 256, 414, 276, 440, 266, 462], turns: 3, r0: 21, r1: 14, lean: 0.5})
+  $a = "M2400 -4H430C330 -4 216 30 181 92C165 122 138 138 138 182"
+  $b = "M138 196C138 246 160 274 192 298C230 324 " .. hs_n($coil.sx) .. " " .. hs_n($coil.sy - 44) .. " " .. hs_n($coil.sx) .. " " .. hs_n($coil.sy)
+  $h = "<svg class=\"yr-cord\" viewBox=\"0 0 257 373\" aria-hidden=\"true\" focusable=\"false\">"
+  $h = $h .. "<defs><clipPath id=\"yr-top\"><rect x=\"-200\" y=\"-300\" width=\"2800\" height=\"422\"/><ellipse cx=\"138\" cy=\"122\" rx=\"40\" ry=\"36\"/></clipPath>"
+  $h = $h .. "<clipPath id=\"yr-low\"><rect x=\"-200\" y=\"260\" width=\"2800\" height=\"800\"/><ellipse cx=\"138\" cy=\"260\" rx=\"48.500\" ry=\"46.500\"/></clipPath></defs>"
+  $h = $h .. "<g clip-path=\"url(#yr-top)\">" .. cord_run($a) .. "</g>"
+  $h = $h .. "<g clip-path=\"url(#yr-low)\">" .. cord_run($b) .. "</g>"
+  $h = $h .. $coil.svg
+  $h = $h .. "<circle class=\"dw-pt-red\" cx=\"" .. hs_n($coil.ex) .. "\" cy=\"" .. hs_n($coil.ey + 13) .. "\" r=\"9\"/>"
+  return $h .. "</svg>"
+end
+
+fn about_yr()
+  $cord = about_yr_cord()
+  $h = <<EOF
+<section class="yr">
 <div class="wrap">
-${la1}
-${a1}
-</div>
-</section>
-<section class="section alt">
-<div class="wrap">
-<div class="stats" data-reveal>
-<div class="stat"><b><span data-count="1998" data-from="1960">1998</span></b><span>The year we started</span></div>
-<div class="stat"><b><span data-count="28">28</span><i>+</i></b><span>Years of Linux experience</span></div>
-<div class="stat"><b><span data-count="7">7</span><i>.</i></b><span>Days a week, 10am to 6pm AEST</span></div>
-<div class="stat"><b><span data-count="4">4</span></b><span>Hosting plans from one simple formula</span></div>
+<h1 class="yr-h"><span class="yr-pre">Independent since</span> <span class="yr-num">199<span class="yr-8">8${cord}</span><span class="sr">.</span></span></h1>
+<div class="yr-foot">
+<p class="yr-lead">Australian owned and operated. Managed Linux hosting, email, development and support.</p>
+<p class="yr-contact"><a class="yr-tel" href="${tel}">${phone}</a> <a class="yr-mail" href="${mail}">admin@renta.net</a> <span class="yr-hours">${hours}</span></p>
 </div>
 </div>
 </section>
-<section class="section">
-<div class="wrap">
-<div class="feature" data-reveal>
-<div><span class="num">How we work</span><h2>Modern tools. Experienced hands.</h2><p>We combine decades of experience with AI-assisted operations to handle routine work efficiently, under expert human supervision.</p><p>You get a direct relationship with someone who understands your systems, from the first conversation to the next upgrade.</p><a class="more" href="/services/">See our services ${ico.arrow}</a></div>
-${a2}
-</div>
-</div>
-</section>
-<section class="section alt">
-<div class="wrap split2">
-<div data-reveal="left">
-<span class="eyebrow">The details</span>
-<h2>Who you&rsquo;re dealing with.</h2>
-<p>RentaNet provides managed Linux hosting, business email, Linux support and development for businesses and individuals across Australia.</p>
-<p>Billing and support tickets run through the same client portal as our related service, <a class="more" href="https://spiderweb.com.au" target="_blank" rel="noopener">Spiderweb</a>, which offers WordPress and email hosting.</p>
-</div>
-<div class="table-wrap" data-reveal><table>
-<tbody>
-<tr><td>Trading name</td><td>RentaNet</td></tr>
-<tr><td>Established</td><td>1998</td></tr>
-<tr><td>ABN</td><td><a href="https://www.abr.business.gov.au/SearchByAbn.aspx?SearchText=69851855459" target="_blank" rel="noreferrer noopener">69 851 855 459</a></td></tr>
-<tr><td>Phone</td><td><a href="${tel}">${phone}</a></td></tr>
-<tr><td>Email</td><td><a href="${mail}">admin@renta.net</a></td></tr>
-<tr><td>Hours</td><td>10am &ndash; 6pm AEST, 7 days</td></tr>
-<tr><td>Client portal</td><td><a href="https://my.spiderweb.com.au" target="_blank" rel="noopener">my.spiderweb.com.au</a></td></tr>
-</tbody></table></div>
-</div>
-</section>
-${cta}
 EOF
+  return $h
+end
+
+-- ------------------------------------------- 2. what independent means here
+
+fn about_letter()
+  $h = <<EOF
+<section class="letter">
+<div class="wrap letter-grid">
+<h2 class="letter-h">What independent means here</h2>
+<div class="letter-body">
+<p>When you ring about your site, you can speak to someone who knows what it runs on. We manage the Linux system, keep it updated and look after backups, so they are our job and not another thing on your list.</p>
+<p>RentaNet has been owned and operated in Australia since the day we started, and independent for all of it. A small, independent host is a different thing from a large one. You get fewer layers, plainer answers and someone who remembers what you run.</p>
+<p>Support is by phone and email, seven days a week, with more than 28 years of Linux experience behind every server we look after.</p>
+<p class="letter-sign">RentaNet</p>
+</div>
+</div>
+</section>
+EOF
+  return $h
+end
+
+-- ------------------------------------------------ 3. the figures in context
+
+fn about_span()
+  $ticks = ""
+  $now = to_number($year)
+  for $y in range(1998, $now)
+    $cls = ""
+    if $y % 10 == 0 then $cls = " class=\"dec\"" end
+    if $y == 1998 or $y == $now then $cls = " class=\"end\"" end
+    $ticks = $ticks .. "<i" .. $cls .. "></i>"
+  end
+  $n = to_string($now - 1998)
+  $h = <<EOF
+<section class="span">
+<div class="wrap">
+<h2 class="sr">The figures in context</h2>
+<div class="span-ends">
+<p><b>1998</b> <span>established</span></p>
+<p class="span-now"><b>Today</b> <a href="/pricing/">four hosting plans</a></p>
+</div>
+<div class="span-line" role="img" aria-label="A line from 1998 to ${year}, one mark for each year.">${ticks}</div>
+<p class="span-key" aria-hidden="true">One mark for each year, ${n} years to scale.</p>
+<ul class="span-facts">
+<li><b>28+</b> years of Linux experience</li>
+<li><b>Seven</b> days a week, 10am&ndash;6pm AEST</li>
+</ul>
+</div>
+</section>
+EOF
+  return $h
+end
+
+-- ------------------------------------------- 4. who looks after the work?
+
+fn about_who()
+  $jobs = ""
+  for $j in [["wrench", "Package updates"], ["lock", "Certificate renewals"], ["network", "DNS changes"], ["eye", "Monitoring"]]
+    $jobs = $jobs .. "<li>" .. $ico[$j[0]] .. "<span>" .. $j[1] .. "</span></li>"
+  end
+  $h = <<EOF
+<section class="who">
+<div class="wrap who-grid">
+<div class="who-main">
+<h2>An experienced Linux engineer supervises the work</h2>
+<i class="who-brace" aria-hidden="true"></i>
+<ul class="who-jobs">
+${jobs}
+</ul>
+<p class="who-text">Routine jobs like these are handled with AI-assisted tools, which is how they get done promptly. The engineer supervising them answers for the work, and you deal with the same people from the first conversation to the next upgrade.</p>
+<p><a class="go" href="/services/">See our services ${ico.arrow}</a></p>
+</div>
+<p class="who-stop">Outside routine management, we agree on scope and cost with you first.</p>
+</div>
+</section>
+EOF
+  return $h
+end
+
+-- ------------------------------------------------------- 5. business details
+
+fn about_reg()
+  $h = <<EOF
+<section class="reg">
+<div class="wrap reg-grid">
+<div class="paper reg-sheet">
+<div class="reg-head"><span class="reg-logo">${ico.logo}<span>Renta<b>NET</b></span></span><h2>Business details</h2></div>
+<table class="reg-table">
+<tbody>
+<tr><th scope="row">Trading name</th><td>RentaNet</td></tr>
+<tr><th scope="row">Established</th><td>1998</td></tr>
+<tr><th scope="row">ABN</th><td><a href="https://www.abr.business.gov.au/SearchByAbn.aspx?SearchText=69851855459" target="_blank" rel="noreferrer noopener">69 851 855 459</a></td></tr>
+<tr><th scope="row">Phone</th><td><a href="${tel}">${phone}</a></td></tr>
+<tr><th scope="row">Email</th><td><a href="${mail}">admin@renta.net</a></td></tr>
+<tr><th scope="row">Hours</th><td>10am &ndash; 6pm AEST, 7 days</td></tr>
+<tr><th scope="row">Client portal</th><td><a href="https://my.spiderweb.com.au" target="_blank" rel="noopener">my.spiderweb.com.au</a></td></tr>
+</tbody>
+</table>
+</div>
+<div class="reg-notes">
+<p class="reg-note"><b>About the portal.</b> Billing and support tickets run through the same client portal as our related service, <a href="https://spiderweb.com.au" target="_blank" rel="noopener">Spiderweb</a>, which offers WordPress and email hosting.</p>
+<p class="reg-note"><b>What we do.</b> RentaNet provides managed Linux hosting, business email, Linux support and development for businesses and individuals across Australia.</p>
+<p class="reg-note"><b>Also from RentaNet.</b> <a href="https://motd.com" target="_blank" rel="noopener">MOTD</a> is an AI assistant you use by plain email, answered by a language model on RentaNet&rsquo;s own hardware in Australia.</p>
+</div>
+</div>
+</section>
+EOF
+  return $h
+end
+
+-- ------------------------------------------------ 6. a useful closing choice
+
+fn about_fin()
+  $bar = daybar()
+  $h = <<EOF
+<section class="fin">
+<div class="wrap">
+<h2 class="fin-a">Have a question? Ring <a href="${tel}">${phone}</a> or email <a href="${mail}">admin@renta.net</a><span class="fin-pt"><span class="sr">.</span></span></h2>
+<div class="fin-b">
+<p class="fin-hours">${hours}</p>
+<p>For billing or an existing support ticket, use the <a href="https://my.spiderweb.com.au" target="_blank" rel="noopener">client portal</a>.</p>
+</div>
+${bar}
+</div>
+</section>
+EOF
+  return $h
+end
+
 write_page("/about/", {title: "About | RentaNet",
   desc: "RentaNet is an independent Australian host, helping people get online since 1998. Managed Linux hosting with personal phone and email support, seven days a week.",
-  body: $body, page: "about", legacy: true})
+  body: about_yr() .. about_letter() .. about_span() .. about_who() .. about_reg() .. about_fin(), page: "about"})
