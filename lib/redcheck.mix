@@ -65,16 +65,27 @@ fn red_check($root)
       end
     end
   end
-  -- no second red anywhere: the token is the only place the hex may appear
+  -- No second red anywhere: none of the reds the site used before may come
+  -- back, in a stylesheet or in a drawing built in pages/ or lib/. (Written
+  -- here without the hash, so this file does not find itself.)
+  $old = ["ba2534", "ff777e", "ff5263", "d3222f", "e23543", "d0021b", "dc1428",    -- text and accent reds
+    "e4404b", "f25560", "a81826", "8d1220", "b12331", "8d1826"]                    -- handset faces and shades
+  for $f in sort(glob($root .. "/pages/*.mix"))
+    push($files, $f)
+  end
+  for $f in sort(glob($root .. "/lib/*.mix"))
+    push($files, $f)
+  end
   for $f in $files
-    $css = read_file($f)
-    $name = strip_suffix(basename($f), ".css")
-    for $m in re_find($css, "#(ba2534|ff777e|ff5263|d3222f|e23543|d0021b|dc1428)")
-      if contains($red_pending, $name) then
-        print("red-check: pending  " .. $name .. ".css  old red " .. $m.match)
+    $file = basename($f)
+    $name = strip_suffix(strip_suffix($file, ".css"), ".mix")
+    $pending = contains($red_pending, $name) and not contains($f, "/lib/")
+    for $m in re_find(read_file($f), "(?i)#(" .. join($old, "|") .. ")")
+      if $pending then
+        print("red-check: pending  " .. $file .. "  old red " .. $m.match)
         $held = $held + 1
       else
-        print("red-check: FAIL  " .. $name .. ".css  old red " .. $m.match)
+        print("red-check: FAIL  " .. $file .. "  old red " .. $m.match)
         $bad = $bad + 1
       end
     end

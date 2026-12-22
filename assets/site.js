@@ -77,7 +77,15 @@
      things under `.js [data-watch]:not(.seen)`.
      Anything already on screen, or above it, when the page loads gets .seen
      and .now together: it is simply there, with no motion, so nothing in the
-     first view or at a deep link's target can arrive late. */
+     first view or at a deep link's target can arrive late.
+
+     data-watch="play" is the exception, for drawings only (never text, a
+     price or a control): it waits until it can be watched. It gets .seen when
+     half of it is in view, or half a screen of it when it is taller than the
+     screen, and that includes straight after load, so a drawing that
+     straddles the bottom of the first screen plays when the reader reaches
+     it and not before. It gets .now only if it is wholly above the screen at
+     load (a deep link further down), or for printing. */
   const watched = $$('[data-watch]');
   if (watched.length) {
     const seeAll = () => watched.forEach((el) => el.classList.add('seen', 'now'));
@@ -89,8 +97,20 @@
         e.target.classList.add('seen');
         io.unobserve(e.target);
       }), { rootMargin: '0px 0px -12% 0px', threshold: [0, 0.1] });
+      const steps = [];
+      for (let i = 0; i <= 40; i += 1) steps.push(i / 40);
+      const playIo = new IntersectionObserver((entries) => entries.forEach((e) => {
+        const need = Math.min(e.boundingClientRect.height, innerHeight) / 2;
+        if (!e.isIntersecting || e.intersectionRect.height < need - 1) return;
+        e.target.classList.add('seen');
+        playIo.unobserve(e.target);
+      }), { threshold: steps });
       watched.forEach((el) => {
-        if (el.getBoundingClientRect().top < innerHeight) el.classList.add('seen', 'now');
+        const box = el.getBoundingClientRect();
+        if (el.getAttribute('data-watch') === 'play') {
+          if (box.bottom <= 0) el.classList.add('seen', 'now');
+          else playIo.observe(el);
+        } else if (box.top < innerHeight) el.classList.add('seen', 'now');
         else io.observe(el);
       });
     }
