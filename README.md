@@ -14,6 +14,7 @@ AI-assisted development.
 | `lib/handset.mix` | The red handset: receiver, cups and coiled cord as SVG parts. |
 | `lib/layout.mix` | Masthead, footer directory, `<head>` and `write_page()`. |
 | `lib/parts.mix` | Small shared parts: contact links, the AEST day bar, paper, docket and terminal artefacts. |
+| `lib/redcheck.mix` | The build check that keeps red lettering to large type. |
 | `pages/<name>.mix` | One page each: its copy, its drawings and its `write_page()` call. |
 | `assets/` | `site.css`, `site.js`, `theme.js`, fonts. Published under `/rn/`. |
 | `assets/pages/<name>.css`, `.js` | A page's own styles and script, loaded on that page only. |
@@ -60,6 +61,20 @@ resource unit.
 - **Red is a person, blue is the machine.** Red marks the phone number, a
   human decision or the thing you press to reach someone. Blue marks software
   and automation. Neither is decoration.
+- **One red, `#e11d2e`, in both themes** (`--red` in `site.css`; no other red
+  hex anywhere). It clears 3:1 on every ground and carries pure white, but not
+  4.5:1 on navy, so **red lettering is for large type only**: 24px, or 19px at
+  weight 700 and up. Smaller text is ink with a red bar, dot or underline
+  beside it, or white on a red `.chip`. `lib/redcheck.mix` fails the build if
+  a rule sets `color: var(--red)` on a selector that is not on its list.
+- **Motion has five verbs**: draw, stamp, wipe, count and rise, plus a plain
+  fade (keyframes and the `data-watch="rise"`, `"fade"` and `"rise-each"`
+  variants are in `site.css` under "motion"). `site.js` adds `.seen` to a
+  `[data-watch]` element when it first comes into view. Hide things only
+  under `.js [data-watch]:not(.seen)`, inside
+  `@media screen and (prefers-reduced-motion: no-preference)`. Nothing in the
+  first view waits, nothing loops, and prices, the phone number, warnings and
+  controls never move.
 - **Numbers are drawn to scale** wherever they are drawn at all.
 - **Paper and terminal artefacts keep their material in both themes**
   (`.paper`, `.docket`, `.term` in `site.css`).

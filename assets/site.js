@@ -72,20 +72,42 @@
   }
 
   /* ---------- [data-watch]: add .seen the first time it scrolls into view ----------
-     For drawings that count or trace themselves in. The finished state must be
-     the default; only hide or move things under `.js [data-watch]:not(.seen)`. */
+     For things that draw, stamp, wipe, count, rise or fade in (see "motion" in
+     site.css). The finished state must be the default; only hide or move
+     things under `.js [data-watch]:not(.seen)`.
+     Anything already on screen, or above it, when the page loads gets .seen
+     and .now together: it is simply there, with no motion, so nothing in the
+     first view or at a deep link's target can arrive late. */
   const watched = $$('[data-watch]');
   if (watched.length) {
-    if (!('IntersectionObserver' in window)) watched.forEach((el) => el.classList.add('seen'));
+    const seeAll = () => watched.forEach((el) => el.classList.add('seen', 'now'));
+    if (!('IntersectionObserver' in window)) seeAll();
     else {
       const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-        if (!e.isIntersecting) return;
+        /* a tenth of it in view, or any of it when it is too tall for that */
+        if (!e.isIntersecting || (e.intersectionRatio < 0.1 && e.boundingClientRect.height < innerHeight * 4)) return;
         e.target.classList.add('seen');
         io.unobserve(e.target);
-      }), { rootMargin: '0px 0px -12% 0px', threshold: 0.1 });
-      watched.forEach((el) => io.observe(el));
+      }), { rootMargin: '0px 0px -12% 0px', threshold: [0, 0.1] });
+      watched.forEach((el) => {
+        if (el.getBoundingClientRect().top < innerHeight) el.classList.add('seen', 'now');
+        else io.observe(el);
+      });
     }
+    /* printing shows every part, whether or not it was scrolled to */
+    addEventListener('beforeprint', seeAll);
   }
+
+  /* ---------- printing: every answer open ---------- */
+  let shut = [];
+  addEventListener('beforeprint', () => {
+    shut = $$('details:not([open])');
+    shut.forEach((d) => { d.open = true; });
+  });
+  addEventListener('afterprint', () => {
+    shut.forEach((d) => { d.open = false; });
+    shut = [];
+  });
 
   /* ---------- .fonts-ok: the display face has really loaded ----------
      For drawings laid over type and measured from Manrope (the lead through

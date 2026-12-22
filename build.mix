@@ -33,6 +33,7 @@ include "lib/data.mix"
 include "lib/handset.mix"
 include "lib/layout.mix"
 include "lib/parts.mix"
+include "lib/redcheck.mix"
 
 include "pages/home.mix"
 include "pages/services.mix"
@@ -48,4 +49,5 @@ for $u in $urls
 end
 write_file($dist .. "/sitemap.xml", "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n" .. $smap .. "</urlset>\n")
 
+red_check($root)
 print "built", len($urls), "pages into", $dist

@@ -36,7 +36,7 @@ end
 -- visitor's own equivalent of the hours when their clock differs.
 fn daybar()
   $h = <<EOF
-<div class="daybar" data-daybar>
+<div class="daybar" data-daybar data-watch>
 <div class="daybar-track" aria-hidden="true"><i class="daybar-open"></i><i class="daybar-now" hidden></i></div>
 <div class="daybar-scale" aria-hidden="true"><span class="t0">12am</span><span class="t6">6am</span><span class="t10">10am</span><span class="t18">6pm</span><span class="t24">12am</span></div>
 <p class="daybar-text"><span data-daybar-static>Phone hours are 10am to 6pm AEST, seven days a week.</span> <span data-daybar-now></span> <span data-daybar-local></span></p>

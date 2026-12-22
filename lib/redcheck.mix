@@ -1,0 +1,89 @@
+-- The small red text check.
+--
+-- The site has one red, #e11d2e, in both themes. It clears 3:1 on every ground
+-- but not 4.5:1 on navy, so red lettering is for large type only: 24px, or
+-- 19px at weight 700 and up, at its smallest rendered size. Smaller text is
+-- ink with a red mark beside it (a bar, a dot, an underline) or white on a red
+-- chip. Icons and glyph marks may be red at any size.
+--
+-- This check keeps a pink for small text from creeping back: the build fails
+-- if a rule sets `color: var(--red)` on a selector that is not listed here.
+-- To add one, measure its smallest rendered size first, and say what it is.
+
+$red_ok = [
+  -- large type, shared
+  "h1.red", "h2.red", "h1 .red", "h2 .red",
+  ".logo b",                              -- 24px at 800; 21.6px on phones
+  ".js .nav > li > a[aria-current]",      -- compact menu: 22px at 700
+  -- icons and marks, shared
+  ".go svg", ".mast-btn:hover",
+  -- home
+  ".dir-go",                              -- arrow icon
+  ".dir-row:hover .dir-task", ".dir-row:focus-visible .dir-task",   -- 24px at 700 and up
+  ".cap-note svg",                        -- the hand-drawn arrow
+  ".ans p:has(> b)::before",              -- the large question mark
+  -- about
+  ".letter-body p:first-child::first-letter",   -- drop cap
+  ".reg-logo b",                          -- 24px at 800
+  -- services, pricing, email, development, linux: large type
+  ".directory h1", ".cutaway h3.red", ".symptoms b", ".formula strong", ".sum", ".quick", ".brace b",
+  ".to-address", ".direct .contact-tel", ".support dd", ".index h3:target",
+  -- and their icons and glyph marks
+  ".plans svg", "summary::after", "summary::marker"
+]
+
+-- Pages whose owner has not yet reconciled its selectors with the list above.
+-- A rule in one of these is reported, not failed. Empty this at the merge.
+$red_pending = ["services", "pricing", "email", "development", "linux"]
+
+fn red_check($root)
+  $files = [$root .. "/assets/site.css"]
+  for $f in sort(glob($root .. "/assets/pages/*.css"))
+    push($files, $f)
+  end
+  $bad = 0
+  $held = 0
+  for $f in $files
+    $name = strip_suffix(basename($f), ".css")
+    $pending = contains($red_pending, $name)
+    $css = re_replace(read_file($f), "(?s)/\\*.*?\\*/", "")
+    for $chunk in split($css, "}")
+      $parts = split($chunk, "{")
+      if len($parts) < 2 then continue end
+      $body = $parts[len($parts) - 1]
+      if not re_match($body, "(^|[;\\s])color\\s*:\\s*var\\(--red") then continue end
+      for $sel in split($parts[len($parts) - 2], ",")
+        $sel = trim(re_replace($sel, "\\s+", " "))
+        if contains($red_ok, $sel) then continue end
+        if $pending then
+          print("red-check: pending  " .. $name .. ".css  " .. $sel)
+          $held = $held + 1
+        else
+          print("red-check: FAIL  " .. $name .. ".css  " .. $sel .. "  sets red lettering; see lib/redcheck.mix")
+          $bad = $bad + 1
+        end
+      end
+    end
+  end
+  -- no second red anywhere: the token is the only place the hex may appear
+  for $f in $files
+    $css = read_file($f)
+    $name = strip_suffix(basename($f), ".css")
+    for $m in re_find($css, "#(ba2534|ff777e|ff5263|d3222f|e23543|d0021b|dc1428)")
+      if contains($red_pending, $name) then
+        print("red-check: pending  " .. $name .. ".css  old red " .. $m.match)
+        $held = $held + 1
+      else
+        print("red-check: FAIL  " .. $name .. ".css  old red " .. $m.match)
+        $bad = $bad + 1
+      end
+    end
+  end
+  if $bad > 0 then
+    print("red-check: " .. to_string($bad) .. " problem(s)")
+    exit(1)
+  end
+  if $held > 0 then
+    print("red-check: " .. to_string($held) .. " rule(s) pending in pages not yet reconciled")
+  end
+end
