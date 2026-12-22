@@ -19,10 +19,12 @@ fn about_yr_cord()
   $h = "<svg class=\"yr-cord\" viewBox=\"0 0 257 373\" aria-hidden=\"true\" focusable=\"false\">"
   $h = $h .. "<defs><clipPath id=\"yr-top\"><rect x=\"-200\" y=\"-300\" width=\"2800\" height=\"422\"/><ellipse cx=\"138\" cy=\"122\" rx=\"40\" ry=\"36\"/></clipPath>"
   $h = $h .. "<clipPath id=\"yr-low\"><rect x=\"-200\" y=\"260\" width=\"2800\" height=\"800\"/><ellipse cx=\"138\" cy=\"260\" rx=\"48.500\" ry=\"46.500\"/></clipPath></defs>"
-  $h = $h .. "<g clip-path=\"url(#yr-top)\">" .. cord_run($a) .. "</g>"
-  $h = $h .. "<g clip-path=\"url(#yr-low)\">" .. cord_run($b) .. "</g>"
-  $h = $h .. $coil.svg
-  $h = $h .. "<circle class=\"dw-pt-red\" cx=\"" .. hs_n($coil.ex) .. "\" cy=\"" .. hs_n($coil.ey + 13) .. "\" r=\"9\"/>"
+  -- classes for the opening moment (about.css): a, then b, are drawn, the coil
+  -- drops and the point lands
+  $h = $h .. "<g class=\"yr-a\" clip-path=\"url(#yr-top)\">" .. cord_run($a) .. "</g>"
+  $h = $h .. "<g class=\"yr-b\" clip-path=\"url(#yr-low)\">" .. cord_run($b) .. "</g>"
+  $h = $h .. "<g class=\"yr-coil\">" .. $coil.svg .. "</g>"
+  $h = $h .. "<circle class=\"dw-pt-red yr-pt\" cx=\"" .. hs_n($coil.ex) .. "\" cy=\"" .. hs_n($coil.ey + 13) .. "\" r=\"9\"/>"
   return $h .. "</svg>"
 end
 
@@ -49,11 +51,11 @@ fn about_letter()
 <section class="letter">
 <div class="wrap letter-grid">
 <h2 class="letter-h">What independent means here</h2>
-<div class="letter-body">
+<div class="letter-body" data-watch>
 <p>When you ring about your site, you speak to someone who knows what it runs on. We keep the Linux system updated and look after the daily backups, so they are our job and not yours.</p>
 <p>We&rsquo;ve been independent and Australian owned since 1998. A small, independent host is a different thing from a large one. You get fewer layers, plainer answers and someone who remembers what you run.</p>
 <p>You can ring or email us seven days a week.</p>
-<p class="letter-sign">RentaNet</p>
+<p class="letter-sign" data-watch>RentaNet</p>
 </div>
 </div>
 </section>
@@ -74,7 +76,7 @@ fn about_span()
   end
   $n = to_string($now - 1998)
   $h = <<EOF
-<section class="span">
+<section class="span" data-watch>
 <div class="wrap">
 <h2 class="sr">The figures in context</h2>
 <div class="span-ends">
@@ -83,7 +85,7 @@ fn about_span()
 </div>
 <div class="span-line" role="img" aria-label="A line from 1998 to ${year}, one mark for each year.">${ticks}</div>
 <p class="span-key" aria-hidden="true">One mark for each year, ${n} years to scale.</p>
-<ul class="span-facts">
+<ul class="span-facts" data-watch="rise-each">
 <li><b>28+</b> years of Linux experience</li>
 <li><b>Seven</b> days a week, <span class="nowrap">10am&ndash;6pm AEST</span></li>
 </ul>
@@ -104,14 +106,14 @@ fn about_who()
 <section class="who">
 <div class="wrap who-grid">
 <div class="who-main">
-<h2>An experienced Linux engineer supervises the work</h2>
-<ul class="who-jobs">
+<h2 data-watch="rise">An experienced Linux engineer supervises the work</h2>
+<ul class="who-jobs" data-watch>
 ${jobs}
 </ul>
 <p class="who-text">We use AI-assisted tools for these routine jobs. The engineer who supervises the work is responsible for it. You deal with the same people from your first call to your next upgrade.</p>
 <p><a class="go" href="/services/">See our services ${ico.arrow}</a></p>
 </div>
-<p class="who-stop">For extra work, we agree on the job and the price first.</p>
+<p class="who-stop" data-watch>For extra work, we agree on the job and the price first.</p>
 </div>
 </section>
 EOF
@@ -124,7 +126,7 @@ fn about_reg()
   $h = <<EOF
 <section class="reg">
 <div class="wrap reg-grid">
-<div class="paper reg-sheet">
+<div class="paper reg-sheet" data-watch>
 <div class="reg-head"><span class="reg-logo">${ico.logo}<span>Renta<b>NET</b></span></span><h2>Business details</h2></div>
 <table class="reg-table">
 <tbody>
@@ -138,7 +140,7 @@ fn about_reg()
 </tbody>
 </table>
 </div>
-<div class="reg-notes">
+<div class="reg-notes" data-watch="rise-each">
 <p class="reg-note"><b>About the portal.</b> Billing and support tickets run through the same client portal as our related service, <a href="https://spiderweb.com.au" target="_blank" rel="noopener">Spiderweb</a>, which offers WordPress and email hosting.</p>
 <p class="reg-note"><b>What we do.</b> RentaNet provides managed Linux hosting, business email, Linux support and development for businesses and individuals across Australia.</p>
 <p class="reg-note"><b>Also from RentaNet.</b> <a href="https://motd.com" target="_blank" rel="noopener">MOTD</a> is an AI assistant you use by plain email, answered by a language model on RentaNet&rsquo;s own hardware in Australia.</p>
@@ -156,7 +158,7 @@ fn about_fin()
   $h = <<EOF
 <section class="fin">
 <div class="wrap">
-<h2 class="fin-a">Have a question? Ring <a href="${tel}">${phone}</a> or email <a href="${mail}">admin@renta.net</a><span class="fin-pt"><span class="sr">.</span></span></h2>
+<h2 class="fin-a" data-watch>Have a question? Ring <a href="${tel}">${phone}</a> or email <a href="${mail}">admin@renta.net</a><span class="fin-pt"><span class="sr">.</span></span></h2>
 <div class="fin-b">
 <p class="fin-hours">${hours}</p>
 <p>For billing or an existing support ticket, use the <a href="https://my.spiderweb.com.au" target="_blank" rel="noopener">client portal</a>.</p>

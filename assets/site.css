@@ -423,7 +423,7 @@ html:not(.js) .has-sub:hover > .sub, html:not(.js) .has-sub:focus-within > .sub,
   [data-watch="rise-each"] > :nth-child(5) { transition-delay: calc(var(--step) * 4); }
   [data-watch="rise-each"] > :nth-child(n + 6) { transition-delay: calc(var(--step) * 5); }
   /* already on screen when the page loaded: shown at once, nothing plays */
-  [data-watch].now, [data-watch].now * { transition: none !important; animation: none !important; }
+  [data-watch].now, [data-watch].now *, [data-watch].now::before, [data-watch].now::after, [data-watch].now *::before, [data-watch].now *::after { transition: none !important; animation: none !important; }
 
   /* a line that draws: stroke-dasharray is fixed, only the offset moves */
   .draws { stroke-dasharray: 100; }
@@ -433,7 +433,7 @@ html:not(.js) .has-sub:hover > .sub, html:not(.js) .has-sub:focus-within > .sub,
   .has-sub.open > .sub, .js.menu-open .mast nav { animation: fade 220ms var(--ease); }
 
   /* the day bar's open hours wipe in from 10am */
-  .daybar-open { transition: clip-path 700ms var(--ease) 120ms; }
+  .daybar-open { clip-path: inset(0); transition: clip-path 700ms var(--ease) 120ms; }
   .js .daybar[data-watch]:not(.seen) .daybar-open { clip-path: inset(0 100% 0 0); }
   .daybar-now { transition: opacity var(--t) linear 700ms; }
   .js .daybar[data-watch]:not(.seen) .daybar-now { opacity: 0; }
