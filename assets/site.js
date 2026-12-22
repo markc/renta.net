@@ -22,19 +22,39 @@
       menuBtn.focus();
     });
     $$('.nav a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+    /* Tabbing out of the open panel closes it, so focus never goes behind it. */
+    document.addEventListener('focusin', (e) => {
+      if (root.classList.contains('menu-open') && !e.target.closest('.mast nav, .menu-btn')) setMenu(false);
+    });
   }
 
-  /* ---------- Services submenu (hover and focus already open it) ---------- */
+  /* ---------- Services submenu ----------
+     With scripts on, .open alone shows the list, so aria-expanded always
+     matches what is on screen. A mouse opens it by hovering; a click or Enter
+     pins it open. Escape, a click elsewhere or focus leaving closes it.
+     Without scripts, CSS hover and focus-within open it instead. */
   $$('.has-sub').forEach((li) => {
     const btn = $('.sub-btn', li);
-    const set = (open) => { li.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); };
-    /* Hover and focus open the list in CSS, so Escape has to hold it shut
-       (.shut) until the pointer or the focus has left and come back. */
-    const shut = (on) => li.classList.toggle('shut', on);
-    btn.addEventListener('click', () => { const open = li.classList.contains('shut') || !li.classList.contains('open'); shut(false); set(open); });
-    li.addEventListener('keydown', (e) => { if (e.key === 'Escape') { set(false); shut(true); btn.focus(); } });
-    li.addEventListener('mouseleave', () => shut(false));
-    li.addEventListener('focusout', (e) => { if (!li.contains(e.relatedTarget)) shut(false); });
+    let pinned = false;
+    const set = (open) => {
+      li.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open);
+      if (!open) pinned = false;
+    };
+    btn.addEventListener('click', () => {
+      if (pinned) return set(false);
+      set(true);
+      pinned = true;
+    });
+    li.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') set(true); });
+    li.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && !pinned) set(false); });
+    li.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !li.classList.contains('open')) return;
+      e.stopPropagation();
+      set(false);
+      btn.focus();
+    });
+    li.addEventListener('focusout', (e) => { if (e.relatedTarget && !li.contains(e.relatedTarget)) set(false); });
     document.addEventListener('click', (e) => { if (!li.contains(e.target)) set(false); });
   });
 
@@ -83,12 +103,16 @@
   const hour = (d) => `${((d.getHours() + 11) % 12) + 1}${d.getMinutes() ? ':' + String(d.getMinutes()).padStart(2, '0') : ''}${d.getHours() < 12 ? 'am' : 'pm'}`;
   $$('[data-daybar]').forEach((bar) => {
     const mark = $('.daybar-now', bar), say = $('[data-daybar-now]', bar), local = $('[data-daybar-local]', bar);
+    /* The hours are already printed beside the contact details, so with
+       scripts on the fixed sentence gives way to the time and the answer. */
+    const fixed = $('[data-daybar-static]', bar);
+    if (fixed) fixed.hidden = true;
     const tick = () => {
       const t = new Date(Date.now() + 10 * 3600e3);
       const h = t.getUTCHours(), m = t.getUTCMinutes();
       mark.hidden = false;
       mark.style.left = `${(((h * 60 + m) / 1440) * 100).toFixed(2)}%`;
-      say.textContent = `It is ${clock(h, m)} AEST now, ${h >= 10 && h < 18 ? 'inside' : 'outside'} phone hours.`;
+      say.textContent = `${clock(h, m)} AEST \u00b7 ${h >= 10 && h < 18 ? 'Inside' : 'Outside'} phone hours.`;
     };
     tick();
     setInterval(tick, 30000);
@@ -96,7 +120,7 @@
     if (d.getTimezoneOffset() !== -600) {
       const open = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 0, 0));
       const shut = new Date(open.getTime() + 8 * 3600e3);
-      local.textContent = `On your clock that is ${hour(open)} to ${hour(shut)}.`;
+      local.textContent = `On your clock, phone hours are ${hour(open)} to ${hour(shut)}.`;
     }
   });
 })();
