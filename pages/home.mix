@@ -10,20 +10,31 @@
 -- coils, and the last turn running under the phone number (set in HTML over
 -- the artboard) to the three points of the logo.
 fn home_call_art()
-  $at = {x: 340, y: 236, rot: -28, scale: 1.1}
+  -- Artboard 720 x 672. At 1440px one unit is about a pixel, and the text
+  -- column's right edge falls near x = 608: the number and the logo points
+  -- stay left of it, the receiver is allowed past it.
+  $at = {x: 392, y: 258, rot: -28, scale: 1.32}
   $c = hs_at($hs_cord, $at)
   $dir = hs_turn($hs_cord_dir, $at)
-  $axis = [118, 424, 100, 470, 130, 520, 112, 566]
-  $coil = cord_coil({axis: $axis, turns: 6, r0: 30, r1: 15, lean: 0.5})
+  $axis = [122, 474, 102, 512, 136, 556, 116, 596]
+  $coil = cord_coil({axis: $axis, turns: 6, r0: 33, r1: 16, lean: 0.5})
   $t0 = hs_bez($axis, 0)
   $t1 = hs_bez($axis, 1)
-  $lead = "M" .. hs_n($c[0]) .. " " .. hs_n($c[1]) .. "C" .. hs_n($c[0] + $dir[0] * 28) .. " " .. hs_n($c[1] + $dir[1] * 28) .. " " .. hs_n($coil.sx - $t0.tx * 24) .. " " .. hs_n($coil.sy - $t0.ty * 24) .. " " .. hs_n($coil.sx) .. " " .. hs_n($coil.sy)
-  $tail = "M" .. hs_n($coil.ex) .. " " .. hs_n($coil.ey) .. "C" .. hs_n($coil.ex + $t1.tx * 16) .. " " .. hs_n($coil.ey + $t1.ty * 16) .. " 144 596 172 596H566"
-  $h = "<svg class=\"call-svg\" viewBox=\"0 0 640 650\" aria-hidden=\"true\" focusable=\"false\">" .. hs_defs("call")
+  $lead = "M" .. hs_n($c[0]) .. " " .. hs_n($c[1]) .. "C" .. hs_n($c[0] + $dir[0] * 32) .. " " .. hs_n($c[1] + $dir[1] * 32) .. " " .. hs_n($coil.sx - $t0.tx * 26) .. " " .. hs_n($coil.sy - $t0.ty * 26) .. " " .. hs_n($coil.sx) .. " " .. hs_n($coil.sy)
+  $tail = "M" .. hs_n($coil.ex) .. " " .. hs_n($coil.ey) .. "C" .. hs_n($coil.ex + $t1.tx * 16) .. " " .. hs_n($coil.ey + $t1.ty * 16) .. " 150 628 180 628H552"
+  $h = "<svg class=\"call-svg\" viewBox=\"0 0 720 672\" aria-hidden=\"true\" focusable=\"false\">" .. hs_defs("call")
   $h = $h .. cord_run($lead) .. $coil.svg .. cord_run($tail)
   $h = $h .. "<path class=\"call-glint\" pathLength=\"100\" d=\"" .. $tail .. "\"/>"
-  $h = $h .. "<g class=\"call-points\"><path d=\"M566 596L594 570L612 602Z\"/><circle class=\"dw-pt\" cx=\"594\" cy=\"570\" r=\"7\"/><circle class=\"dw-pt\" cx=\"612\" cy=\"602\" r=\"7\"/><circle class=\"dw-pt-red\" cx=\"566\" cy=\"596\" r=\"9\"/></g>"
-  $h = $h .. "<g class=\"call-rings\"><path d=\"M559.900 105.600A46 46 0 0 1 592.400 138.100\"/><path d=\"M564.600 88.200A64 64 0 0 1 609.800 133.400\"/><path d=\"M569.200 70.800A82 82 0 0 1 627.200 128.800\"/></g>"
+  $h = $h .. "<g class=\"call-points\"><path d=\"M552 628L580 603L598 637Z\"/><circle class=\"dw-pt\" cx=\"580\" cy=\"603\" r=\"7\"/><circle class=\"dw-pt\" cx=\"598\" cy=\"637\" r=\"7\"/><circle class=\"dw-pt-red\" cx=\"552\" cy=\"628\" r=\"9\"/></g>"
+  -- three ring marks off the back of the earpiece, shown while it rings
+  $rc = hs_at([418, 150], $at)
+  $rings = ""
+  for $r in [84, 106, 128]
+    $a0 = -98 * pi() / 180
+    $a1 = -48 * pi() / 180
+    $rings = $rings .. "<path d=\"M" .. hs_n($rc[0] + $r * cos($a0)) .. " " .. hs_n($rc[1] + $r * sin($a0)) .. "A" .. to_string($r) .. " " .. to_string($r) .. " 0 0 1 " .. hs_n($rc[0] + $r * cos($a1)) .. " " .. hs_n($rc[1] + $r * sin($a1)) .. "\"/>"
+  end
+  $h = $h .. "<g class=\"call-rings\">" .. $rings .. "</g>"
   $h = $h .. "<g class=\"call-receiver\">" .. hs_place(hs_receiver("call"), $at) .. "</g>"
   return $h .. "</svg>"
 end
