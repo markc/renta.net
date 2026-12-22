@@ -23,6 +23,22 @@ AI-assisted development.
 | `webd/home.mix` | The webd handler that serves `/` with security headers. |
 | `deploy.conf.example.mix` | Template for the local, untracked `deploy.conf.mix`. |
 
+## Pages
+
+Each page has its own layout and takes the form of a real thing, so no two
+look alike. Names a page defines are prefixed with the page's name
+(`home_call()`, `$linux_art`), because every included file shares one scope.
+
+| Page | Script and styles | What it is drawn as |
+|---|---|---|
+| `/` | `pages/home.mix`, `home.css` | The red handset and its cord, a directory, the capacity chart in unit marks, the opening-hours sign. |
+| `/services/` | `services.mix`, `services.css` | An exploded hosting plan (MixViu, container, Proxmox), a mail move, the Debian VM routes. |
+| `/pricing/` | `pricing.mix`, `pricing.css`, `pricing.js` | A price table in unit marks and the calculator, which itemises a docket. |
+| `/email/` | `email.mix`, `email.css` | An airmail envelope, a mailbox move, an example message header. |
+| `/development/` | `development.mix`, `development.css` | The home page inside a browser and a phone, a brief, an excerpt of this site's own source. |
+| `/linux/` | `linux.mix`, `linux.css`, `linux.js` | The support line, a server bench, a desktop tour and a printable install checklist. |
+| `/about/` | `about.mix`, `about.css` | The year 1998 with the cord through it, a letter, a timeline to scale, a letterhead. |
+
 ## Use
 
 ```
