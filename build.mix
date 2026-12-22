@@ -33,7 +33,6 @@ include "lib/data.mix"
 include "lib/handset.mix"
 include "lib/layout.mix"
 include "lib/parts.mix"
-include "lib/legacy.mix"
 
 include "pages/home.mix"
 include "pages/services.mix"

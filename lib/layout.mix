@@ -1,12 +1,11 @@
 -- The frame every page shares: masthead, footer directory, <head>, and the
 -- writer. Included by build.mix after data.mix and icons.mix.
 --
---   write_page(path, {title, desc, body, page, head?, legacy?})
+--   write_page(path, {title, desc, body, page, head?})
 --     page    short name ("home", "pricing"). If assets/pages/<page>.css or
 --             assets/pages/<page>.js exists it is loaded on that page only,
 --             with a content-hash version.
 --     head    extra markup for <head> (the home JSON-LD block)
---     legacy  true while a page still uses the pre-redesign components
 
 fn asset_v($rel)
   return left(hash_file($root .. "/assets/" .. $rel), 10)
@@ -59,9 +58,6 @@ fn layout($o)
   $page = $o.page ?? ""
   $css = "<link rel=\"stylesheet\" href=\"/rn/site.css?v=" .. asset_v("site.css") .. "\">"
   $js = "<script defer src=\"/rn/site.js?v=" .. asset_v("site.js") .. "\"></script>"
-  if $o.legacy ?? false then
-    $css = $css .. "\n<link rel=\"stylesheet\" href=\"/rn/legacy.css?v=" .. asset_v("legacy.css") .. "\">"
-  end
   if $page != "" and is_file($root .. "/assets/pages/" .. $page .. ".css") then
     $css = $css .. "\n<link rel=\"stylesheet\" href=\"/rn/pages/" .. $page .. ".css?v=" .. asset_v("pages/" .. $page .. ".css") .. "\">"
   end

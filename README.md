@@ -14,11 +14,9 @@ AI-assisted development.
 | `lib/handset.mix` | The red handset: receiver, cups and coiled cord as SVG parts. |
 | `lib/layout.mix` | Masthead, footer directory, `<head>` and `write_page()`. |
 | `lib/parts.mix` | Small shared parts: contact links, the AEST day bar, paper, docket and terminal artefacts. |
-| `lib/legacy.mix` | Helpers for pages still on the pre-redesign components. |
 | `pages/<name>.mix` | One page each: its copy, its drawings and its `write_page()` call. |
 | `assets/` | `site.css`, `site.js`, `theme.js`, fonts. Published under `/rn/`. |
 | `assets/pages/<name>.css`, `.js` | A page's own styles and script, loaded on that page only. |
-| `assets/legacy.css` | Pre-redesign component styles, loaded only by pages that pass `legacy: true`. |
 | `static/` | Copied to the web root as is: `favicon.ico`, `ai.txt`. |
 | `deploy.mix` | Build, rsync to the web server, refresh the `/` handler, purge the CDN. |
 | `serve.mix` | Local preview of `dist/` on http://127.0.0.1:8099. |
