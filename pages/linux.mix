@@ -1,11 +1,18 @@
 -- Support line, bench and desktop tour.
 $linux_coil = cord_coil({axis:[76,266,110,266,190,266,236,266], turns:7, r0:23, r1:14})
 $linux_receiver = hs_place(hs_receiver("linux"), {x:223,y:114,scale:.82,rot:-17})
-$linux_wire = cord_run("M58 184Q11 243 76 243M236 252Q272 252 273 213L339 254L273 295M367 295H460")
+-- The lead leaves the coil, crosses into a terminal window and becomes the
+-- prompt. The cursor after it is the machine's, so it is blue.
+$linux_wire = cord_run("M58 184Q11 243 76 243M236 252C266 252 262 228 292 228L352 263L292 298")
 $linux_defs = hs_defs("linux")
 $linux_art = <<EOF
-<svg viewBox="0 0 500 325" aria-hidden="true">
-${linux_defs}${linux_wire}${linux_coil.svg}${linux_receiver}
+<svg viewBox="0 0 500 345" aria-hidden="true">
+${linux_defs}
+<rect class="dw-shadow" x="261" y="191" width="232" height="146" rx="9"/>
+<rect class="linux-term" x="254" y="184" width="232" height="146" rx="9"/>
+<path class="linux-term-bar" d="M254 205H486M268 195h1M279 195h1M290 195h1"/>
+<rect class="linux-cursor" x="374" y="270" width="46" height="30" rx="2"/>
+${linux_wire}${linux_coil.svg}${linux_receiver}
 </svg>
 EOF
 $linux_servers = <<EOF

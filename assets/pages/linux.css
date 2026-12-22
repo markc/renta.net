@@ -5,6 +5,9 @@ main h2 { margin-bottom:24px; }
 .direct p { margin-top:20px; max-width:31em; }
 .direct nav { grid-column:1/-1; display:flex; gap:14px 32px; align-items:center; flex-wrap:wrap; padding-block:16px; border-block:1px solid var(--rule2); }
 .direct nav b { margin-right:auto; }
+.linux-term { fill:var(--term); stroke:var(--ink); stroke-width:3; }
+.linux-term-bar { fill:none; stroke:var(--term-ink2); stroke-width:3; stroke-linecap:round; opacity:.7; }
+.linux-cursor { fill:var(--blue-on-term, #8ccbf5); }
 .panorama { display:grid; grid-template-columns:1fr 1fr; }
 .bench { display:block; width:100%; stroke:var(--ink); stroke-width:3; stroke-linejoin:round; fill:var(--card); }
 .bench text { font:800 23px var(--display); stroke:none; fill:var(--page); text-anchor:middle; }
