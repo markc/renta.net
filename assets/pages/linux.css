@@ -8,6 +8,21 @@ main h2 { margin-bottom:24px; }
 .linux-term { fill:var(--term); stroke:var(--ink); stroke-width:3; }
 .linux-term-bar { fill:none; stroke:var(--term-ink2); stroke-width:3; stroke-linecap:round; opacity:.7; }
 .linux-cursor { fill:var(--blue-on-term, #8ccbf5); }
+@media screen and (prefers-reduced-motion:no-preference) {
+  .linux-prompt path { stroke-dasharray:210; animation:linux-type 680ms var(--ease); }
+  @keyframes linux-type { from { stroke-dashoffset:210; } to { stroke-dashoffset:0; } }
+  .linux-cursor { animation:linux-blink 480ms steps(1) 680ms 3; }
+  @keyframes linux-blink { from, to { opacity:1; } 50% { opacity:0; } }
+  /* The tops of the machines can be visible on load. Watch the bench surface. */
+  .panorama [pathLength] { stroke-dasharray:100; }
+  .js .panorama [data-watch]:not(.seen) ~ [pathLength] { stroke-dashoffset:100; }
+  .panorama .seen ~ [pathLength] { animation:draw 600ms linear backwards; }
+  .panorama > div+div { --join:600ms; }
+  .panorama .seen ~ .inlet { animation-delay:var(--join); animation-duration:120ms; }
+  .panorama .seen ~ .patch { animation-delay:calc(var(--join) + 120ms); animation-duration:240ms; }
+  .panorama .seen ~ .monitor { animation-delay:calc(var(--join) + 360ms); animation-duration:240ms; }
+  @media(max-width:730px) { .panorama > div+div { --join:0ms; } }
+}
 .panorama { display:grid; grid-template-columns:1fr 1fr; }
 .bench { display:block; width:100%; stroke:var(--ink); stroke-width:3; stroke-linejoin:round; fill:var(--card); }
 .bench text { font:800 23px var(--display); stroke:none; fill:var(--page); text-anchor:middle; }
@@ -52,7 +67,7 @@ main dd { margin:0; }
 .guide label { display:flex; align-items:start; gap:14px; min-height:44px; padding:9px 0; cursor:pointer; }
 .guide input { width:26px; height:26px; flex:none; margin:0; accent-color:var(--red); cursor:pointer; }
 .guide input:checked+span { color:var(--ink2); }
-.guide strong { display:block; border-left:4px solid; color:var(--red); padding-left:12px; margin-bottom:8px; }
+.guide strong { display:block; border-left:4px solid var(--red); color:var(--ink); font-weight:700; padding-left:12px; margin-bottom:8px; }
 .guide .step { max-width:260px; }
 #install .contact-tel, .guide strong a { display:inline-block; }
 .guide input { outline:1px solid var(--ink2); outline-offset:-1px; }
@@ -102,7 +117,10 @@ details .contact-tel, details .contact-mail { font-size:inherit; }
   .support dd:last-of-type { grid-row:3; }
 }
 @media print {
-  main > :not(.wrap:last-child), main > .wrap:last-child > :not(#install), .foot, .guide nav, .step, #print-guide { display:none !important; }
+  details::details-content { content-visibility:visible; }
+  summary { list-style:none; }
+  .printing-guide main > :not(.wrap:last-child), .printing-guide main > .wrap:last-child > :not(#install),
+  .printing-guide .foot, .guide nav, .printing-guide .step, #print-guide { display:none !important; }
   #install, .guide { display:block; margin:0; }
   .guide li { display:block; break-inside:avoid; padding-block:10pt; }
   .guide h3 { font-size:14pt; }

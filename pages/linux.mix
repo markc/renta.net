@@ -3,7 +3,8 @@ $linux_coil = cord_coil({axis:[76,266,110,266,190,266,236,266], turns:7, r0:23, 
 $linux_receiver = hs_place(hs_receiver("linux-hs"), {x:223,y:114,scale:.82,rot:-17})
 -- The lead leaves the coil, crosses into a terminal window and becomes the
 -- prompt. The cursor after it is the machine's, so it is blue.
-$linux_wire = cord_run("M58 184Q11 243 76 243M236 252C266 252 262 228 292 228L352 263L292 298")
+$linux_wire = cord_run("M58 184Q11 243 76 243")
+$linux_prompt = cord_run("M236 252C266 252 262 228 292 228L352 263L292 298")
 -- The handset takes its own id prefix: hs_defs("linux") would define a second
 -- "linux-hatch" beside the bench pattern below.
 $linux_defs = hs_defs("linux-hs")
@@ -14,7 +15,7 @@ ${linux_defs}
 <rect class="linux-term" x="254" y="184" width="232" height="146" rx="9"/>
 <path class="linux-term-bar" d="M254 205H486M268 195h1M279 195h1M290 195h1"/>
 <rect class="linux-cursor" x="374" y="270" width="46" height="30" rx="2"/>
-${linux_wire}${linux_coil.svg}${linux_receiver}
+${linux_wire}<g class="linux-prompt">${linux_prompt}</g>${linux_coil.svg}${linux_receiver}
 </svg>
 EOF
 $linux_servers = <<EOF
@@ -33,7 +34,7 @@ $linux_servers = <<EOF
 <use href="#linux-bay"/></g>
 <g id="linux-label"><circle r="20" stroke="var(--page)" fill="var(--blue)"/></g>
 </defs>
-<path d="M16 269L74 238H600V269Z" stroke="none" fill="url(#linux-hatch)"/>
+<path data-watch d="M16 269L74 238H600V269Z" stroke="none" fill="url(#linux-hatch)"/>
 <path d="M0 270H600"/>
 <path d="M54 250V74L106 42H232V218L180 250Z"/>
 <path d="M54 74H180L232 42M180 74V250"/>
@@ -48,7 +49,7 @@ $linux_servers = <<EOF
 <path d="M308 135V95l35-23h160v39l-34 24Z" fill="var(--page)"/>
 <path d="M308 95H469L503 72M469 95V135"/>
 <path d="M322 108h34v13h-34zm47 0h34v13h-34zm47 0h34v13h-34z" fill="var(--blue)"/>
-<path d="M232 175C295 175 221 257 298 257H519Q543 257 543 230T570 204H600" stroke="var(--blue)" stroke-width="5" fill="none"/>
+<path pathLength="100" d="M232 175C295 175 221 257 298 257H519Q543 257 543 230T570 204H600" stroke="var(--blue)" stroke-width="5" fill="none"/>
 <path d="M88 40V20H42M376 72V32H421" fill="none"/>
 <use href="#linux-label" x="36" y="22"/><use href="#linux-label" x="429" y="32"/>
 <text x="36" y="30">1</text><text x="429" y="40">2</text>
@@ -59,14 +60,15 @@ $linux_desks = <<EOF
 <defs>
 <g id="linux-port"><path d="M0 0H20V14H0Z" fill="var(--ink)"/><path d="M4 2v5m6-5v5m6-5v5" stroke-width="2" stroke="var(--page)"/></g>
 </defs>
-<path d="M0 238H520L586 269H0Z" stroke="none" fill="url(#linux-hatch)"/>
+<path data-watch d="M0 238H520L586 269H0Z" stroke="none" fill="url(#linux-hatch)"/>
 <path d="M0 270H600"/>
-<path d="M0 204H85M231 180C281 180 220 240 385 240" stroke="var(--blue)" stroke-width="5" fill="none"/>
+<path class="inlet" pathLength="100" d="M0 204H85" stroke="var(--blue)" stroke-width="5" fill="none"/>
+<path class="monitor" pathLength="100" d="M231 180C281 180 220 240 385 240" stroke="var(--blue)" stroke-width="5" fill="none"/>
 <path d="M44 212L86 175H258V214L216 250H44Z"/>
 <path d="M44 212H216L258 175M216 212V250L258 214V175Z" fill="url(#linux-hatch)"/>
 <use href="#linux-port" x="54" y="225"/><use href="#linux-port" x="82" y="225"/><use href="#linux-port" x="110" y="225"/><use href="#linux-port" x="138" y="225"/>
 <circle cx="190" cy="232" r="6" fill="var(--blue)"/>
-<path d="M78 232C61 232 46 261 91 261H170Q213 261 213 232H196" stroke="var(--blue)" stroke-width="4" fill="none"/>
+<path class="patch" pathLength="100" d="M78 232C61 232 46 261 91 261H170Q213 261 213 232H196" stroke="var(--blue)" stroke-width="4" fill="none"/>
 <path d="M393 180v40l-40 10H490l-39-10V180Z"/>
 <rect x="291" y="43" width="262" height="160" rx="9"/>
 <path d="M303 55H541V184H303Z" fill="var(--page)"/>
@@ -216,7 +218,7 @@ ${linux_art}
 <li><b>Linux desktops</b>Help with <a href="#install">installing CachyOS</a>, getting to know KDE Plasma and maintaining your desktop.</li></ol></div>
 </div></section>
 <section id="tools">
-<div><h2>Software index</h2>
+<div><h2 data-watch="rise">Software index</h2>
 <nav aria-label="Software"><a href="#web">Web</a> / <a href="#data">Data</a> / <a href="#mail">Mail</a> / <a href="#network">Network</a></nav></div>
 <div class="index">
 <div><h3 id="web">Web</h3><dl>
@@ -245,7 +247,7 @@ ${linux_art}
 <h2>CachyOS with KDE Plasma</h2>
 <p>Moving from Windows? We recommend <a href="https://cachyos.org">CachyOS</a>, a Linux distribution based on Arch, with the <a href="https://kde.org/plasma-desktop">KDE Plasma</a> desktop.</p>
 <div class="desktop">
-<figure>${linux_tour}<figcaption class="mono">Illustrated desktop example</figcaption></figure>
+<figure data-watch="fade">${linux_tour}<figcaption class="mono">Illustrated desktop example</figcaption></figure>
 <ol><li><b>Application launcher</b>Open programs from the bottom left, like the Windows Start menu.</li>
 <li><b>Dolphin</b>Browse folders and move files, much as you would in File Explorer.</li>
 <li><b>System tray</b>Find network and sound controls at the other end of the taskbar.</li></ol></div>
@@ -255,7 +257,7 @@ ${linux_art}
 <p>With ZFS, a snapshot can take you back to an earlier state after a troublesome update. A snapshot on the same drive won’t help if the drive fails. Keep a separate backup.</p></div>
 </div></section>
 <div class="wrap">
-<section class="switch"><h2>Is the switch a good fit?</h2>
+<section class="switch"><h2 data-watch="rise">Is the switch a good fit?</h2>
 <dl>
 <dt>Free to use, with no licence fee</dt><dd>Which Windows apps do you rely on? Can you open your files in a Linux alternative?</dd>
 <dt>Open source and customisable</dt><dd>How do you prefer to organise windows, menus and shortcuts?</dd>
@@ -272,7 +274,7 @@ ${linux_art}
 <ol>${linux_steps}</ol></div>
 <p>For help with any step, call ${linux_tel}.</p>
 </section>
-<section class="support"><h2>Support options</h2>
+<section class="support"><h2 data-watch="fade">Support options</h2>
 <p>We agree on scope and cost before we start.</p>
 <dl><dt>Quick questions by phone or email</dt><dd>Free</dd>
 <dt>Hands-on help over SSH or a call, and Linux consulting</dt><dd>$60/hour</dd>
@@ -284,7 +286,7 @@ ${linux_art}
 <details><summary>When can I contact you?</summary><p>${hours}. Call ${linux_tel} or email ${linux_mail}.</p></details>
 <details><summary>Can you take over a server someone else set up?</summary><p>Yes. We can manage a Debian VM, existing VPS or Proxmox cluster by arrangement. We’ll look at the setup and explain what we find.</p></details></div>
 </section>
-<section class="prepare"><h2>Which system?<br>What changed?<br>What did the message say?</h2>
+<section class="prepare"><h2 data-watch="rise">Which system?<br>What changed?<br>What did the message say?</h2>
 <p>Leave out private details and keep passwords out of email.</p>
 ${linux_contact}${linux_day}</section></div>
 EOF

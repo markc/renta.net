@@ -15,8 +15,8 @@ ${development_coil.svg}
 <g id="dev-logo"><path d="M0 0H19L9 16Z" fill="none" stroke="var(--blue)" stroke-width="2"/><circle r="4"/><circle cx="19" r="4"/><circle cx="9" cy="16" r="5" fill="var(--red)"/></g>
 </defs>
 <g class="dev-dims" stroke="var(--blue)" fill="none" stroke-width="1.5">
-<path d="M14 46V8m0 16H866M866 8V46M910 46V8m0 16h190m0-16V46"/>
-<path d="M30 18L14 24l16 6M850 18l16 6-16 6M925 18l-15 6 15 6M1085 18l15 6-15 6"/>
+<path d="M14 46V8m0 16H866M866 8V46M30 18L14 24l16 6M850 18l16 6-16 6"/>
+<path d="M910 46V8m0 16h190m0-16V46M925 18l-15 6 15 6M1085 18l15 6-15 6"/>
 </g>
 <g class="dev-browser">
 <rect x="26" y="69" width="852" height="410" rx="16" fill="url(#dev-hatch)"/>
@@ -26,31 +26,31 @@ ${development_coil.svg}
 <rect x="170" y="69" width="540" height="30" rx="15"/><path d="M815 84h24m-12-12v24M200 77l-7 7 7 7"/></g>
 <text x="399" y="90" class="url">renta.net</text>
 <use href="#dev-logo" x="56" y="131"/>
-<text x="86" y="147" font-size="22">Renta<tspan fill="var(--red)">NET</tspan></text>
+<text x="86" y="147" font-size="22">RentaNET</text>
 <path d="M416 139h52m24 0h68m24 0h60m24 0h35" stroke="var(--ink2)" stroke-width="6" stroke-linecap="round"/>
 <rect x="728" y="124" width="72" height="30" rx="5" fill="var(--red-solid)"/>
-<text x="54" y="248" font-size="46">Managed Linux<tspan x="54" dy="49">hosting.</tspan><tspan fill="var(--red)" x="54" dy="52">Pick up the phone.</tspan></text>
+<text x="54" y="248" font-size="46">Managed Linux<tspan x="54" dy="49">hosting.</tspan><tspan x="54" dy="52">Pick up the phone.</tspan></text>
 <path d="M58 380H419M58 395H325" stroke="var(--ink2)" stroke-width="5"/>
 <rect x="54" y="415" width="129" height="32" rx="4" fill="var(--red-solid)"/>
 <use href="#dev-call" transform="translate(465 195) scale(.61)"/>
 </g>
-<g class="dev-phone">
+<g class="dev-phone"><g>
 <rect x="824" y="113" width="240" height="412" rx="35" fill="var(--hard)"/>
 <rect x="814" y="104" width="240" height="412" rx="35" class="device-frame"/>
 <path d="M810 181v31m0 13v31m248-68v45M902 128h64M902 498h64" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
 <use href="#dev-logo" x="838" y="151"/>
 <path d="M995 152h30m-30 8h30m-30 8h30" stroke="currentColor" stroke-width="3"/>
-<text x="836" y="212" font-size="25">Managed Linux<tspan x="836" dy="28">hosting.</tspan><tspan x="836" dy="28" fill="var(--red)">Pick up the</tspan><tspan x="836" dy="28" fill="var(--red)">phone.</tspan></text>
+<text x="836" y="212" font-size="25">Managed Linux<tspan x="836" dy="28">hosting.</tspan><tspan x="836" dy="28">Pick up the</tspan><tspan x="836" dy="28">phone.</tspan></text>
 <rect x="837" y="315" width="85" height="22" rx="4" fill="var(--red-solid)"/>
 <use href="#dev-call" transform="translate(846 341) scale(.37)"/>
-</g>
+</g></g>
 </svg>
 EOF
 
 -- The same tag travels through four possible briefs.
 fn development_task($drawing, $title, $copy)
   $development_item = <<EOF
-<li><svg viewBox="0 0 250 166" aria-hidden="true" stroke="var(--blue)" stroke-width="3" stroke-linejoin="round" fill="var(--card)">
+<li data-watch><svg viewBox="0 0 250 166" aria-hidden="true" stroke="var(--blue)" stroke-width="3" stroke-linejoin="round" fill="var(--card)">
 ${drawing}</svg><div><h3>${title}</h3>${copy}</div></li>
 EOF
   return $development_item
@@ -107,28 +107,28 @@ ${development_devices}
 </div>
 <section class="conversation"><div class="wrap">
 <h2>Who decides what?</h2>
-<ol>
+<ol data-watch>
 <li><b>You</b>Describe what you do now and what should change.</li>
 <li><b>Together</b>We agree on the work, the cost and the timing.</li>
 <li><b>RentaNet</b>We build with AI-assisted tools. An experienced person reviews the result with your brief in mind.</li>
 <li><b>You</b>Take delivery of the code and choose where to host it.</li>
 </ol></div></section>
 <div class="wrap">
-<section class="code"><h2>Inside this page</h2>
-<div>${development_source}
+<section class="code"><h2 data-watch="rise">Inside this page</h2>
+<div data-watch="fade">${development_source}
 <p><b>Try the first link.</b> Press Tab when you arrive. The skip link lets you jump past the menu to the main content.</p></div>
 <p>We use clean HTML, CSS and JavaScript, accessible markup and search-friendly metadata. Layouts adapt to the screen. Try the light and dark themes in the menu bar.</p>
 <p>Git records the changes so another developer can follow the work.</p>
 <strong>$120/hour · Scope and cost agreed first</strong>
 </section>
-<section class="terms"><h2>Before work starts</h2>
+<section class="terms"><h2 data-watch="rise">Before work starts</h2>
 <ol>
 <li><h3>What does development cost?</h3><b>$120/hour.</b> We agree on what’s included before we start.</li>
 <li><h3>Who owns the code?</h3><b>You own it.</b> You get the Git repository and its history.</li>
 <li><h3>Do I have to host it with you?</h3><b>Your choice of host.</b> Use RentaNet or your own server.</li>
 <li><h3>Is the work done by a person or by AI?</h3><b>A person reviews the work.</b> The tools help write the code. The person you speak to is responsible for the result.</li>
 </ol></section>
-<section class="briefing"><h2>Describe the job in your own words.</h2>
+<section class="briefing"><h2 data-watch="fade">Describe the job in your own words.</h2>
 <p>At the moment I …</p><p>I’d like to …</p><p>I’ll know it works when …</p>
 <div class="contact-links">${development_mail} ${development_tel} <span class="contact-hours">${hours}</span></div>${development_day}
 </section></div>

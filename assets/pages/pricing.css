@@ -13,10 +13,11 @@ tr, .rates dt, .rates dd { border-bottom:1px solid var(--rule2); }
 tr:focus-within, tr:hover { background:var(--page2); box-shadow:inset 0 -2px var(--red); }
 .plans a { display:inline-flex; align-items:center; min-height:44px; font:800 1.38rem var(--display); gap:.5rem; }
 .plans svg { width:22px; color:var(--red); }
-.plans small { display:block; }
+.plans small.red { display:block; color:var(--ink); font-weight:700; }
+.plans small.red::before { content:""; display:inline-block; width:8px; height:8px; margin-right:7px; border-radius:50%; background:var(--red); }
 .annual { font:800 2.5rem var(--display); letter-spacing:-.04em; }
 .measure { display:flex; align-items:center; gap:10px; justify-content:space-between; }
-.measure span { width:calc(100% - 2rem); display:grid; grid-template-columns:repeat(20,1fr); height:22px; gap:2px; }
+.measure span:first-child { width:calc(100% - 2rem); display:grid; grid-template-columns:repeat(20,1fr); height:22px; gap:2px; }
 .plans td:nth-child(5) { width:30%; padding-left:3%; }
 .key { display:flex; gap:7px; align-items:center; flex-wrap:wrap; margin:16px 0; }
 .key i { width:15px; height:20px; }
@@ -34,13 +35,15 @@ input { width:100%; height:44px; accent-color:var(--red); cursor:pointer; margin
 .roll { width:min(100%,370px); margin:auto; text-align:center; border-top:11px solid var(--ink); border-radius:5px; }
 .estimate { margin:0 4% 32px; text-align:left; }
 .estimate .paper { font-size:1rem; line-height:1.9; }
-.changed { box-shadow:-5px 0 var(--red); padding-left:6px; }
-.sum, .quick { font:800 2.35rem/1.4 var(--display); letter-spacing:-.03em; }
+.estimate .line { padding-left:6px; }
+.changed { box-shadow:-5px 0 var(--red); }
+.sum, .quick { color:var(--red); font:800 2.35rem/1.4 var(--display); letter-spacing:-.03em; position:relative; width:fit-content; }
+.updated::after { content:""; position:absolute; inset:auto 0 0; height:3px; background:var(--red); }
 .fit > p { max-width:31em; font-size:1.25em; }
 @media(min-width:761px) { .ruler { margin-left:5%; } }
 .ruler { float:right; width:45%; display:grid; gap:6px; grid-template-columns:auto repeat(3,1fr); text-align:center; }
 .ruler br { display:block; content:""; }
-.ruler .red { --ink:var(--red); }
+.ruler .u.red { --ink:var(--red); }
 .ruler i { height:28px; }
 .examples { clear:both; padding-top:var(--sp-l); columns:2; column-gap:6vw; }
 .examples p { break-inside:avoid; margin-bottom:16px; }
@@ -56,12 +59,26 @@ input { width:100%; height:44px; accent-color:var(--red); cursor:pointer; margin
 #faq h3 { font-size:1.8rem; }
 details { border-top:1px solid var(--rule2); }
 summary { list-style:none; display:flex; justify-content:space-between; gap:10px; font-weight:700; padding:16px 0; cursor:pointer; }
-summary::after { content:"+"; color:var(--red); }
+summary::after { content:"+"; color:var(--red); font:800 1.4rem/1 var(--display); }
 details[open] summary::after { content:"−"; }
 details p { margin-bottom:24px; }
 .confirm { border-top:6px double; padding-top:var(--sp-l); }
 .confirm h2 { max-width:24em; }
 .contact-links, .daybar { margin-block:32px; }
+@media screen and (prefers-reduced-motion:no-preference) {
+  /* One step per grid track, including the empty tracks in smaller plans. */
+  .plans td .measure span, .measure:has(.seen) span:first-child { animation:pricing-count 700ms steps(20) var(--row,0ms) backwards; }
+  tr:nth-child(2) .measure, dd:nth-of-type(2) .measure { --row:60ms; }
+  tr:nth-child(3) .measure, dd:nth-of-type(3) .measure { --row:120ms; }
+  tr:nth-child(4) .measure, dd:nth-of-type(4) .measure { --row:180ms; }
+  @keyframes pricing-count { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0); } }
+  /* Feed the whole docket a short distance so every price stays readable. */
+  .estimate { clip-path:inset(0 -10px -10px); transition:translate 600ms steps(8), clip-path 600ms steps(8); }
+  .js .roll[data-watch]:not(.seen) .estimate { translate:0 -16px; clip-path:inset(16px -10px -10px); }
+  .updated::after { animation:wipe-x 200ms var(--ease); }
+  .js .brace [data-watch]:not(.seen) path { stroke-dasharray:100; stroke-dashoffset:100; }
+  .brace .seen path { stroke-dasharray:100; animation:draw 600ms var(--ease); }
+}
 @media(max-width:960px) {
   .plans dl { max-width:38rem; margin-inline:auto; }
   .calc { gap:32px; }
@@ -70,7 +87,7 @@ details p { margin-bottom:24px; }
   .plans dt { display:flex; align-items:center; justify-content:space-between; padding-top:10px; font-size:1.3rem; }
   .plans dd { margin:0; padding-bottom:14px; font-size:1rem; border-bottom:1px solid var(--rule2); }
   .measure { margin:5px 0; }
-  .measure span { width:calc(100% - 5em); height:16px; }
+  .measure span:first-child { width:calc(100% - 5em); height:16px; }
   .presets button { padding:0 9px; font-size:1rem; }
   .ruler { font-size:.83rem; }
 }
@@ -85,4 +102,8 @@ details p { margin-bottom:24px; }
   .brace { flex-direction:column; text-align:center; }
   .brace svg { transform:rotate(90deg); margin:-1.1em 0; }
   .rates dt { padding-right:8px; }
+}
+@media print {
+  details::details-content { content-visibility:visible; }
+  summary::after { display:none; }
 }

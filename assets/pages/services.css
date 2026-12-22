@@ -9,24 +9,37 @@ main section { margin-top:var(--sp-xl); }
 .cutaway { display:grid; grid-template-columns:1fr 2fr 1fr; gap:2%; align-items:center; margin-top:32px; }
 .cutaway ol { list-style:none; }
 .cutaway h3, .routes h3 { margin-bottom:10px; }
+.cutaway h3.red { color:var(--red); }
+.mono.red { font-weight:700; border-left:3px solid var(--red); padding-left:10px; }
 .cutaway li { counter-increment:tray; }
 .cutaway li+li { margin-top:28px; }
 .cutaway li h3::before { content:counter(tray); color:var(--blue); font-family:var(--mono); margin-right:12px; }
 .cutaway p, .symptoms p { margin-bottom:18px; }
-@media(prefers-reduced-motion:no-preference) {
-  .rack > g { transition:translate .18s; }
+@media screen and (prefers-reduced-motion:no-preference) {
+  /* The trays meet at the middle rail. Hover moves the outer groups independently. */
+  .rack > g { transition:translate var(--t-fast) var(--ease); }
+  .level1 { --closed:148px; }
+  .level2 { --closed:10px; }
+  .level3 { --closed:-130px; }
+  .rack > g > g { animation:services-open 700ms var(--ease) backwards; }
+  .rack .level2 > g { animation-delay:60ms; }
+  .rack .level1 > g { animation-delay:120ms; }
+  @keyframes services-open { from { translate:0 var(--closed); } }
+  .js .before [data-watch]:not(.seen) path { stroke-dasharray:100; stroke-dashoffset:100; }
+  .rack [pathLength], .before .seen path { stroke-dasharray:100; animation:draw 560ms var(--ease) backwards; }
+  .rack [pathLength] { animation-delay:700ms; }
+  .slip { clip-path:inset(-12px -12px 0); transition:translate 620ms var(--ease), clip-path 620ms var(--ease); }
+  .js .slip[data-watch]:not(.seen) { translate:0 42px; clip-path:inset(-12px -12px 42px); }
   .cutaway:has(li:first-child:is(:hover,:focus-within)) .level1,
   .cutaway:has(li:nth-child(2):hover) .level2,
   .cutaway:has(li:last-child:hover) .level3 { translate:0 -5px; }
-  .before .seen path { animation:draw .55s ease-out; }
-  @keyframes draw { from { stroke-dasharray:100; stroke-dashoffset:100; } to { stroke-dasharray:100; stroke-dashoffset:0; } }
 }
 #email { background:var(--page2); border:2px solid; box-shadow:7px 7px var(--art-shadow); padding:5% 5% 0; display:grid; grid-template-columns:1fr 1fr; gap:6%; position:relative; }
 #email > div:first-child { padding:0 0 15%; }
 #email p, #development > p:last-of-type { margin:22px 0; max-width:56ch; }
 .slip { margin-top:-17%; padding:7% 7% 20%; }
 .slip dl { display:grid; grid-template-columns:auto auto; gap:16px; margin-bottom:0; }
-.slip dt { color:var(--red); font-weight:700; }
+.slip dt { font-weight:700; border-left:3px solid var(--red); padding-left:8px; align-self:start; }
 .slip dd { margin:0; }
 .flap { position:absolute; bottom:0; right:2%; width:51%; height:5vw; max-height:76px; }
 .before { display:grid; grid-template-columns:1fr .7fr 2.5fr; gap:4%; align-items:center; margin:22px 0 36px; }

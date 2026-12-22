@@ -20,7 +20,7 @@ EOF
   $pricing_m = <<EOF
 <dt>${pricing_link}<strong>$${pricing_p.price}/year</strong></dt>
 <dd>${pricing_pick}${pricing_p.cpu} vCPU · ${pricing_p.ram} GB RAM · ${pricing_p.disk} GB NVMe
-<div class="measure"><span aria-hidden="true">${pricing_marks}</span>${pricing_n} units</div>About $${pricing_p.month} a month</dd>
+<div class="measure"><span aria-hidden="true">${pricing_marks}</span><span data-watch>${pricing_n} units</span></div>About $${pricing_p.month} a month</dd>
 EOF
   $pricing_small = $pricing_small .. $pricing_m
   $pricing_b = <<EOF
@@ -89,17 +89,17 @@ $pricing_body = <<EOF
 <label for="c-disk">NVMe storage <span id="o-disk">20 GB</span></label><input type="range" id="c-disk" min="10" max="160" step="10" value="20">
 <p class="muted">Need more than the sliders allow? <a href="${mail}">Ask us</a>.</p>
 </div></div>
-<div class="roll">${pricing_bill}
+<div class="roll" data-watch>${pricing_bill}
 <a class="btn red" id="o-mail" href="${mail}?subject=Hosting%20enquiry%3A%202%20vCPU%20%2F%202%20GB%20RAM%20%2F%2020%20GB%20NVMe%20(%24139%2Fyear)">Enquire about this setup ${ico.arrow}</a></div>
 <p class="sr" role="status"></p>
 </div></section>
 <div class="wrap">
-<section class="fit"><h2>What takes up space?</h2>
-<div class="ruler mono" aria-hidden="true">
+<section class="fit"><h2 data-watch="rise">What takes up space?</h2>
+<div class="ruler mono" data-watch="fade" aria-hidden="true">
 <span>Processor</span><i class="u c"></i><i class="u c"></i><br>
 <span>Memory</span><i class="u r"></i><i class="u r"></i><br>
 <span>Storage</span><i class="u d"></i><i class="u d"></i><i class="u r red"></i>
-<span></span><span>10 GB</span><span>20 GB</span><b class="red">30 GB</b>
+<span></span><span>10 GB</span><span>20 GB</span><b>30 GB</b>
 </div>
 <p>Say Standard suits your site, but you want 30 GB for files and mail. Keep the processor and memory. One extra storage unit takes the annual estimate from <b>$139 to $159</b>.</p>
 <div class="examples">${pricing_fit}</div>
@@ -107,7 +107,7 @@ $pricing_body = <<EOF
 <section class="rates">
 <h2>Adding capacity</h2>
 <div class="brace"><p>1 vCPU<br>1 GB memory<br>10 GB NVMe storage</p>
-<svg viewBox="0 0 50 160" aria-hidden="true"><path d="M2 2C45 2 4 80 48 80C4 80 45 158 2 158" fill="none" stroke="currentColor" stroke-width="4"/></svg>
+<svg data-watch viewBox="0 0 50 160" aria-hidden="true"><path pathLength="100" d="M2 2C45 2 4 80 48 80C4 80 45 158 2 158" fill="none" stroke="currentColor" stroke-width="4"/></svg>
 <b>+$20/year each</b></div>
 <dl><dt>Routine management</dt><dd>Included</dd>
 <dt><a href="/linux/">Hands-on help and Linux consulting</a></dt><dd>$60/hour</dd>
@@ -115,7 +115,7 @@ $pricing_body = <<EOF
 <p>Ask for a quote on bulk storage, dedicated IPv4, managed Debian VMs or management of an existing server.</p>
 </section>
 <section id="faq">${pricing_questions}</div></section>
-<section class="confirm"><h2>Moving a site? Ask us to confirm the plan and the move.</h2>
+<section class="confirm"><h2 data-watch="rise">Moving a site? Ask us to confirm the plan and the move.</h2>
 ${pricing_contact}${pricing_day}<a class="go" href="#calculator">Back to the calculator ${ico.arrow}</a></section></div>
 EOF
 

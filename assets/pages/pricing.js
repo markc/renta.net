@@ -5,6 +5,7 @@
   const sliders = names.map(name => get('c-' + name));
   const status = document.querySelector('.calc [role=status]');
   const quick = document.querySelector('.quick');
+  const totals = [quick, document.querySelector('.sum')];
 
   function update(changed) {
     const values = sliders.map(input => input.valueAsNumber);
@@ -23,9 +24,15 @@
     });
     presets.forEach(button => button.setAttribute('aria-pressed', button.dataset.set === values.join(',')));
     get('o-units').textContent = units;
+    const priceChanged = get('o-total').textContent !== String(price);
     get('o-total').textContent = price;
     get('o-month').textContent = (price / 12).toFixed(2);
     quick.textContent = '$' + price + '/year';
+    if (priceChanged) {
+      totals.forEach(total => total.classList.remove('updated'));
+      void quick.offsetWidth; // Restart the rule even on successive slider ticks.
+      totals.forEach(total => total.classList.add('updated'));
+    }
     const subject = 'Hosting enquiry: ' + specs.join(' / ') + ' (' + quick.textContent + ')';
     get('o-mail').href = 'mailto:admin@renta.net?subject=' + encodeURIComponent(subject);
   }

@@ -5,52 +5,54 @@ $email_stamp = <<EOF
 <svg class="postmark" viewBox="0 0 320 200" aria-hidden="true">
 ${email_defs}
 <g transform="rotate(7 223 96)">
-<rect x="150" y="13" width="147" height="173" fill="#ba2534" stroke="var(--paper)" stroke-width="9" stroke-dasharray="5 5"/>
+<rect x="150" y="13" width="147" height="173" fill="var(--red)" stroke="var(--paper)" stroke-width="9" stroke-dasharray="5 5"/>
 <path fill="#f9f6ee" d="M161 24H286V175H161z"/>
 <path fill="#c6e5f7" d="M165 28H282V152H165z"/>
 <path fill="#1a6a9e" d="M165 130Q200 114 224 130T282 115V152H165Z"/>
 <path fill="none" stroke="white" stroke-width="2" d="M165 140q36-17 59-1t58-4M165 145q36-17 59-1t58-4"/>
 <path d="M173 39H198L185 60Z" stroke="#0d2030" fill="none" stroke-width="2"/>
-<circle cx="173" cy="39" r="5" fill="white"/><circle cx="198" cy="39" r="5" fill="white"/><circle cx="185" cy="60" r="6" fill="#ba2534"/>
+<circle cx="173" cy="39" r="5" fill="white"/><circle cx="198" cy="39" r="5" fill="white"/><circle cx="185" cy="60" r="6" fill="var(--red)"/>
 ${email_handset}
-<path d="M168 163H189M256 163H278" stroke="#ba2534" stroke-width="2"/>
+<path d="M168 163H189M256 163H278" stroke="var(--red)" stroke-width="2"/>
 <text x="223" y="169" text-anchor="middle" font-size="15" font-weight="800">1998</text></g>
 <g fill="none" stroke="currentColor" stroke-width="3" opacity=".78" transform="rotate(-9 108 123)">
-<circle cx="116" cy="126" r="54"/><circle cx="116" cy="126" r="47" stroke-width="1.5"/>
+<g class="cancel"><circle cx="116" cy="126" r="54"/><circle cx="116" cy="126" r="47" stroke-width="1.5"/>
 <path id="post-wave" d="M5 112q21-11 42 0t42 0t42 0t42 0t42 0"/>
 <use href="#post-wave" y="13"/><use href="#post-wave" y="26"/>
-</g></svg>
+</g></g></svg>
 EOF
 $email_folder = <<EOF
 <svg viewBox="0 0 600 320" aria-hidden="true" stroke="var(--ink)" stroke-linejoin="round" stroke-width="3">
 <defs><pattern id="file-lines" width="7" height="7" patternTransform="rotate(35)" patternUnits="userSpaceOnUse"><path d="M1 0V7" stroke-width="2"/></pattern></defs>
 <path d="M10 285H591" stroke-width="2"/>
-<g id="mailbox">
+<g id="mailbox" data-watch>
 <path d="M34 285V117q0-9 9-9h64l16 17h125v160Z" fill="var(--blue)"/>
-<path d="M44 285V139H251V285Z" fill="var(--page)"/>
-<g transform="rotate(-8 146 149)">
+<path d="M44 285V139H251V285Z" fill="var(--page)"/></g>
+<g id="envelope" transform="rotate(-8 146 149)">
 <rect x="61" y="63" width="166" height="122" fill="var(--card)"/>
 <path d="M61 63l83 67 83-67M61 185l63-71m103 71-63-71" fill="none" stroke-width="2"/>
 <circle cx="144" cy="132" r="12" fill="var(--blue)"/></g>
-<path d="M34 285L53 168H283L264 285Z" fill="var(--card)"/>
+<g id="pocket"><path d="M34 285L53 168H283L264 285Z" fill="var(--card)"/>
 <path d="M34 285L53 168H283L264 285Z" fill="url(#file-lines)" stroke="var(--blue)"/>
 <path d="M33 284L58 178H282L267 285Z" fill="var(--page)"/>
 <path d="M92 207H237L231 252H86Z" fill="var(--card)" stroke-width="2"/>
 <path d="M106 223H201M104 235H167" stroke="var(--blue)" stroke-width="5"/>
-</g><use href="#mailbox" x="290"/>
+</g><g transform="translate(290 0)">
+<use href="#mailbox"/><g class="delivery"><use href="#envelope"/></g><use href="#pocket"/>
+</g>
 <path d="M300 74V306" stroke-dasharray="4 8" stroke-width="1.5"/>
-<path d="M205 57Q302-20 399 57l-9-24m9 24-27 1" stroke="var(--blue)" stroke-width="6" fill="none"/>
+<path pathLength="100" d="M205 57Q302-20 399 57l-9-24m9 24-27 1" stroke="var(--blue)" stroke-width="6" fill="none"/>
 </svg>
 EOF
 $email_header = <<EOF
 <pre>From: hello@example.com.au
 Authentication-Results:
   mx.example.com.au;
-  <b>spf=fail</b>
+  <b class="chip">spf=fail</b>
     smtp.mailfrom=example.com.au;
-  <b class="ok">dkim=pass</b>
+  <b class="chip">dkim=pass</b>
     header.d=example.com.au;
-  <b class="ok">dmarc=pass</b>
+  <b class="chip">dmarc=pass</b>
     header.from=example.com.au</pre>
 EOF
 $email_example = term("Example message headers", $email_header, "headers")
@@ -75,19 +77,19 @@ ${email_stamp}
 <p><b>Check delivery.</b> We set up spam filtering and investigate missing messages. Check the Junk folder too, in case a message you want gets caught.</p>
 </section></div>
 <section id="authentication"><div class="wrap">
-<h2>How does a receiver check your mail?</h2>
+<h2 data-watch="rise">How does a receiver check your mail?</h2>
 <div class="checks"><div class="paths">
 <p><b>SPF</b> Does the envelope sender’s domain authorise the server that sent the message?</p>
 <strong class="mono">OR</strong>
 <p><b>DKIM</b> Does a signature from the signing domain verify against the signed parts of the message?</p>
 <p><b>DMARC</b> At least one check must pass <em>and</em> its domain must align with the visible From domain.</p>
 </div>
-<div>${email_example}
+<div data-watch>${email_example}
 <p>Here SPF fails. DKIM passes for <b>example.com.au</b>, the domain in From. So DMARC passes.</p></div></div>
 <p class="policy">Your DMARC policy tells receivers how you’d like them to handle failures. You can ask for reports too. Even a pass doesn’t guarantee a spot in the inbox.</p>
 </div></section>
 <div class="wrap">
-<section class="inbox"><h2>From the inbox</h2>
+<section class="inbox"><h2 data-watch="fade">From the inbox</h2>
 <details open><summary>${ico.mail} My mail goes to the recipient’s junk folder. Can you fix it?</summary><p>Usually. We check SPF, DKIM, DMARC and the sending server, then explain what needs changing. Sometimes the cause sits with the receiving provider. We’ll tell you when it does.</p></details>
 <details><summary>${ico.mail} Can you move my existing mailboxes?</summary><p>Yes. We’ll agree on which mailboxes to move and when, then copy your existing mail across.</p></details>
 <details><summary>${ico.mail} Do I need a hosting plan to get email?</summary><p>Email comes with every <a href="/pricing/">managed hosting plan</a>. Hands-on help with your existing setup is $60/hour.</p></details>
