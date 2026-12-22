@@ -1,6 +1,6 @@
 -- Three trays in an exploded rack. The same projected outline aligns all levels.
 $services_art = <<EOF
-<svg viewBox="0 0 580 540" class="rack" stroke="var(--ink)" stroke-width="3" fill="var(--card)" stroke-linejoin="round" aria-hidden="true">
+<svg viewBox="0 0 580 540" class="rack" data-watch="play" stroke="var(--ink)" stroke-width="3" fill="var(--card)" stroke-linejoin="round" aria-hidden="true">
 <defs>
 <pattern id="rack-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M1 0V7" stroke="var(--blue)" stroke-width="2"/></pattern>
 <g id="tray">

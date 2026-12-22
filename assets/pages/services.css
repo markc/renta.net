@@ -21,13 +21,16 @@ main section { margin-top:var(--sp-xl); }
   .level1 { --closed:148px; }
   .level2 { --closed:10px; }
   .level3 { --closed:-130px; }
-  .rack > g > g { animation:services-open 700ms var(--ease) backwards; }
-  .rack .level2 > g { animation-delay:60ms; }
-  .rack .level1 > g { animation-delay:120ms; }
+  /* closed until half of it is on screen, so nobody misses it opening */
+  .js .rack:not(.seen) > g > g { translate:0 var(--closed); }
+  .js .rack:not(.seen) [pathLength] { stroke-dasharray:100; stroke-dashoffset:100; }
+  .rack.seen > g > g { animation:services-open 700ms var(--ease) backwards; }
+  .rack.seen .level2 > g { animation-delay:60ms; }
+  .rack.seen .level1 > g { animation-delay:120ms; }
   @keyframes services-open { from { translate:0 var(--closed); } }
   .js .before [data-watch]:not(.seen) path { stroke-dasharray:100; stroke-dashoffset:100; }
-  .rack [pathLength], .before .seen path { stroke-dasharray:100; animation:draw 560ms var(--ease) backwards; }
-  .rack [pathLength] { animation-delay:700ms; }
+  .rack.seen [pathLength], .before .seen path { stroke-dasharray:100; animation:draw 560ms var(--ease) backwards; }
+  .rack.seen [pathLength] { animation-delay:700ms; }
   .slip { clip-path:inset(-12px -12px 0); transition:translate 620ms var(--ease), clip-path 620ms var(--ease); }
   .js .slip[data-watch]:not(.seen) { translate:0 42px; clip-path:inset(-12px -12px 42px); }
   .cutaway:has(li:first-child:is(:hover,:focus-within)) .level1,

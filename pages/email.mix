@@ -50,9 +50,9 @@ Authentication-Results:
   mx.example.com.au;
   <b class="chip">spf=fail</b>
     smtp.mailfrom=example.com.au;
-  <b class="chip">dkim=pass</b>
+  <b class="chip pass">dkim=pass</b>
     header.d=example.com.au;
-  <b class="chip">dmarc=pass</b>
+  <b class="chip pass">dmarc=pass</b>
     header.from=example.com.au</pre>
 EOF
 $email_example = term("Example message headers", $email_header, "headers")

@@ -34,7 +34,7 @@ $red_ok = [
 
 -- Pages whose owner has not yet reconciled its selectors with the list above.
 -- A rule in one of these is reported, not failed. Empty this at the merge.
-$red_pending = ["services", "pricing", "email", "development", "linux"]
+$red_pending = []
 
 fn red_check($root)
   $files = [$root .. "/assets/site.css"]
