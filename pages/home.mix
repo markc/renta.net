@@ -242,10 +242,12 @@ fn home_step_care()
 end
 
 fn home_steps()
-  $svg = "<svg viewBox=\"0 0 240 140\" aria-hidden=\"true\" focusable=\"false\">"
-  $a = $svg .. home_step_talk() .. "</svg>"
-  $b = $svg .. home_step_move() .. "</svg>"
-  $c = $svg .. home_step_care() .. "</svg>"
+  -- Each drawing carries its own stretch of the horizon, far wider than its
+  -- box, so the three join into one line that runs off both sides of the page.
+  $svg = "<svg viewBox=\"-44 0 284 150\" aria-hidden=\"true\" focusable=\"false\"><path class=\"dw-line steps-horizon\" d=\"M-2400 132H2700\"/>"
+  $a = $svg .. home_step_talk() .. "<g class=\"steps-n\"><circle class=\"dw-pt-red\" cx=\"-26\" cy=\"132\" r=\"13\"/><text class=\"on-red\" x=\"-26\" y=\"137\">1</text></g></svg>"
+  $b = $svg .. home_step_move() .. "<g class=\"steps-n\"><circle class=\"dw-pt\" cx=\"-26\" cy=\"132\" r=\"13\"/><text x=\"-26\" y=\"137\">2</text></g></svg>"
+  $c = $svg .. home_step_care() .. "<g class=\"steps-n\"><circle class=\"dw-pt\" cx=\"-26\" cy=\"132\" r=\"13\"/><text x=\"-26\" y=\"137\">3</text></g></svg>"
   $h = <<EOF
 <section class="steps">
 <div class="wrap">
