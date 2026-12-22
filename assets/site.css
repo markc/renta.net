@@ -408,11 +408,9 @@ html:not(.js) .has-sub:hover > .sub, html:not(.js) .has-sub:focus-within > .sub,
 @keyframes wipe-y { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
 
 @media screen and (prefers-reduced-motion: no-preference) {
-  /* page to page: a short cross-fade under a masthead that holds still */
+  /* page to page: a short cross-fade; the masthead is the same on both pages, so it holds still */
   @view-transition { navigation: auto; }
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 180ms; }
-  .mast { view-transition-name: mast; }
-  ::view-transition-group(mast) { animation: none; }
 
   /* data-watch="rise": a heading group or short intro below the fold */
   [data-watch="rise"] { transition: opacity var(--t) var(--ease), translate var(--t) var(--ease); }
