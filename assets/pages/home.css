@@ -38,14 +38,22 @@
   .call-svg .call-set { transform-origin: 153.3px 419.3px; animation: home-down 2.2s 1 backwards; }
   .call-svg .call-coil { transform-box: fill-box; transform-origin: 50% 0; animation: home-spring .7s var(--ease) .3s 1 backwards; }
   .call-svg .call-tail path { animation: home-tail .55s var(--ease) .85s 1 backwards; }
-  .call-tri { animation: fade .22s linear 1.3s 1 backwards; }
-  .call-dot { transform-box: fill-box; transform-origin: 50% 50%; animation: stamp var(--t) var(--ease) 1.4s 1 backwards; }
+  .call-svg .call-tri { animation: fade .22s linear 1.3s 1 backwards; }
+  .call-dot { transform-box: fill-box; transform-origin: 50% 50%; }
+  .call-svg .call-dot { animation: stamp var(--t) var(--ease) 1.4s 1 backwards; }
   .call-hello path { animation: call-rings .6s ease-out 1.5s 1; }
   .call-hello path:nth-child(2) { animation-delay: 1.58s !important; }
   .call-hello path:nth-child(3) { animation-delay: 1.66s !important; }
-  /* phones: the flat receiver settles and a light runs the lead to the logo */
-  .call-flat .call-set { transform-origin: 172.3px 239px; animation: home-settle .7s var(--ease) 1 backwards; }
-  .call-flat .call-glint { animation: call-glint .9s ease-out .6s 1; }
+  /* phones: the flat receiver settles, a light runs the lead to the logo and
+     the red point lands. On a short screen the drawing starts below the fold,
+     so it is data-watch="play" and waits until half of it can be seen. */
+  .call-flat .call-set { transform-origin: 172.3px 239px; }
+  .js .call-flat[data-watch]:not(.seen) .call-set { rotate: -6deg; }
+  .js .call-flat[data-watch]:not(.seen) .call-tri, .js .call-flat[data-watch]:not(.seen) .call-dot { opacity: 0; }
+  .call-flat.seen .call-set { animation: home-settle .7s var(--ease) 1 backwards; }
+  .call-flat.seen .call-glint { animation: call-glint .9s ease-out .6s 1; }
+  .call-flat.seen .call-tri { animation: fade .22s linear 1.3s 1 backwards; }
+  .call-flat.seen .call-dot { animation: stamp var(--t) var(--ease) 1.4s 1 backwards; }
 }
 @keyframes home-down {
   0% { rotate: -9deg; animation-timing-function: cubic-bezier(.5, 0, .7, .4); }
@@ -372,10 +380,10 @@
    adds .seen; anything on screen at load gets .now and does not move).
    Nothing here hides a price, the phone number or a control. */
 @media screen and (prefers-reduced-motion: no-preference) {
-  /* 2. a pen goes round the year. At the fold on a desktop it waits for the receiver. */
-  .js .own[data-watch]:not(.seen) .own-year svg { clip-path: inset(-8px 100% -8px -8px); }
-  .own.seen .own-year svg { animation: home-pen .6s var(--ease) 1 backwards; }
-  .js .own.now .own-year svg { animation: home-pen .6s var(--ease) 1.9s 1 backwards !important; }
+  /* 2. a pen goes round the year, once the circle can be seen (data-watch="play":
+     it sits at the foot of the first screen). It waits a beat for the receiver. */
+  .js .own-year svg[data-watch]:not(.seen) { clip-path: inset(-8px 100% -8px -8px); }
+  .own-year svg.seen { animation: home-pen .6s var(--ease) .7s 1 backwards; }
 
   /* 3. the leaders run out to each destination and its arrow lands */
   .dir-list li:nth-child(2) { --d: 70ms; }
