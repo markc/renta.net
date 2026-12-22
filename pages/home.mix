@@ -65,8 +65,7 @@ fn home_call()
 <div class="call-copy">
 <h1>Managed Linux hosting. <span class="red">Pick up the phone.</span></h1>
 <p class="call-lead">We look after your website, email and DNS. Call and speak to a person who knows your setup.</p>
-<p class="call-actions"><a class="btn red" href="/pricing/">Plans from $79/year ${ico.arrow}</a> <a class="go" href="/services/">All services ${ico.arrow}</a></p>
-<p class="call-down"><a href="#services">What do you need a hand with?</a></p>
+<p class="call-actions"><a class="btn red" href="/pricing/">Plans from $79/year ${ico.arrow}</a> <a class="go down" href="#services">Services ${ico.arrow}</a></p>
 </div>
 <div class="call-art">
 ${art}
@@ -147,7 +146,7 @@ fn home_bonnet()
 ${art}
 <div class="bonnet-text">
 <h2>Under the bonnet</h2>
-<p><span class="k">Proxmox</span> runs the Linux container. <span class="k">NVMe</span> is the storage. <span class="k">MixViu</span> brings web, mail, DNS and content management together. <a href="/services/#hosting">How the hosting works</a></p>
+<p>Your Linux container runs on <span class="k">Proxmox</span> with <span class="k">NVMe</span> storage. <span class="k">MixViu</span> brings your website, email, DNS and content management together. <a href="/services/#hosting">How the hosting works</a></p>
 </div>
 </div>
 </section>
@@ -179,10 +178,10 @@ fn home_cap()
 <div class="wrap">
 <div class="cap-head">
 <h2>Same care. <span class="nowrap">Choose the capacity.</span></h2>
-<p>Every container runs the same services. The only thing that changes between plans is capacity, and you can count it.</p>
+<p>Every plan includes the same services. Start with $19 a year and add $20 for each resource unit.</p>
 </div>
 <div class="cap-chart">
-<div class="cap-axis" aria-hidden="true"><span class="cap-axis-base">$19 base</span><div class="cap-axis-units"><span class="cap-axis-label">Resource units at $20 each per year</span><i class="t5">5</i><i class="t10">10</i><i class="t15">15</i><i class="t20">20</i></div></div>
+<div class="cap-axis" aria-hidden="true"><span class="cap-axis-base">$19 base</span><div class="cap-axis-units"><span class="cap-axis-label">Resource units</span><i class="t5">5</i><i class="t10">10</i><i class="t15">15</i><i class="t20">20</i></div></div>
 <ol class="cap-rows">
 ${rows}
 </ol>
@@ -219,7 +218,7 @@ fn home_week()
 <ol class="week-days">
 ${days}
 </ol>
-<p class="week-scale" aria-hidden="true"><span>Each bar is one day, midnight to midnight. The white part is 10am to 6pm.</span></p>
+<p class="week-scale" aria-hidden="true"><span>Each bar shows 24 hours. White marks phone hours.</span></p>
 <p class="week-call">Seven days a week. <a href="${tel}">Call ${phone}</a></p>
 </div>
 </div>
@@ -263,11 +262,11 @@ fn home_steps()
   $h = <<EOF
 <section class="steps">
 <div class="wrap">
-<h2>Moving a site? Here is how it goes.</h2>
+<h2>Moving a site? Here&rsquo;s how it works.</h2>
 <ol class="steps-list">
 <li>${a}<h3>Tell us what runs where</h3><p>Call or email with what you have now: the website, the mailboxes, where the domain lives. We confirm the right plan and review compatibility.</p></li>
-<li>${b}<h3>Agree on the move and cost</h3><p>We agree on any migration work and what it costs before anything changes. Then we provision the container and move things across.</p></li>
-<li>${c}<h3>We look after the server</h3><p>From then on, updates, certificates, backups and monitoring are routine: done with AI-assisted tools, under the supervision of an experienced Linux engineer.</p></li>
+<li>${b}<h3>Agree on the move and cost</h3><p>We agree on the work and the price before anything changes. Then we set up your container and move your site.</p></li>
+<li>${c}<h3>We look after the server</h3><p>From then on we handle updates, certificates, backups and monitoring with AI-assisted tools. An experienced Linux engineer supervises the work.</p></li>
 </ol>
 <p class="steps-more"><a class="go" href="/about/">How we work ${ico.arrow}</a></p>
 </div>
@@ -303,9 +302,9 @@ ${mail}
 <h3>The mail</h3>
 <p class="fork-addr">hello@example.com.au</p>
 <p class="fork-rec">MX &nbsp;10 mail.example.com.au</p>
-<p>Business email at your own domain, with SPF, DKIM and DMARC set up properly. <a href="/email/#authentication">Why a receiver checks a message</a></p>
+<p>Business email at your own domain, with SPF, DKIM and DMARC set up properly. <a href="/email/#authentication">How mail servers check your email</a></p>
 </div>
-<p class="fork-care"><b>One lot of care under both:</b> certificate renewals, security patches, monitoring and daily backups.</p>
+<p class="fork-care"><b>Under both:</b> we renew certificates, apply security patches, monitor the server and back it up daily.</p>
 </div>
 </div>
 </section>
@@ -322,8 +321,8 @@ fn home_ans()
 <div class="ans-col">
 <h2>Three short answers</h2>
 <p><b>What does management include?</b> OS updates, security patches, SSL certificate renewals, monitoring, daily backups and email support. For anything outside routine management, we agree on scope and cost with you first.</p>
-<p><b>What does an extra unit cost?</b> $20 a year. A unit is 1 vCPU, 1 GB of memory or 10 GB of NVMe storage. Another 10 GB of NVMe adds $20 a year. We confirm the new price first.</p>
-<p><b>Can a plan grow later?</b> Yes. Capacity is added one unit at a time, so a plan can grow with you without moving to a different product.</p>
+<p><b>What does an extra unit cost?</b> $20 a year buys 1 vCPU, 1 GB of memory or 10 GB of NVMe storage. We confirm the new price first.</p>
+<p><b>Can a plan grow later?</b> Yes. You can add one unit at a time, so a plan grows with you without moving to a different product.</p>
 <p class="ans-more"><a class="go" href="/pricing/#faq">More questions answered ${ico.arrow}</a></p>
 </div>
 </div>
