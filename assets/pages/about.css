@@ -88,7 +88,8 @@
 .fin-b { margin-top: 26px; text-align: right; color: var(--ink2); }
 .fin-hours { font: 500 .9375rem/1.4 var(--mono); margin-bottom: 6px; }
 .fin .daybar { width: 100%; margin-top: 40px; }
-.fin .daybar-text { text-align: right; }
+.fin .daybar-track, .fin .daybar-scale { margin-left: auto; }
+.fin .daybar-text { text-align: right; margin-left: auto; }
 
 /* ---------- narrower ---------- */
 @media (max-width: 960px) {

@@ -223,7 +223,8 @@
 .end h2 { max-width: 22ch; }
 .end .contact-links { justify-content: center; }
 .end .daybar { width: 100%; margin-top: 10px; }
-.end .daybar-text { text-align: center; }
+.end .daybar-track, .end .daybar-scale { margin-inline: auto; }
+.end .daybar-text { text-align: center; margin-inline: auto; }
 @media (min-width: 681px) { .nowrap-wide { white-space: nowrap; } }
 
 /* ---------- narrower ---------- */

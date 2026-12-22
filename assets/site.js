@@ -28,8 +28,13 @@
   $$('.has-sub').forEach((li) => {
     const btn = $('.sub-btn', li);
     const set = (open) => { li.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); };
-    btn.addEventListener('click', () => set(!li.classList.contains('open')));
-    li.addEventListener('keydown', (e) => { if (e.key === 'Escape') { set(false); btn.focus(); } });
+    /* Hover and focus open the list in CSS, so Escape has to hold it shut
+       (.shut) until the pointer or the focus has left and come back. */
+    const shut = (on) => li.classList.toggle('shut', on);
+    btn.addEventListener('click', () => { const open = li.classList.contains('shut') || !li.classList.contains('open'); shut(false); set(open); });
+    li.addEventListener('keydown', (e) => { if (e.key === 'Escape') { set(false); shut(true); btn.focus(); } });
+    li.addEventListener('mouseleave', () => shut(false));
+    li.addEventListener('focusout', (e) => { if (!li.contains(e.relatedTarget)) shut(false); });
     document.addEventListener('click', (e) => { if (!li.contains(e.target)) set(false); });
   });
 
