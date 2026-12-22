@@ -1,52 +1,104 @@
--- /email/ (pre-redesign content, to be rebuilt)
-
-$head = page_head("Email &amp; domains", "Make the right connection.",
-  "Business email hosting, domain registration, DNS management and mail migration, with help on SPF, DKIM, DMARC and spam filtering.",
-  head_actions($mail .. "?subject=Email%20enquiry", "Discuss your email needs", "/pricing/", "Hosting plans"))
-$e1 = tiles("grid3", [
-  {ico: "mail", title: "Business email", text: "Mailboxes at your own domain, readable from your phone, your laptop and the web, and kept in step across all of them."},
-  {ico: "globe", title: "Domain registration", text: "Register a new name or bring an existing one. We keep renewals and name server settings in order."},
-  {ico: "network", title: "DNS management", text: "The records that point your domain at your website and mail, kept correct as things change."},
-  {ico: "wrench", title: "Mail migration", text: "Moving from another provider? We plan the move, copy existing mail across and agree the timing with you first."},
-  {ico: "shield", title: "Spam filtering", text: "Server-side filtering that stops the obvious junk before it reaches you, with a Junk folder you can check and correct."},
-  {ico: "eye", title: "Delivery problems", text: "Mail landing in someone&rsquo;s junk folder, or not arriving at all? We&rsquo;ll find out why and explain it in plain language."}
-])
-$e2 = tiles("grid3", [
-  {ico: "lock", title: "SPF", text: "A public list of the servers allowed to send mail for your domain. Receivers check it to spot mail sent from somewhere it shouldn&rsquo;t be."},
-  {ico: "shield", title: "DKIM", text: "A signature added to every message you send. It lets the receiver confirm the mail really came from your domain and was not altered on the way."},
-  {ico: "eye", title: "DMARC", text: "Your instruction to receivers on what to do with mail that fails those checks, and a way to get reports on who is sending as you."}
-])
-$le1 = lede("What we look after", "Email that works, at your own address.", "Email is the part of being online that people notice first when it goes wrong. We set it up properly and stay on the other end of the phone.")
-$le2 = lede("Authentication, explained", "Three records that decide whether your mail is trusted.", "Large mail providers increasingly expect all three. Getting them right is one of the most effective things you can do for delivery, and we set them up as part of the job.")
-$le3 = lede("Questions", "Help that fits the job.", "")
-$efaq = faqs([
-  ["My mail is going to the recipient&rsquo;s junk folder. Can you fix it?", "Usually, yes. We start by checking your SPF, DKIM and DMARC records and how the sending server is set up, then explain what we found and what will change. Some causes sit with the receiving provider, and we&rsquo;ll tell you when that is the case."],
-  ["Can you move my existing mailboxes?", "Yes. Mail migration is part of what we do. We agree on the scope and timing first, then copy the existing mail across so nothing is lost in the move."],
-  ["Do I need a hosting plan to get email?", "Email is part of every managed hosting plan, alongside your website and DNS. If you only need help with an existing mail setup, that is covered by hands-on support at $60/hour."],
-  ["Can you register or transfer my domain?", "Yes. Tell us the name you have or the one you want and we&rsquo;ll take it from there."]
-])
-$body = <<EOF
-${head}
-<section class="section tight">
-<div class="wrap">
-${le1}
-${e1}
-</div>
-</section>
-<section class="section alt">
-<div class="wrap">
-${le2}
-${e2}
-</div>
-</section>
-<section class="section">
-<div class="wrap">
-${le3}
-${efaq}
-</div>
-</section>
-${cta}
+-- The stamp and the two halves of the mailbox move.
+$email_handset = hs_place(hs_receiver("post"), {x: 222, y: 92, rot: -28, scale: 0.24})
+$email_defs = hs_defs("post")
+$email_stamp = <<EOF
+<svg class="postmark" viewBox="0 0 320 200" aria-hidden="true">
+${email_defs}
+<g transform="rotate(7 223 96)">
+<rect x="150" y="13" width="147" height="173" fill="#ba2534" stroke="var(--paper)" stroke-width="9" stroke-dasharray="5 5"/>
+<path fill="#f9f6ee" d="M161 24H286V175H161z"/>
+<path fill="#c6e5f7" d="M165 28H282V152H165z"/>
+<path fill="#1a6a9e" d="M165 130Q200 114 224 130T282 115V152H165Z"/>
+<path fill="none" stroke="white" stroke-width="2" d="M165 140q36-17 59-1t58-4M165 145q36-17 59-1t58-4"/>
+<path d="M173 39H198L185 60Z" stroke="#0d2030" fill="none" stroke-width="2"/>
+<circle cx="173" cy="39" r="5" fill="white"/><circle cx="198" cy="39" r="5" fill="white"/><circle cx="185" cy="60" r="6" fill="#ba2534"/>
+${email_handset}
+<path d="M168 163H189M256 163H278" stroke="#ba2534" stroke-width="2"/>
+<text x="223" y="169" text-anchor="middle" font-size="15" font-weight="800">1998</text></g>
+<g fill="none" stroke="currentColor" stroke-width="3" opacity=".78" transform="rotate(-9 108 123)">
+<circle cx="116" cy="126" r="54"/><circle cx="116" cy="126" r="47" stroke-width="1.5"/>
+<path id="post-wave" d="M5 112q21-11 42 0t42 0t42 0t42 0t42 0"/>
+<use href="#post-wave" y="13"/><use href="#post-wave" y="26"/>
+</g></svg>
 EOF
+$email_folder = <<EOF
+<svg viewBox="0 0 600 320" aria-hidden="true" stroke="var(--ink)" stroke-linejoin="round" stroke-width="3">
+<defs><pattern id="file-lines" width="7" height="7" patternTransform="rotate(35)" patternUnits="userSpaceOnUse"><path d="M1 0V7" stroke-width="2"/></pattern></defs>
+<path d="M10 285H591" stroke-width="2"/>
+<g id="mailbox">
+<path d="M34 285V117q0-9 9-9h64l16 17h125v160Z" fill="var(--blue)"/>
+<path d="M44 285V139H251V285Z" fill="var(--page)"/>
+<g transform="rotate(-8 146 149)">
+<rect x="61" y="63" width="166" height="122" fill="var(--card)"/>
+<path d="M61 63l83 67 83-67M61 185l63-71m103 71-63-71" fill="none" stroke-width="2"/>
+<circle cx="144" cy="132" r="12" fill="var(--blue)"/></g>
+<path d="M34 285L53 168H283L264 285Z" fill="var(--card)"/>
+<path d="M34 285L53 168H283L264 285Z" fill="url(#file-lines)" stroke="var(--blue)"/>
+<path d="M33 284L58 178H282L267 285Z" fill="var(--page)"/>
+<path d="M92 207H237L231 252H86Z" fill="var(--card)" stroke-width="2"/>
+<path d="M106 223H201M104 235H167" stroke="var(--blue)" stroke-width="5"/>
+</g><use href="#mailbox" x="290"/>
+<path d="M300 74V306" stroke-dasharray="4 8" stroke-width="1.5"/>
+<path d="M205 57Q302-20 399 57l-9-24m9 24-27 1" stroke="var(--blue)" stroke-width="6" fill="none"/>
+</svg>
+EOF
+$email_header = <<EOF
+<pre>From: hello@example.com.au
+Authentication-Results:
+  mx.example.com.au;
+  <b>spf=fail</b>
+    smtp.mailfrom=example.com.au;
+  <b class="ok">dkim=pass</b>
+    header.d=example.com.au;
+  <b class="ok">dmarc=pass</b>
+    header.from=example.com.au</pre>
+EOF
+$email_example = term("Example message headers", $email_header, "headers")
+$email_enquiry = mail_link("to-address", "Email enquiry")
+$email_tel = tel_link("contact-tel")
+$email_day = daybar()
+$email_body = <<EOF
+<div class="wrap">
+<header class="letter paper">
+${email_stamp}
+<h1>Business email at your own domain.</h1>
+<p class="mono">Example address</p>
+<p class="address"><span>hello</span><wbr>@<span>example.com.au</span></p>
+<div class="parts mono"><span>Mailbox name</span><span>Domain</span></div>
+</header>
+<p class="send"><a class="btn red" href="${mail}?subject=Email%20enquiry">Discuss your email needs ${ico.arrow}</a> <a class="go" href="/pricing/">Hosting plans ${ico.arrow}</a></p>
+<section class="move">
+<h2>Keep your address when you move.</h2>
+<figure>${email_folder}<figcaption class="mono">Example move · Copying your messages</figcaption></figure>
+<p><b>Start with the name.</b> Register a domain or transfer yours. We look after renewals and the DNS records that tell other servers where to send your mail.</p>
+<p><b>Bring your mail with you.</b> We agree on timing, set up your mailboxes and copy your messages. You can read the same mailbox on your phone, laptop or the web.</p>
+<p><b>Check delivery.</b> We set up spam filtering and investigate missing messages. Check the Junk folder too, in case a message you want gets caught.</p>
+</section></div>
+<section id="authentication"><div class="wrap">
+<h2>How does a receiver check your mail?</h2>
+<div class="checks"><div class="paths">
+<p><b>SPF</b> Does the envelope sender’s domain authorise the server that sent the message?</p>
+<strong class="mono">OR</strong>
+<p><b>DKIM</b> Does a signature from the signing domain verify against the signed parts of the message?</p>
+<p><b>DMARC</b> At least one check must pass <em>and</em> its domain must align with the visible From domain.</p>
+</div>
+<div>${email_example}
+<p>Here SPF fails. DKIM passes for <b>example.com.au</b>, the domain in From. So DMARC passes.</p></div></div>
+<p class="policy">Your DMARC policy tells receivers how you’d like them to handle failures. You can ask for reports too. Even a pass doesn’t guarantee a spot in the inbox.</p>
+</div></section>
+<div class="wrap">
+<section class="inbox"><h2>From the inbox</h2>
+<details open><summary>${ico.mail} My mail goes to the recipient’s junk folder. Can you fix it?</summary><p>Usually. We check SPF, DKIM, DMARC and the sending server, then explain what needs changing. Sometimes the cause sits with the receiving provider. We’ll tell you when it does.</p></details>
+<details><summary>${ico.mail} Can you move my existing mailboxes?</summary><p>Yes. We’ll agree on which mailboxes to move and when, then copy your existing mail across.</p></details>
+<details><summary>${ico.mail} Do I need a hosting plan to get email?</summary><p>Email comes with every <a href="/pricing/">managed hosting plan</a>. Hands-on help with your existing setup is $60/hour.</p></details>
+<details><summary>${ico.mail} Can you register or transfer my domain?</summary><p>Yes. Tell us which name you want or the one you already have.</p></details>
+</section>
+<section class="compose"><h2><span class="mono">To</span> ${email_enquiry}</h2>
+<p>Include your domain, where your mail is now and what you’d like to change. <b>Leave out passwords.</b></p>
+<p>${email_tel} <span class="mono">${hours}</span></p>${email_day}</section>
+</div>
+EOF
+
 write_page("/email/", {title: "Business Email &amp; Domains | RentaNet",
   desc: "Business email hosting, domain registration, DNS management and mail migration, with SPF, DKIM, DMARC and spam filtering set up properly.",
-  body: $body, page: "email", legacy: true})
+  body: $email_body, page: "email"})

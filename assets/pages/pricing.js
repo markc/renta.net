@@ -1,56 +1,45 @@
-/* Pricing: the capacity calculator. Moved unchanged from the old site.js.
-   annual = 19 + 20 * (vCPU + GB memory + NVMe GB / 10) */
 (() => {
-  'use strict';
-  const $ = (s, el = document) => el.querySelector(s);
-  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const tween = (el, from, to, dur = 450) => {
-    if (reduce) { el.textContent = to; return; }
-    const t0 = performance.now();
-    const step = (now) => {
-      const p = Math.min(1, (now - t0) / dur), k = 1 - Math.pow(1 - p, 4);
-      el.textContent = Math.round(from + (to - from) * k);
-      if (p < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  };
+  const get = id => document.getElementById(id);
+  const presets = document.querySelectorAll('.presets button');
+  const names = ['cpu', 'ram', 'disk'];
+  const sliders = names.map(name => get('c-' + name));
+  const status = document.querySelector('.calc [role=status]');
+  const quick = document.querySelector('.quick');
 
-  const calc = $('.calc');
-  if (!calc) return;
-  const cpu = $('#c-cpu', calc), ram = $('#c-ram', calc), disk = $('#c-disk', calc);
-  const out = { cpu: $('#o-cpu', calc), ram: $('#o-ram', calc), disk: $('#o-disk', calc), total: $('#o-total', calc), month: $('#o-month', calc), units: $('#o-units', calc), viz: $('.units', calc), mail: $('#o-mail', calc) };
-  const presets = $$('.presets button', calc);
-  let shown = 0;
-  const fill = (el) => el.style.setProperty('--fill', `${((el.value - el.min) / (el.max - el.min)) * 100}%`);
-  const update = (animate) => {
-    const c = +cpu.value, r = +ram.value, d = +disk.value;
-    const units = c + r + d / 10, price = 19 + 20 * units;
-    out.cpu.textContent = `${c} vCPU`;
-    out.ram.textContent = `${r} GB`;
-    out.disk.textContent = `${d} GB`;
-    out.units.textContent = units;
-    out.month.textContent = (price / 12).toFixed(2);
-    if (animate && !reduce) tween(out.total, shown, price); else out.total.textContent = price;
-    shown = price;
-    [cpu, ram, disk].forEach(fill);
-    const have = out.viz.children.length;
-    const kinds = [...Array(c).fill('c'), ...Array(r).fill('r'), ...Array(d / 10).fill('d')];
-    out.viz.replaceChildren(...kinds.map((k, i) => {
-      const el = document.createElement('i');
-      el.className = k;
-      if (i < have) el.style.animation = 'none';
-      return el;
-    }));
-    presets.forEach((b) => b.setAttribute('aria-pressed', b.dataset.set === `${c},${r},${d}`));
-    const subject = `Hosting enquiry: ${c} vCPU / ${r} GB RAM / ${d} GB NVMe ($${price}/year)`;
-    out.mail.href = `mailto:admin@renta.net?subject=${encodeURIComponent(subject)}`;
-  };
-  [cpu, ram, disk].forEach((el) => el.addEventListener('input', () => update(true)));
-  presets.forEach((b) => b.addEventListener('click', () => {
-    const [c, r, d] = b.dataset.set.split(',');
-    cpu.value = c; ram.value = r; disk.value = d;
-    update(true);
+  function update(changed) {
+    const values = sliders.map(input => input.valueAsNumber);
+    const [cpu, ram, disk] = values;
+    const units = cpu + ram + disk / 10;
+    const price = 19 + 20 * units;
+    const quantities = [cpu, ram, disk / 10];
+    const specs = [cpu + ' vCPU', ram + ' GB RAM', disk + ' GB NVMe'];
+    sliders.forEach((slider, i) => {
+      const line = get('bill-' + names[i]);
+      line.classList.toggle('changed', slider === changed);
+      line.firstElementChild.textContent = specs[i];
+      line.lastElementChild.textContent = '$' + 20 * quantities[i];
+      get('o-' + names[i]).textContent = specs[i];
+      slider.setAttribute('aria-valuetext', specs[i]);
+    });
+    presets.forEach(button => button.setAttribute('aria-pressed', button.dataset.set === values.join(',')));
+    get('o-units').textContent = units;
+    get('o-total').textContent = price;
+    get('o-month').textContent = (price / 12).toFixed(2);
+    quick.textContent = '$' + price + '/year';
+    const subject = 'Hosting enquiry: ' + specs.join(' / ') + ' (' + quick.textContent + ')';
+    get('o-mail').href = 'mailto:admin@renta.net?subject=' + encodeURIComponent(subject);
+  }
+
+  const announce = () => { status.textContent = 'Annual estimate ' + quick.textContent; };
+  sliders.forEach(input => {
+    input.addEventListener('input', () => update(input));
+    input.addEventListener('change', announce);
+  });
+  presets.forEach(button => button.addEventListener('click', () => {
+    button.dataset.set.split(',').forEach((value, i) => { sliders[i].value = value; });
+    update();
+    announce();
   }));
-  update(false);
+  update();
+  get('controls').hidden = false;
 })();
