@@ -408,7 +408,8 @@ html:not(.js) .has-sub:hover > .sub, html:not(.js) .has-sub:focus-within > .sub,
 @keyframes wipe-y { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
 
 @media screen and (prefers-reduced-motion: no-preference) {
-  /* page to page: a short cross-fade; the masthead is the same on both pages, so it holds still */
+  /* page to page: a short, plain cross-fade. The masthead is the same pixels
+     on every page, so the fade already holds it still. */
   @view-transition { navigation: auto; }
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 180ms; }
 
