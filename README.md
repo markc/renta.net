@@ -63,7 +63,7 @@ resource unit.
 - **Numbers are drawn to scale** wherever they are drawn at all.
 - **Paper and terminal artefacts keep their material in both themes**
   (`.paper`, `.docket`, `.term` in `site.css`).
-- **No inline scripts or styles.** The home page is served with a strict
+- **No inline scripts or styles.** Every page is served with a strict
   Content-Security-Policy (`script-src 'self'; style-src 'self'`). SVG
   presentation attributes are fine, and scripts may set `el.style`.
 - **Everything reads without JavaScript** and holds still under
