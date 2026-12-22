@@ -45,6 +45,13 @@ main ol { list-style:none; }
   .brief ol { gap:2%; }
   .brief li:not(:last-child)::after { width:21%; }
 }
+@media(max-width:680px) {
+  /* Phones: the browser fills the width and the handset steps down over its corner, both large enough to read. */
+  .devices { overflow:visible; margin-bottom:44%; }
+  .dev-dims { display:none; }
+  .dev-browser { transform:translate(0,-40px) scale(1.28); transform-origin:14px 56px; }
+  .dev-phone { transform:translate(50px,300px) scale(1.5); transform-origin:1054px 104px; }
+}
 @media(max-width:760px) {
   .brief ol,.code > div { display:block; }
   .brief li { display:grid; grid-template-columns:35% 1fr; align-items:center; gap:5%; }

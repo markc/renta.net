@@ -14,10 +14,11 @@ ${development_coil.svg}
 </g>
 <g id="dev-logo"><path d="M0 0H19L9 16Z" fill="none" stroke="var(--blue)" stroke-width="2"/><circle r="4"/><circle cx="19" r="4"/><circle cx="9" cy="16" r="5" fill="var(--red)"/></g>
 </defs>
-<g stroke="var(--blue)" fill="none" stroke-width="1.5">
+<g class="dev-dims" stroke="var(--blue)" fill="none" stroke-width="1.5">
 <path d="M14 46V8m0 16H866M866 8V46M910 46V8m0 16h190m0-16V46"/>
 <path d="M30 18L14 24l16 6M850 18l16 6-16 6M925 18l-15 6 15 6M1085 18l15 6-15 6"/>
 </g>
+<g class="dev-browser">
 <rect x="26" y="69" width="852" height="410" rx="16" fill="url(#dev-hatch)"/>
 <rect x="14" y="56" width="852" height="410" rx="16" class="device-frame"/>
 <path d="M14 110H866M14 168H866" stroke="currentColor" stroke-width="2"/>
@@ -32,6 +33,8 @@ ${development_coil.svg}
 <path d="M58 380H419M58 395H325" stroke="var(--ink2)" stroke-width="5"/>
 <rect x="54" y="415" width="129" height="32" rx="4" fill="var(--red-solid)"/>
 <use href="#dev-call" transform="translate(465 195) scale(.61)"/>
+</g>
+<g class="dev-phone">
 <rect x="824" y="113" width="240" height="412" rx="35" fill="var(--hard)"/>
 <rect x="814" y="104" width="240" height="412" rx="35" class="device-frame"/>
 <path d="M810 181v31m0 13v31m248-68v45M902 128h64M902 498h64" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
@@ -40,6 +43,7 @@ ${development_coil.svg}
 <text x="836" y="212" font-size="25">Managed Linux<tspan x="836" dy="28">hosting.</tspan><tspan x="836" dy="28" fill="var(--red)">Pick up the</tspan><tspan x="836" dy="28" fill="var(--red)">phone.</tspan></text>
 <rect x="837" y="315" width="85" height="22" rx="4" fill="var(--red-solid)"/>
 <use href="#dev-call" transform="translate(846 341) scale(.37)"/>
+</g>
 </svg>
 EOF
 
