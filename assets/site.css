@@ -391,6 +391,12 @@ html:not(.js) .has-sub:hover > .sub, html:not(.js) .has-sub:focus-within > .sub,
    site.js adds .seen when a watched element first comes into view, and at
    once (with .now, no motion) to anything already on screen at load.
 
+   data-watch="play" is for a drawing that may straddle the bottom of the
+   first screen. It gets .seen only when half of it can be seen (half a
+   screen of it, if it is taller), even straight after load, so it plays
+   when the reader reaches it; it never gets .now while it is on screen.
+   Drawings only: never put text, a price or a control behind it.
+
    Only opacity, transform (translate, scale, rotate), stroke-dashoffset and
    clip-path are animated. The keyframes use translate/scale/rotate rather
    than transform, so an element's own placement transform is left alone. */

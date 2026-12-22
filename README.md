@@ -74,7 +74,9 @@ resource unit.
   under `.js [data-watch]:not(.seen)`, inside
   `@media screen and (prefers-reduced-motion: no-preference)`. Nothing in the
   first view waits, nothing loops, and prices, the phone number, warnings and
-  controls never move.
+  controls never move. A drawing that may straddle the bottom of the first
+  screen takes `data-watch="play"`: it plays once half of it can be seen,
+  whether that is at load or later (drawings only, never text).
 - **Numbers are drawn to scale** wherever they are drawn at all.
 - **Paper and terminal artefacts keep their material in both themes**
   (`.paper`, `.docket`, `.term` in `site.css`).

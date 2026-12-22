@@ -53,7 +53,7 @@ fn home_call_flat()
   $coil = cord_coil({axis: $axis, turns: 5, r0: 27, r1: 16, lean: 0.5})
   $lead = "M" .. hs_n($c[0]) .. " " .. hs_n($c[1]) .. "C" .. hs_n($c[0] + $dir[0] * 44) .. " " .. hs_n($c[1] + $dir[1] * 44) .. " " .. hs_n($coil.sx) .. " " .. hs_n($coil.sy + 46) .. " " .. hs_n($coil.sx) .. " " .. hs_n($coil.sy)
   $tail = "M" .. hs_n($coil.ex) .. " " .. hs_n($coil.ey) .. "C" .. hs_n($coil.ex) .. " " .. hs_n($coil.ey - 40) .. " 66 22 104 22H536"
-  $h = "<svg class=\"call-flat\" viewBox=\"0 0 630 330\" aria-hidden=\"true\" focusable=\"false\">" .. hs_defs("flat")
+  $h = "<svg class=\"call-flat\" data-watch=\"play\" viewBox=\"0 0 630 330\" aria-hidden=\"true\" focusable=\"false\">" .. hs_defs("flat")
   $h = $h .. cord_run($lead) .. "<g class=\"call-coil\">" .. $coil.svg .. "</g><g class=\"call-tail\">" .. cord_run($tail) .. "</g>"
   -- on phones a light runs the lead from the coil to the logo, once
   $h = $h .. "<path class=\"call-glint\" pathLength=\"100\" d=\"" .. $tail .. "\"/>"
@@ -88,8 +88,8 @@ end
 
 fn home_own()
   $h = <<EOF
-<div class="wrap own" data-watch>
-<p class="own-a">Independent. Australian owned and operated since <span class="own-year">1998<svg viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true" focusable="false"><ellipse cx="50" cy="25" rx="46" ry="20" transform="rotate(-4 50 25)"/><ellipse cx="51" cy="25" rx="44" ry="22" transform="rotate(3 50 25)"/></svg></span></p>
+<div class="wrap own">
+<p class="own-a">Independent. Australian owned and operated since <span class="own-year">1998<svg data-watch="play" viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true" focusable="false"><ellipse cx="50" cy="25" rx="46" ry="20" transform="rotate(-4 50 25)"/><ellipse cx="51" cy="25" rx="44" ry="22" transform="rotate(3 50 25)"/></svg></span></p>
 <i class="own-rule" aria-hidden="true"></i>
 <p class="own-b">28+ years of Linux experience</p>
 </div>
