@@ -23,6 +23,7 @@ fn home_call_art()
   $h = $h .. cord_run($lead) .. $coil.svg .. cord_run($tail)
   $h = $h .. "<path class=\"call-glint\" pathLength=\"100\" d=\"" .. $tail .. "\"/>"
   $h = $h .. "<g class=\"call-points\"><path d=\"M566 596L594 570L612 602Z\"/><circle class=\"dw-pt\" cx=\"594\" cy=\"570\" r=\"7\"/><circle class=\"dw-pt\" cx=\"612\" cy=\"602\" r=\"7\"/><circle class=\"dw-pt-red\" cx=\"566\" cy=\"596\" r=\"9\"/></g>"
+  $h = $h .. "<g class=\"call-rings\"><path d=\"M559.900 105.600A46 46 0 0 1 592.400 138.100\"/><path d=\"M564.600 88.200A64 64 0 0 1 609.800 133.400\"/><path d=\"M569.200 70.800A82 82 0 0 1 627.200 128.800\"/></g>"
   $h = $h .. "<g class=\"call-receiver\">" .. hs_place(hs_receiver("call"), $at) .. "</g>"
   return $h .. "</svg>"
 end
@@ -246,8 +247,8 @@ fn home_steps()
   -- box, so the three join into one line that runs off both sides of the page.
   $svg = "<svg viewBox=\"-44 0 284 150\" aria-hidden=\"true\" focusable=\"false\"><path class=\"dw-line steps-horizon\" d=\"M-2400 132H2700\"/>"
   $a = $svg .. home_step_talk() .. "<g class=\"steps-n\"><circle class=\"dw-pt-red\" cx=\"-26\" cy=\"132\" r=\"13\"/><text class=\"on-red\" x=\"-26\" y=\"137\">1</text></g></svg>"
-  $b = $svg .. home_step_move() .. "<g class=\"steps-n\"><circle class=\"dw-pt\" cx=\"-26\" cy=\"132\" r=\"13\"/><text x=\"-26\" y=\"137\">2</text></g></svg>"
-  $c = $svg .. home_step_care() .. "<g class=\"steps-n\"><circle class=\"dw-pt\" cx=\"-26\" cy=\"132\" r=\"13\"/><text x=\"-26\" y=\"137\">3</text></g></svg>"
+  $b = $svg .. home_step_move() .. "<g class=\"steps-n\"><circle class=\"dw-card\" cx=\"-26\" cy=\"132\" r=\"13\"/><text x=\"-26\" y=\"137\">2</text></g></svg>"
+  $c = $svg .. home_step_care() .. "<g class=\"steps-n\"><circle class=\"dw-card\" cx=\"-26\" cy=\"132\" r=\"13\"/><text x=\"-26\" y=\"137\">3</text></g></svg>"
   $h = <<EOF
 <section class="steps">
 <div class="wrap">

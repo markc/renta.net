@@ -309,7 +309,7 @@ a:hover { color: var(--red); text-decoration-color: currentColor; }
 .dw-on-red { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .dw-blue-line { fill: none; stroke: var(--blue); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .dw-red-line { fill: none; stroke: var(--red); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.dw-pt { fill: var(--card); stroke: var(--ink); stroke-width: 3; }      /* the logo's light point */
+.dw-pt { fill: var(--paper); stroke: var(--ink); stroke-width: 3; }     /* the logo's light point */
 .dw-pt-red { fill: var(--red-solid); stroke: var(--ink); stroke-width: 3; } /* and its red one */
 .dw-dash { fill: none; stroke: var(--ink); stroke-width: 2; stroke-dasharray: 6 6; stroke-linejoin: round; }
 .dw-dashed { stroke-dasharray: 3 9; }

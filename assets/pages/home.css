@@ -16,6 +16,7 @@
 .call-num { font: 800 9.8cqw/1 var(--display); letter-spacing: -.045em; white-space: nowrap; text-decoration: none; font-variant-numeric: tabular-nums; }
 .call-hours { font: 500 clamp(.8125rem, 2.7cqw, 1rem)/1.2 var(--mono); color: var(--ink2); }
 .call-points path { fill: none; stroke: var(--blue); stroke-width: 2.5; stroke-linejoin: round; }
+.call-rings path { fill: none; stroke: var(--red); stroke-width: 3; stroke-linecap: round; opacity: 0; }
 .call-glint { fill: none; stroke: var(--hs-light); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 10 100; stroke-dashoffset: 10; opacity: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -23,6 +24,9 @@
   .call-receiver { transform-box: fill-box; transform-origin: 30% 78%; }
   .call-art:has(.call-num:hover) .call-receiver, .call-art:has(.call-num:focus-visible) .call-receiver { animation: call-ring .6s ease-in-out 1; }
   .call-art:has(.call-num:hover) .call-glint, .call-art:has(.call-num:focus-visible) .call-glint { animation: call-glint .6s ease-out 1; }
+  .call-art:has(.call-num:hover) .call-rings path, .call-art:has(.call-num:focus-visible) .call-rings path { animation: call-rings .6s ease-out 1; }
+  .call-rings path:nth-child(2) { animation-delay: .08s !important; }
+  .call-rings path:nth-child(3) { animation-delay: .16s !important; }
 }
 @keyframes call-ring {
   0%, 100% { transform: rotate(0); }
@@ -32,6 +36,10 @@
   60% { transform: rotate(1.4deg); }
   76% { transform: rotate(-.8deg); }
   90% { transform: rotate(.4deg); }
+}
+@keyframes call-rings {
+  0%, 100% { opacity: 0; }
+  30%, 60% { opacity: 1; }
 }
 @keyframes call-glint {
   from { stroke-dashoffset: 10; opacity: .95; }
