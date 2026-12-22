@@ -50,9 +50,9 @@ fn about_letter()
 <div class="wrap letter-grid">
 <h2 class="letter-h">What independent means here</h2>
 <div class="letter-body">
-<p>When you ring about your site, you can speak to someone who knows what it runs on. We manage the Linux system, keep it updated and look after backups, so they are our job and not another thing on your list.</p>
-<p>RentaNet has been owned and operated in Australia since the day we started, and independent for all of it. A small, independent host is a different thing from a large one. You get fewer layers, plainer answers and someone who remembers what you run.</p>
-<p>Support is by phone and email, seven days a week, with more than 28 years of Linux experience behind every server we look after.</p>
+<p>When you ring about your site, you speak to someone who knows what it runs on. We keep the Linux system updated and look after the daily backups, so they are our job and not yours.</p>
+<p>We&rsquo;ve been independent and Australian owned since 1998. A small, independent host is a different thing from a large one. You get fewer layers, plainer answers and someone who remembers what you run.</p>
+<p>You can ring or email us seven days a week.</p>
 <p class="letter-sign">RentaNet</p>
 </div>
 </div>
@@ -85,7 +85,7 @@ fn about_span()
 <p class="span-key" aria-hidden="true">One mark for each year, ${n} years to scale.</p>
 <ul class="span-facts">
 <li><b>28+</b> years of Linux experience</li>
-<li><b>Seven</b> days a week, 10am&ndash;6pm AEST</li>
+<li><b>Seven</b> days a week, <span class="nowrap">10am&ndash;6pm AEST</span></li>
 </ul>
 </div>
 </section>
@@ -105,14 +105,13 @@ fn about_who()
 <div class="wrap who-grid">
 <div class="who-main">
 <h2>An experienced Linux engineer supervises the work</h2>
-<i class="who-brace" aria-hidden="true"></i>
 <ul class="who-jobs">
 ${jobs}
 </ul>
-<p class="who-text">Routine jobs like these are handled with AI-assisted tools, which is how they get done promptly. The engineer supervising them answers for the work, and you deal with the same people from the first conversation to the next upgrade.</p>
+<p class="who-text">We use AI-assisted tools for these routine jobs. The engineer who supervises the work is responsible for it. You deal with the same people from your first call to your next upgrade.</p>
 <p><a class="go" href="/services/">See our services ${ico.arrow}</a></p>
 </div>
-<p class="who-stop">Outside routine management, we agree on scope and cost with you first.</p>
+<p class="who-stop">For extra work, we agree on the job and the price first.</p>
 </div>
 </section>
 EOF

@@ -49,12 +49,11 @@
 /* ---------- 4. who looks after the work ---------- */
 .who { padding-block: var(--sp-xl); background: var(--page2); border-block: 1px solid var(--rule2); }
 .who-grid { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); column-gap: 48px; align-items: stretch; }
-.who h2 { font-size: clamp(1.625rem, 3.1vw, 2.625rem); text-align: center; max-width: 22ch; margin-inline: auto; }
-.who-brace { position: relative; display: block; height: 22px; margin: 26px 0 0; border: 3px solid var(--ink); border-bottom: 0; border-radius: 16px 16px 0 0; }
-.who-brace::after { content: ""; position: absolute; left: 50%; top: -11.5px; width: 16px; height: 16px; margin-left: -8px; background: var(--page2); border: 3px solid var(--ink); border-right: 0; border-bottom: 0; transform: rotate(45deg); }
-.who-jobs { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 8px; padding-inline: 18px; }
-.who-jobs li { display: grid; gap: 14px; align-content: start; padding: 18px 16px 16px; background: var(--blue-tint); border: 2px solid var(--ink); border-radius: 6px; box-shadow: 4px 4px 0 var(--hard); font: 700 1.0625rem/1.2 var(--display); letter-spacing: -.015em; }
-.who-jobs svg { width: 30px; height: 30px; color: var(--ink); }
+.who h2 { font-size: clamp(1.625rem, 3.1vw, 2.625rem); max-width: 22ch; }
+/* A maintenance checklist: flat ruled rows, so nothing here looks like a button. */
+.who-jobs { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; margin-top: 24px; border-bottom: 1px solid var(--rule2); }
+.who-jobs li { display: flex; align-items: center; gap: 12px; padding-block: 14px; border-top: 1px solid var(--rule2); font: 700 1.125rem/1.2 var(--display); letter-spacing: -.015em; }
+.who-jobs svg { width: 28px; height: 28px; flex: none; color: var(--blue); }
 .who-text { margin-top: 36px; max-width: 44rem; }
 .who-main > p:last-child { margin-top: 20px; }
 .who-stop { align-self: stretch; display: flex; align-items: center; padding-left: 28px; border-left: 12px solid var(--red-solid); font: 800 clamp(1.375rem, 2.3vw, 1.875rem)/1.2 var(--display); letter-spacing: -.03em; }
@@ -80,7 +79,7 @@
 .reg-note b { display: block; font: 700 1rem/1.4 var(--display); color: var(--ink); }
 
 /* ---------- 6. a closing choice ---------- */
-.fin { padding-bottom: var(--sp-xl); }
+.fin { padding-bottom: 0; }
 .fin .wrap { display: grid; justify-items: end; }
 .fin-a { max-width: 20ch; text-align: right; font-size: clamp(1.875rem, 4.6vw, 3.75rem); }
 .fin-a a { text-decoration-color: var(--red); text-decoration-thickness: .07em; white-space: nowrap; }
@@ -108,10 +107,7 @@
   .span-ends b { font-size: 1.625rem; }
   .span-ends p { font-size: .9375rem; }
   .span-facts { grid-template-columns: minmax(0, 1fr); row-gap: 14px; margin-top: 32px; }
-  .who h2 { text-align: left; margin-inline: 0; }
-  .who-brace { display: none; }
-  .who-jobs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 24px; padding: 0 0 0 18px; border-left: 3px solid var(--ink); }
-  .who-jobs li { font-size: 1rem; padding: 14px 12px 12px; }
+  .who-jobs { grid-template-columns: minmax(0, 1fr); }
   .who-text { margin-top: 26px; }
   .reg-sheet { padding: 26px 20px 20px; }
   .reg-sheet::before, .reg-sheet::after { display: none; }
