@@ -1,90 +1,126 @@
--- /services/ (pre-redesign content, to be rebuilt)
-
-$head = page_head("Services", "One experienced partner. Your whole online world.",
-  "Hosting, email, development and Linux expertise, with a direct line to someone who knows your setup.",
-  head_actions("/pricing/", "Plans from $79/year", $mail, "Let&rsquo;s talk"))
-$t1 = ticks("ticks", [
-  ["Proxmox containers", "Your own managed Linux container, not a shared account"],
-  ["NVMe storage", "Fast solid-state storage on every plan"],
-  ["Web, mail and DNS", "The MixViu service stack in one place"],
-  ["Content management", "Publish and update pages without touching the server"],
-  ["Managed for you", "Updates, SSL certificates, monitoring and daily backups"],
-  ["Debian VMs", "Available for workloads that need a full virtual machine"]
-])
-$t2 = ticks("ticks", [
-  ["Business email", "Mailboxes at your own domain"],
-  ["Domain registration", "Register and renew through us"],
-  ["DNS management", "Records kept correct as things change"],
-  ["Mail migration", "Move existing mailboxes without losing mail"],
-  ["SPF, DKIM, DMARC", "Authentication set up and explained"],
-  ["Spam filtering", "Sensible defaults, tuned to your mail"]
-])
-$t3 = ticks("ticks", [
-  ["Responsive websites", "Built to work on every screen"],
-  ["Applications", "Tools shaped around how you work"],
-  ["Scripts and automation", "Routine jobs done reliably"],
-  ["Git-based delivery", "A clear history of every change"],
-  ["Full ownership", "The code is yours to keep"],
-  ["Scope agreed first", "$120/hour, with no work before we agree"]
-])
-$t4 = ticks("ticks", [
-  ["Server administration", "Debian, Ubuntu, Alpine and Rocky Linux"],
-  ["Proxmox clusters", "Virtual machines, containers and migrations"],
-  ["Security", "Hardening, firewalls and certificates"],
-  ["Networking", "DNS, WireGuard VPNs, IPv4 and IPv6"],
-  ["CachyOS desktops", "Installation and ongoing support"],
-  ["Remote assistance", "Over SSH or a call, from $60/hour"]
-])
-$also = tiles("grid3", [
-  {ico: "server", title: "Managed Debian VMs", text: "A full virtual machine on dedicated resources for workloads that need one, managed the same way as our containers. By arrangement."},
-  {ico: "wrench", title: "Your existing VPS", text: "Already have a server with BinaryLane, Vultr or DigitalOcean? You keep paying your provider for the box and we look after it. By arrangement."},
-  {ico: "cluster", title: "Proxmox cluster management", text: "Multi-node clusters, high availability planning, live migration and backup orchestration. Already running Proxmox? We can take over management of your existing cluster."}
-])
-$vmstack = tiles("grid4", [
-  {ico: "globe", title: "Web server", items: ["nginx with HTTP/2", "PHP 8.4 FPM with OPcache", "Let&rsquo;s Encrypt certificates", "Compression enabled"]},
-  {ico: "database", title: "Databases", items: ["MariaDB", "SQLite for lightweight apps", "Redis caching available", "Automated backups"]},
-  {ico: "mail", title: "Mail server", items: ["Postfix SMTP with TLS", "Dovecot IMAP", "Postscreen and Rspamd", "SPF, DKIM and DMARC"]},
-  {ico: "shield", title: "Security", items: ["SSH key authentication", "nftables firewall", "CrowdSec intrusion prevention", "Regular security updates"]}
-])
-$l1 = lede("Also available", "When a container isn&rsquo;t the right shape.", "Most customers are well served by a managed container. For everything else, tell us what you&rsquo;re running and we&rsquo;ll quote for your workload.")
-$l2 = lede("On a managed Debian server", "Production software, configured and maintained.", "What a traditional managed virtual machine typically runs. You don&rsquo;t need to know any of it to use it, but it helps to know it&rsquo;s there.")
-$body = <<EOF
-${head}
-<section class="section tight">
-<div class="wrap">
-<div class="feature" id="hosting" data-reveal>
-<div><span class="num">01 / Managed hosting</span><h2>A home for your website and email.</h2><p>Proxmox containers with NVMe storage and the <a href="https://mixviu.ai" target="_blank" rel="noopener">MixViu</a> service stack. Web, mail, DNS and content management, maintained under expert supervision.</p><p>Managed Debian VMs are available for workloads that need them.</p><a class="more" href="/pricing/">Plans from $79/year ${ico.arrow}</a></div>
-${t1}
-</div>
-<div class="feature" id="email" data-reveal>
-<div><span class="num">02 / Email &amp; domains</span><h2>Make the right connection.</h2><p>Business email hosting, domain registration, DNS management, mail migration and help with SPF, DKIM, DMARC and spam filtering.</p><p>We&rsquo;ll help you make sense of delivery problems and choose the right setup.</p><a class="more" href="/email/">Email and domains ${ico.arrow}</a></div>
-${t2}
-</div>
-<div class="feature" id="development" data-reveal>
-<div><span class="num">03 / AI-assisted development</span><h2>Make your next idea happen.</h2><p>Responsive websites, applications, scripts and automation built using AI-assisted tools and experienced human oversight.</p><p>Git-based delivery and full ownership of the code. Development is $120/hour, with scope agreed before work starts.</p><a class="more" href="/development/">How development works ${ico.arrow}</a></div>
-${t3}
-</div>
-<div class="feature" id="linux" data-reveal>
-<div><span class="num">04 / Linux &amp; infrastructure</span><h2>Expert help, without the runaround.</h2><p>Server administration, Proxmox clusters, security, networking and CachyOS desktops.</p><p>Practical troubleshooting and remote assistance via SSH or a call, from $60/hour.</p><a class="more" href="/linux/">Explore Linux support ${ico.arrow}</a></div>
-${t4}
-</div>
-</div>
-</section>
-<section class="section alt">
-<div class="wrap">
-${l1}
-${also}
-</div>
-</section>
-<section class="section">
-<div class="wrap">
-${l2}
-${vmstack}
-</div>
-</section>
-${marquee}
-${cta}
+-- Three trays in an exploded rack. The same projected outline aligns all levels.
+$services_art = <<EOF
+<svg viewBox="0 0 580 540" class="rack" stroke="var(--ink)" stroke-width="3" fill="var(--card)" stroke-linejoin="round" aria-hidden="true">
+<defs>
+<pattern id="rack-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M1 0V7" stroke="var(--blue)" stroke-width="2"/></pattern>
+<g id="tray">
+<path d="M54 100L198 20H514L370 100Z"/>
+<path d="M54 100H370V128H54Z" fill="var(--blue)"/>
+<path d="M370 100L514 20V48L370 128Z"/>
+<path d="M370 100L514 20V48L370 128Z" fill="url(#rack-hatch)"/>
+<path d="M78 114H115M125 114H146M264 114H328" stroke-width="5" stroke="var(--page)"/>
+<circle cx="348" cy="114" r="5" stroke="none"/>
+</g>
+<g id="drive"><rect width="60" height="38" rx="3" fill="var(--page)" stroke-width="2"/>
+<path d="M7 7h46v8H7Z" fill="url(#rack-hatch)" stroke-width="1.5"/>
+<path d="M9 25h6m5 0h5m5 0h5" stroke="var(--blue)" stroke-width="4"/></g>
+<g id="pin"><circle r="19" fill="var(--blue)" stroke="var(--page)" stroke-width="4"/></g>
+</defs>
+<path stroke-width="1.5" stroke-dasharray="5 7" fill="none" d="M54 106V476M198 40V400M370 101V489M514 43V399"/>
+<path d="M65 505L209 425H525L381 505Z" stroke="none" fill="url(#rack-hatch)"/>
+<g class="level3" transform="translate(0 360)">
+<use href="#tray"/>
+<g transform="matrix(1 0 -1 .58 203 30)">
+<path d="M0 0H288V100H0Z" fill="var(--page)" stroke-width="2"/>
+<rect x="12" y="10" width="100" height="80" fill="url(#rack-hatch)"/>
+<path d="M18 20h84v60H18Z" fill="var(--blue)"/>
+<path d="M115 20h32v10h52m-84 10h20v30h65m-85-15h13v27h75" fill="none"/>
+</g>
+<g transform="translate(68 82)">
+<use href="#drive"/><use href="#drive" x="70"/><use href="#drive" x="140"/><use href="#drive" x="210"/>
+</g></g>
+<g class="level2" transform="translate(0 190)">
+<use href="#tray"/>
+<path d="M84 89V28L206-39H479V22L357 89Z" fill="var(--page)"/>
+<path d="M84 28L206-39H479L357 28Z" fill="url(#rack-hatch)"/>
+<path d="M357 28V89L479 22V-39Z" fill="var(--blue)"/>
+<path d="M368 36l97-54m-97 64 97-54m-97 64 97-54" stroke="var(--page)" stroke-width="2"/>
+<path d="M103 44l14 13-14 13m20 0h26" fill="none" stroke="var(--blue)" stroke-width="6"/>
+<path d="M192 49H331M192 61H295M192 73H242" stroke-width="4"/>
+</g>
+<g class="level1" transform="translate(0 12)">
+<use href="#tray"/>
+<g transform="matrix(.94 0 -1.17 .65 177 42)" stroke="var(--blue)" fill="var(--page)" stroke-width="4">
+<rect width="62" height="59" rx="4"/><path d="M0 15H62M8 7h5m4 0h5M10 27h39M10 39h26"/>
+<path d="M78 3h62v52H78ZM78 3l31 33 31-33" fill="none"/>
+<circle cx="188" cy="30" r="30"/><ellipse cx="188" cy="30" rx="13" ry="30"/><path d="M158 30h60"/>
+<path d="M235 0h41l15 15v45h-56ZM276 0v15h15M245 25h34m-34 10h34m-34 10h20"/>
+</g></g>
+<path d="M69 103H23M84 240H23M68 453H23" stroke-width="2"/>
+<use href="#pin" x="23" y="103"/><use href="#pin" x="23" y="240"/><use href="#pin" x="23" y="453"/>
+<g text-anchor="middle" font-weight="800" font-size="23" fill="var(--page)" stroke="none"><text x="23" y="111">1</text><text x="23" y="248">2</text><text x="23" y="461">3</text></g>
+<path d="M525 32Q548 32 548 54V224Q548 248 570 248Q548 248 548 272V390Q548 412 525 412" stroke-width="6" stroke="var(--red)" fill="none"/>
+</svg>
 EOF
+$services_contact = contact_links("")
+$services_day = daybar()
+$services_body = <<EOF
+<div class="wrap">
+<header class="directory">
+<h1>How can we help?</h1>
+<p>I need <a href="#hosting">hosting</a>, <a href="#email">email</a>, <a href="#development">development</a> or <a href="#linux">Linux support</a>.</p>
+<div><a class="go" href="/pricing/">Plans from $79/year ${ico.arrow}</a> <a href="${mail}">Email us</a></div>
+</header>
+<section id="hosting">
+<h2>Inside your hosting plan</h2>
+<div class="cutaway">
+<ol>
+<li><h3><a href="https://mixviu.ai">MixViu</a></h3>Web, mail, DNS and content management. Publish pages without administering a server.</li>
+<li><h3>Linux container</h3>Your own managed space for your website and email.</li>
+<li><h3>Proxmox</h3>Runs the container with fast NVMe storage.</li></ol>
+${services_art}
+<div><h3 class="red">We look after all three.</h3><p>An experienced Linux engineer supervises updates, security patches, SSL renewals, monitoring and daily backups.</p>
+<p>Need a full virtual machine? <a href="#servers">Ask about Debian</a>.</p>
+<a class="btn red" href="/pricing/">From $79/year ${ico.arrow}</a></div>
+</div></section>
+<section id="email"><div>
+<h2>Keep your address when you move mail.</h2>
+<p>Bring your own domain or register a new one. We’ll look after renewals and DNS.</p>
+<a class="go" href="/email/">Email and domains ${ico.arrow}</a></div>
+<div class="paper slip"><h3>Example move</h3>
+<dl><dt>Before</dt><dd>Check the registration for example.com.au and list the mailboxes.</dd>
+<dt>Move</dt><dd>Agree on timing, copy messages and change DNS records.</dd>
+<dt>Check</dt><dd>Test sending and receiving. Check SPF, DKIM, DMARC and spam filtering.</dd></dl></div>
+<svg class="flap" viewBox="0 0 500 80" preserveAspectRatio="none" aria-hidden="true">
+<path d="M0 0L250 67 500 0V80H0Z" fill="var(--page2)" stroke="var(--ink)" stroke-width="2"/>
+<path d="M0 80L162 44M500 80L338 44" stroke="var(--rule2)" stroke-width="2"/></svg>
+</section>
+<section id="development">
+<p class="mono red">Example brief · Automation</p>
+<div class="before"><p>Copy figures into a report by hand.</p>
+<svg viewBox="0 0 180 95" data-watch aria-hidden="true"><path d="M6 84Q73-12 168 43L127 7M168 43L119 55" pathLength="100" fill="none" stroke="var(--red)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h2>A script prepares the report for you to review.</h2></div>
+<p>We build responsive websites, applications, scripts and automation with AI-assisted tools and human oversight. You own the code and get its Git history. We agree on scope and cost first.</p>
+<a class="go" href="/development/">Development at $120/hour ${ico.arrow}</a>
+</section>
+<section id="linux"><h2>What’s giving you trouble?</h2>
+<div class="symptoms">
+<table><tbody>
+<tr><th scope="row">Server upkeep</th><td>Debian, Ubuntu, Alpine and Rocky Linux administration.</td></tr>
+<tr><th scope="row">Moving systems</th><td>Proxmox virtual machines, containers and clusters.</td></tr>
+<tr><th scope="row">Connections</th><td>DNS, WireGuard, IPv4 and IPv6, certificates and firewall checks.</td></tr>
+<tr><th scope="row">Switching desktops</th><td>CachyOS with KDE Plasma, from installation to ongoing help.</td></tr>
+</tbody></table>
+<div><b>$60/hour</b><p>Hands-on help over SSH or a call. Quick questions are free.</p>
+<a class="go" href="/linux/">Linux support ${ico.arrow}</a></div>
+</div></section>
+<section id="servers">
+<div><h2>Already paying for a server?</h2><a class="btn red" href="${mail}">Ask for a quote ${ico.arrow}</a></div>
+<ul><li><b>Need a full VM?</b> We can manage a Debian virtual machine with dedicated resources.</li>
+<li><b>Keeping your setup?</b><ul><li>For a BinaryLane, Vultr or DigitalOcean VPS, keep paying your provider. We manage the server.</li>
+<li>For Proxmox, ask about cluster management, high availability planning, live migration and backups.</li></ul></li></ul>
+</section></div>
+<section class="routes"><div class="wrap">
+<h2>Inside a typical managed Debian VM</h2>
+<ol><li><h3>Browser request</h3>HTTPS with a Let’s Encrypt certificate</li><li><h3>nginx</h3>HTTP/2 and compression</li><li><h3>PHP 8.4 FPM</h3>OPcache for PHP scripts</li><li><h3>Database if needed</h3>MariaDB or SQLite, automated backups and optional Redis caching</li></ol>
+<ol><li><h3>Incoming mail</h3>Delivery over SMTP</li><li><h3>Postfix</h3>TLS and Postscreen</li><li><h3>Rspamd</h3>Spam filtering and checks for SPF, DKIM and DMARC</li><li><h3>Dovecot</h3>Mailbox access over IMAP</li></ol>
+<p>SSH keys · nftables firewall · CrowdSec intrusion prevention · Regular security updates</p>
+<p>Looking for PostgreSQL or WireGuard? <a class="go" href="/linux/#tools">Software index ${ico.arrow}</a></p></div></section>
+<section class="wrap enquiry"><h2>What are you running now?</h2>
+<p>Tell us your current provider, the services you use and what you’d like changed.</p>
+${services_contact}${services_day}</section>
+EOF
+
 write_page("/services/", {title: "Services | RentaNet",
   desc: "Managed Linux hosting, business email and domains, AI-assisted development and Linux support from one experienced Australian partner.",
-  body: $body, page: "services", legacy: true})
+  body: $services_body, page: "services"})
