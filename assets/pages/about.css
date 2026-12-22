@@ -62,7 +62,7 @@
 .reg { padding-block: var(--sp-xl); --hole: var(--page); }
 .reg-grid { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); column-gap: 48px; align-items: start; }
 .reg-sheet { position: relative; padding: 36px 40px 30px 92px; }
-.reg-sheet::before { content: ""; position: absolute; left: 62px; top: 0; bottom: 0; border-left: 1.5px solid var(--red); opacity: .55; }
+.reg-sheet::before { content: ""; position: absolute; left: 62px; top: 0; bottom: 0; border-left: 1.5px solid var(--red); }
 .reg-sheet::after { content: ""; position: absolute; left: 20px; top: 0; bottom: 0; width: 22px; background: radial-gradient(circle at 11px 11px, var(--hole) 0, var(--hole) 9px, var(--paper-ink) 9px, var(--paper-ink) 11px, transparent 11.5px) 0 64px / 22px 50% repeat-y; }
 .reg-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; padding-bottom: 18px; border-bottom: 3px solid var(--ink); }
 .reg-logo { display: inline-flex; align-items: center; gap: .5rem; font: 800 1.75rem/1 var(--display); letter-spacing: -.035em; }
@@ -116,4 +116,68 @@
   .reg-table td { padding-bottom: 12px; border-bottom: 1px solid var(--rule2); font-size: 1.125rem; }
   .fin .wrap { justify-items: start; }
   .fin-a, .fin-b, .fin .daybar-text { text-align: left; }
+}
+
+/* ---------- motion ----------
+   Each part arrives its own way, once (site.js adds .seen; anything on screen
+   at load gets .now and does not move). Nothing here hides the phone number
+   or a link. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* 1. The lead is threaded through the 8 as the page opens: in from the
+     right and over the top, out of the lower opening, then the coil drops and
+     the point lands. Drawing only; the year itself never waits. */
+  .yr-a path { animation: about-a .85s cubic-bezier(.3, .2, .2, 1) .15s 1 backwards; }
+  .yr-b path { animation: about-b .34s linear .98s 1 backwards; }
+  .yr-coil { transform-box: fill-box; transform-origin: 50% 0; animation: about-drop .45s var(--ease) 1.24s 1 backwards; }
+  .yr-pt { transform-box: fill-box; transform-origin: 50% 50%; animation: stamp var(--t) var(--ease) 1.6s 1 backwards; }
+
+  /* 2. the letter comes up a paragraph at a time; the rule over the signature
+     is drawn from the left when the reader gets that far */
+  .letter-body > p:nth-child(2) { --d: 140ms; }
+  .letter-body > p:nth-child(3) { --d: 280ms; }
+  .letter-body > p:not(.letter-sign) { transition: opacity .6s linear var(--d, 0ms); }
+  .js .letter-body[data-watch]:not(.seen) > p:not(.letter-sign) { opacity: 0; }
+  .letter-sign::before { transform-origin: 0 50%; transition: scale .7s var(--ease) .1s; }
+  .js .letter-sign[data-watch]:not(.seen)::before { scale: 0 1; }
+  .letter-body .letter-sign { transition: opacity .3s linear; }
+  .js .letter-sign[data-watch]:not(.seen) { opacity: 0; }
+
+  /* 3. the line is wiped from 1998 to today, and "Today" is stamped when it
+     gets there (the link beside it stays put) */
+  .js .span[data-watch]:not(.seen) .span-line { clip-path: inset(-12px 100% -12px -12px); }
+  .span.seen .span-line { animation: about-span 1s cubic-bezier(.4, 0, .2, 1) 1 backwards; }
+  .span-now b { transform-origin: 100% 100%; }
+  .js .span[data-watch]:not(.seen) .span-now b { opacity: 0; }
+  .span.seen .span-now b { animation: stamp var(--t) var(--ease) .9s 1 backwards; }
+  .span-key { transition: opacity var(--t) linear 1.1s; }
+  .js .span[data-watch]:not(.seen) .span-key { opacity: 0; }
+
+  /* 4. the checklist icons are stamped down the list; the stop rule is wiped in */
+  .who-jobs li:nth-child(2) { --d: 90ms; }
+  .who-jobs li:nth-child(3) { --d: 180ms; }
+  .who-jobs li:nth-child(4) { --d: 270ms; }
+  .js .who-jobs[data-watch]:not(.seen) svg { opacity: 0; }
+  .who-jobs.seen svg { animation: stamp var(--t) var(--ease) calc(120ms + var(--d, 0ms)) 1 backwards; }
+  .who-stop { clip-path: inset(0); transition: clip-path .6s var(--ease); }
+  .js .who-stop[data-watch]:not(.seen) { clip-path: inset(0 0 100% 0); }
+
+  /* 5. the red margin is ruled down the sheet (the details hold the phone
+     number, so the sheet itself is never hidden) */
+  .reg-sheet::before { transform-origin: 50% 0; transition: scale .9s var(--ease); }
+  .js .reg-sheet[data-watch]:not(.seen)::before { scale: 1 0; }
+
+  /* 6. the full stop lands */
+  .js .fin-a[data-watch]:not(.seen) .fin-pt { opacity: 0; }
+  .fin-a.seen .fin-pt { animation: stamp var(--t) var(--ease) .25s 1 backwards; }
+}
+/* Dash lengths just over each path, so nothing is dashed once it is drawn.
+   Path a starts far off the page: 900 puts its tip at the edge of the widest window. */
+@keyframes about-a { from { stroke-dasharray: 2600; stroke-dashoffset: 900; } to { stroke-dasharray: 2600; stroke-dashoffset: 240; } }
+@keyframes about-b { from { stroke-dasharray: 330; stroke-dashoffset: 330; } to { stroke-dasharray: 330; stroke-dashoffset: 0; } }
+@keyframes about-drop { 0% { opacity: 0; scale: 1 .35; } 25% { opacity: 1; } 60% { scale: 1 1.08; } 100% { scale: 1 1; } }
+@keyframes about-span { from { clip-path: inset(-12px 100% -12px -12px); } to { clip-path: inset(-12px -12px -12px -12px); } }
+
+@media screen and (prefers-reduced-motion: no-preference) and (max-width: 960px) {
+  /* the stop rule runs across the top here, so it is wiped from the left */
+  .js .who-stop[data-watch]:not(.seen) { clip-path: inset(0 100% 0 0); }
 }

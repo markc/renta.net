@@ -21,15 +21,48 @@
 .call-rings path { fill: none; stroke: var(--red); stroke-width: 3; stroke-linecap: round; opacity: 0; }
 .call-glint { fill: none; stroke: var(--hs-light); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 10 100; stroke-dashoffset: 10; opacity: 0; }
 
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
   /* Reach for the number and the receiver rings once; a light runs along the lead. */
   .call-receiver { transform-box: fill-box; transform-origin: 30% 78%; }
   .call-art:has(.call-num:hover) .call-receiver, .call-art:has(.call-num:focus-visible) .call-receiver { animation: call-ring .6s ease-in-out 1; }
-  .call-art:has(.call-num:hover) .call-glint, .call-art:has(.call-num:focus-visible) .call-glint { animation: call-glint .6s ease-out 1; }
-  .call-art:has(.call-num:hover) .call-rings path, .call-art:has(.call-num:focus-visible) .call-rings path { animation: call-rings .6s ease-out 1; }
+  .call-art:has(.call-num:hover) .call-svg .call-glint, .call-art:has(.call-num:focus-visible) .call-svg .call-glint { animation: call-glint .6s ease-out 1; }
+  .call-art:has(.call-num:hover) .call-rings:not(.call-hello) path, .call-art:has(.call-num:focus-visible) .call-rings:not(.call-hello) path { animation: call-rings .6s ease-out 1; }
   .call-rings path:nth-child(2) { animation-delay: .08s !important; }
   .call-rings path:nth-child(3) { animation-delay: .16s !important; }
+
+  /* On arrival the receiver is put down, once. It swings about its boot, so
+     the lead stays joined; the coil takes the weight; the tail runs out under
+     the number; the red point lands and the receiver rings. Drawing only: the
+     heading, the number and the hours never wait for any of it. */
+  .call-set { transform-box: view-box; }
+  .call-svg .call-set { transform-origin: 153.3px 419.3px; animation: home-down 2.2s 1 backwards; }
+  .call-svg .call-coil { transform-box: fill-box; transform-origin: 50% 0; animation: home-spring .7s var(--ease) .3s 1 backwards; }
+  .call-svg .call-tail path { animation: home-tail .55s var(--ease) .85s 1 backwards; }
+  .call-tri { animation: fade .22s linear 1.3s 1 backwards; }
+  .call-dot { transform-box: fill-box; transform-origin: 50% 50%; animation: stamp var(--t) var(--ease) 1.4s 1 backwards; }
+  .call-hello path { animation: call-rings .6s ease-out 1.5s 1; }
+  .call-hello path:nth-child(2) { animation-delay: 1.58s !important; }
+  .call-hello path:nth-child(3) { animation-delay: 1.66s !important; }
+  /* phones: the flat receiver settles and a light runs the lead to the logo */
+  .call-flat .call-set { transform-origin: 172.3px 239px; animation: home-settle .7s var(--ease) 1 backwards; }
+  .call-flat .call-glint { animation: call-glint .9s ease-out .6s 1; }
 }
+@keyframes home-down {
+  0% { rotate: -9deg; animation-timing-function: cubic-bezier(.5, 0, .7, .4); }
+  20% { rotate: 1.3deg; animation-timing-function: ease-out; }
+  27% { rotate: -.5deg; }
+  32%, 68% { rotate: 0deg; }
+  71.500% { rotate: -1.5deg; }
+  76% { rotate: 1.5deg; }
+  80.500% { rotate: -1.1deg; }
+  85% { rotate: 1.1deg; }
+  89.500% { rotate: -.6deg; }
+  94% { rotate: .3deg; }
+  100% { rotate: 0deg; }
+}
+@keyframes home-settle { from { rotate: -6deg; } 60% { rotate: .8deg; } to { rotate: 0deg; } }
+@keyframes home-spring { 0% { scale: 1 .9; } 40% { scale: 1 1.05; } 70% { scale: 1 .985; } 100% { scale: 1 1; } }
+@keyframes home-tail { from { stroke-dasharray: 470; stroke-dashoffset: 470; } to { stroke-dasharray: 470; stroke-dashoffset: 0; } }
 @keyframes call-ring {
   0%, 100% { transform: rotate(0); }
   12% { transform: rotate(-1.8deg); }
@@ -127,7 +160,7 @@
 .cap-links { display: grid; gap: 10px; justify-items: start; justify-self: end; }
 .cap-links a { color: var(--ink); }
 
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
   /* The marks count themselves in, once, when the chart first comes into view. */
   .cap-units .u { transform-origin: 50% 100%; transition: opacity .2s, transform .34s var(--ease); }
   .js .cap[data-watch]:not(.seen) .cap-units .u { opacity: 0; transform: scaleY(.25); }
@@ -332,4 +365,104 @@
 
 @media (max-width: 380px) {
   .call-actions .btn { padding-inline: 12px; }
+}
+
+/* ---------- motion down the page ----------
+   Each part arrives its own way, once, as it is first scrolled to (site.js
+   adds .seen; anything on screen at load gets .now and does not move).
+   Nothing here hides a price, the phone number or a control. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* 2. a pen goes round the year. At the fold on a desktop it waits for the receiver. */
+  .js .own[data-watch]:not(.seen) .own-year svg { clip-path: inset(-8px 100% -8px -8px); }
+  .own.seen .own-year svg { animation: home-pen .6s var(--ease) 1 backwards; }
+  .js .own.now .own-year svg { animation: home-pen .6s var(--ease) 1.9s 1 backwards !important; }
+
+  /* 3. the leaders run out to each destination and its arrow lands */
+  .dir-list li:nth-child(2) { --d: 70ms; }
+  .dir-list li:nth-child(3) { --d: 140ms; }
+  .dir-list li:nth-child(4) { --d: 210ms; }
+  .dir-dots { transform-origin: 0 50%; transition: scale .6s var(--ease) var(--d, 0ms); }
+  .js .dir-list[data-watch]:not(.seen) .dir-dots { scale: 0 1; }
+  .js .dir-list[data-watch]:not(.seen) .dir-go { opacity: 0; }
+  .dir-list.seen .dir-go { animation: stamp var(--t) var(--ease) calc(380ms + var(--d, 0ms)) 1 backwards; }
+
+  /* 4. the bonnet goes up and the prop goes in */
+  .bonnet-lid { transform-box: view-box; transform-origin: 254px 86px; transition: rotate .7s cubic-bezier(.3, 1.5, .5, 1) .15s; }
+  .js .bonnet[data-watch]:not(.seen) .bonnet-lid { rotate: -10.300deg; }
+  .bonnet-prop { transition: opacity .2s linear .62s; }
+  .js .bonnet[data-watch]:not(.seen) .bonnet-prop { opacity: 0; }
+  .bonnet-text { transition: opacity var(--t) linear .1s; }
+  .js .bonnet[data-watch]:not(.seen) .bonnet-text { opacity: 0; }
+
+  /* 5. after the count, the arrow is drawn to the pick */
+  .js .cap[data-watch]:not(.seen) .cap-note svg { opacity: 0; }
+  .cap.seen .cap-note path { animation: home-arrow .5s var(--ease) .75s 1 backwards; }
+
+  /* 6. the week's bars are wiped in from Monday and the zone is stamped */
+  .week-days li:nth-child(2) { --d: 50ms; }
+  .week-days li:nth-child(3) { --d: 100ms; }
+  .week-days li:nth-child(4) { --d: 150ms; }
+  .week-days li:nth-child(5) { --d: 200ms; }
+  .week-days li:nth-child(6) { --d: 250ms; }
+  .week-days li:nth-child(7) { --d: 300ms; }
+  .week-days i { clip-path: inset(0); transition: clip-path .5s var(--ease) var(--d, 0ms); }
+  .js .week[data-watch]:not(.seen) .week-days i { clip-path: inset(0 100% 0 0); }
+  .js .week[data-watch]:not(.seen) .week-zone { opacity: 0; }
+  .week.seen .week-zone { animation: stamp var(--t) var(--ease) .5s 1 backwards; }
+
+  /* 7. the horizon is drawn across the page and 1, 2, 3 are stamped as it passes */
+  .js .steps-list[data-watch]:not(.seen) .steps-horizon, .js .steps-list[data-watch]:not(.seen) .steps-n { opacity: 0; }
+  .steps-list.seen .steps-horizon { animation: home-horizon .9s linear 1 backwards; }
+  .steps-n { transform-box: fill-box; transform-origin: 50% 50%; }
+  .steps-list.seen .steps-n { animation: stamp var(--t) var(--ease) calc(210ms + var(--d, 0ms)) 1 backwards; }
+  .steps-list li:nth-child(2) { --d: 170ms; }
+  .steps-list li:nth-child(3) { --d: 340ms; }
+  .steps-art { transition: opacity var(--t) linear calc(300ms + var(--d, 0ms)), translate var(--t) var(--ease) calc(300ms + var(--d, 0ms)); }
+  .js .steps-list[data-watch]:not(.seen) .steps-art { opacity: 0; translate: 0 10px; }
+
+  /* 8. DNS forks: both lines are drawn down, then each end arrives */
+  .js .fork-fig[data-watch]:not(.seen) .fork-lines { opacity: 0; }
+  .fork-fig.seen .fork-lines path { animation: home-fork .7s var(--ease) 1 backwards; }
+  .fork-end { transition: opacity var(--t) linear .5s, translate var(--t) var(--ease) .5s; }
+  .fork-mail { transition-delay: .62s; }
+  .js .fork-fig[data-watch]:not(.seen) .fork-end { opacity: 0; translate: 0 12px; }
+  .fork-care { transition: opacity var(--t) linear 1s; }
+  .js .fork-fig[data-watch]:not(.seen) .fork-care { opacity: 0; }
+
+  /* 9. the answers settle into place (they hold a price, so they are never
+     hidden) and each question mark is stamped */
+  .ans-col p:nth-of-type(2) { --d: 70ms; }
+  .ans-col p:nth-of-type(3) { --d: 140ms; }
+  .ans-col p:nth-of-type(4) { --d: 210ms; }
+  .ans-col p { transition: translate .5s var(--ease) var(--d, 0ms); }
+  .js .ans-col[data-watch]:not(.seen) p { translate: 0 18px; }
+  .js .ans-col[data-watch]:not(.seen) p:has(> b)::before { opacity: 0; }
+  .ans-col.seen p:has(> b)::before { animation: stamp var(--t) var(--ease) calc(200ms + var(--d, 0ms)) 1 backwards; }
+
+  /* 10. the lead comes in from the left edge and reaches the mouthpiece last */
+  .js .end[data-watch]:not(.seen) .end-art { clip-path: inset(0 55% 0 0); }
+  .end.seen .end-art { animation: home-lead .9s cubic-bezier(.4, 0, .3, 1) 1 backwards; }
+}
+@keyframes home-pen { from { clip-path: inset(-8px 100% -8px -8px); } to { clip-path: inset(-8px -8px -8px -8px); } }
+@keyframes home-arrow { from { stroke-dasharray: 100; stroke-dashoffset: 100; } to { stroke-dasharray: 100; stroke-dashoffset: 0; } }
+/* The horizon is 5100 long and mostly off the page: these offsets carry its
+   tip from just left of the widest window to just right of it. */
+@keyframes home-horizon { from { stroke-dasharray: 5100; stroke-dashoffset: 3100; } to { stroke-dasharray: 5100; stroke-dashoffset: 1500; } }
+/* Longer than either line, in user units or in pixels, whichever the browser
+   counts in when the stroke does not scale. */
+@keyframes home-fork { from { stroke-dasharray: 520; stroke-dashoffset: 520; } to { stroke-dasharray: 520; stroke-dashoffset: 0; } }
+@keyframes home-lead { from { clip-path: inset(0 55% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes home-lead-s { from { clip-path: inset(0 27% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+@media screen and (prefers-reduced-motion: no-preference) and (max-width: 680px) {
+  /* one column: each step and each end of the fork rises in turn */
+  .steps-list li { transition: opacity var(--t) var(--ease) var(--d, 0ms), translate var(--t) var(--ease) var(--d, 0ms); }
+  .js .steps-list[data-watch]:not(.seen) li { opacity: 0; translate: 0 12px; }
+  .steps-list li:nth-child(2) { --d: 90ms; }
+  .steps-list li:nth-child(3) { --d: 180ms; }
+  .fork-end { transition-delay: 0ms; }
+  .fork-mail { transition-delay: .12s; }
+  .fork-care { transition-delay: .3s; }
+  .js .end[data-watch]:not(.seen) .end-art { clip-path: inset(0 27% 0 0); }
+  .end.seen .end-art { animation-name: home-lead-s; }
 }
