@@ -1,0 +1,23 @@
+-- Facts shared by every page. static/ai.txt is the authority.
+
+$plans = [
+  {name: "Lite", cpu: 1, ram: 1, disk: 10, price: 79, month: "6.58", blurb: "A focused home for your first site and email.", pick: false,
+   fit: "A complete online presence for one domain: your website, real mailboxes at your own address and DNS. A good fit for a personal domain or a side project."},
+  {name: "Standard", cpu: 2, ram: 2, disk: 20, price: 139, month: "11.58", blurb: "Room for a small business to make its next move.", pick: true,
+   fit: "Headroom for a small business: several domains, mailboxes for the team and a busier site. The usual choice for customers moving away from older shared hosting."},
+  {name: "Plus", cpu: 3, ram: 4, disk: 40, price: 239, month: "19.92", blurb: "More capacity for growing sites and busy teams.", pick: false,
+   fit: "For agencies and busy operators: a stable of client domains, heavier mail flow and room for larger mail archives. Add units as individual domains grow."},
+  {name: "Max", cpu: 4, ram: 8, disk: 80, price: 419, month: "34.92", blurb: "Bring your sites and mail together in one place.", pick: false,
+   fit: "One managed place for every domain, mailbox and site you run, with serious headroom for archives and traffic."}
+]
+
+$tech = ["Proxmox VE", "Debian", "Alpine Linux", "NVMe storage", "nginx", "PHP-FPM", "MariaDB", "SQLite", "Postfix", "Dovecot", "Rspamd", "SPF", "DKIM", "DMARC", "PowerDNS", "WireGuard", "nftables", "CrowdSec", "Let&rsquo;s Encrypt", "IPv4 &amp; IPv6", "Git", "CachyOS", "KDE Plasma", "ZFS"]
+
+$faq_pricing = [
+  ["What&rsquo;s included in management?", "OS updates, security patches, SSL certificate renewals, monitoring, daily backups and email support. Contact us about application work, migrations or hands-on support outside routine management."],
+  ["How does extra capacity work?", "Plans use a $19/year base plus $20/year per resource unit. A unit is 1 vCPU, 1 GB RAM or 10 GB NVMe storage. The four plans are convenient preset shapes: Lite is 3 units, Standard is 6, Plus is 11 and Max is 20. Ask us about bulk storage and dedicated IPv4 requirements."],
+  ["Can I grow a plan later?", "Yes. Capacity is added one unit at a time, so a plan can grow with you without moving to a different product. Tell us what you need and we&rsquo;ll confirm the new annual price before changing anything."],
+  ["Can you manage an existing server?", "Yes. Managed Debian virtual machines and management of an existing BinaryLane, Vultr or DigitalOcean VPS are available by arrangement. We&rsquo;ll quote for your workload."],
+  ["How do I order or move an existing site?", "Email admin@renta.net or call 0419 530 037. We&rsquo;ll confirm the right plan, review compatibility and agree on any migration work before making changes."],
+  ["What do hands-on support and development cost?", "Hands-on support and Linux consulting are $60/hour. AI-assisted application development is $120/hour. We agree on scope and costs before starting."]
+]

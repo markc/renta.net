@@ -1,0 +1,79 @@
+-- Small parts shared by the rebuilt pages. Included by build.mix.
+--
+--   $hours                     "10am–6pm AEST, seven days" (HTML)
+--   tel_link(cls)              the phone number as a tel: link
+--   mail_link(cls, subject)    admin@renta.net as a mailto: link; subject "" for none
+--   contact_links(subject)     phone, email and hours as one block (.contact-links)
+--   daybar()                   the AEST day bar that goes under a page's closing prompt
+--   leaders(rows)              dotted-leader list; rows = [[left, right], ...] (HTML)
+--   arrow_link(href, label)    text link with the arrow
+--   paper(inner, cls)          paper artefact (stays light in both themes)
+--   docket(inner, cls)         paper strip with a torn lower edge, in mono
+--   term(title, inner, cls)    terminal artefact (stays dark in both themes)
+--   plan_units(p)              unit marks for a plan: <i class="u c|r|d"> per unit
+--   plan_unit_count(p)         number of resource units in a plan
+
+$hours = "10am&ndash;6pm AEST, seven days"
+
+fn tel_link($cls)
+  return "<a class=\"" .. $cls .. "\" href=\"" .. $tel .. "\">" .. $phone .. "</a>"
+end
+
+fn mail_link($cls, $subject)
+  $href = $mail
+  if $subject != "" then
+    $href = $mail .. "?subject=" .. replace($subject, " ", "%20")
+  end
+  return "<a class=\"" .. $cls .. "\" href=\"" .. $href .. "\">admin@renta.net</a>"
+end
+
+fn contact_links($subject)
+  return "<p class=\"contact-links\">" .. tel_link("contact-tel") .. " " .. mail_link("contact-mail", $subject) .. " <span class=\"contact-hours\">" .. $hours .. "</span></p>"
+end
+
+-- The day in AEST, drawn to scale: 24 hours, with 10am to 6pm filled. The
+-- sentence stands alone; site.js adds the time now (fixed UTC+10) and the
+-- visitor's own equivalent of the hours when their clock differs.
+fn daybar()
+  $h = <<EOF
+<div class="daybar" data-daybar>
+<div class="daybar-track" aria-hidden="true"><i class="daybar-open"></i><i class="daybar-now" hidden></i></div>
+<div class="daybar-scale" aria-hidden="true"><span class="t0">12am</span><span class="t6">6am</span><span class="t10">10am</span><span class="t18">6pm</span><span class="t24">12am</span></div>
+<p class="daybar-text">Phone hours are 10am to 6pm AEST, seven days a week. <span data-daybar-now></span> <span data-daybar-local></span></p>
+</div>
+EOF
+  return $h
+end
+
+fn leaders($rows)
+  $h = join(map($rows, fn($r) = "<li><span>" .. $r[0] .. "</span><i aria-hidden=\"true\"></i><span>" .. $r[1] .. "</span></li>"), "")
+  return "<ul class=\"leaders\">" .. $h .. "</ul>"
+end
+
+fn arrow_link($href, $label)
+  return "<a class=\"go\" href=\"" .. $href .. "\">" .. $label .. " " .. $ico.arrow .. "</a>"
+end
+
+fn paper($inner, $cls)
+  return "<div class=\"paper " .. $cls .. "\">" .. $inner .. "</div>"
+end
+
+fn docket($inner, $cls)
+  return "<div class=\"docket " .. $cls .. "\"><div class=\"paper\">" .. $inner .. "</div></div>"
+end
+
+fn term($title, $inner, $cls)
+  $bar = ""
+  if $title != "" then
+    $bar = "<div class=\"term-bar\"><i></i><i></i><i></i><span>" .. $title .. "</span></div>"
+  end
+  return "<div class=\"term " .. $cls .. "\">" .. $bar .. "<div class=\"term-body\">" .. $inner .. "</div></div>"
+end
+
+fn plan_unit_count($p)
+  return $p.cpu + $p.ram + $p.disk / 10
+end
+
+fn plan_units($p)
+  return repeat("<i class=\"u c\"></i>", $p.cpu) .. repeat("<i class=\"u r\"></i>", $p.ram) .. repeat("<i class=\"u d\"></i>", $p.disk / 10)
+end

@@ -1,0 +1,69 @@
+-- /development/ (pre-redesign content, to be rebuilt)
+
+$head = page_head("AI-assisted development", "Make your next idea happen.",
+  "Responsive websites, applications, scripts and automation built using AI-assisted tools and experienced human oversight. You own the code.",
+  head_actions($mail .. "?subject=Development%20enquiry", "Tell us what you have in mind", "/services/", "All services"))
+$d1 = tiles("grid4", [
+  {ico: "desktop", title: "Websites", text: "Responsive sites that load quickly and read well on a phone."},
+  {ico: "code", title: "Applications", text: "Small tools and web applications shaped around how you work."},
+  {ico: "terminal", title: "Scripts", text: "The repetitive job you keep doing by hand, written down once."},
+  {ico: "bolt", title: "Automation", text: "Systems that talk to each other so you don&rsquo;t have to copy and paste."}
+])
+$d2 = ticks("ticks", [
+  ["Clean HTML, CSS and JavaScript", "Code another developer can read"],
+  ["Responsive by default", "One site for every screen size"],
+  ["Search-friendly structure", "Sensible markup and metadata"],
+  ["Light and dark themes", "Like the one you&rsquo;re looking at"],
+  ["Accessible markup", "Usable with a keyboard and a screen reader"],
+  ["Git-based workflow", "Every change recorded and reversible"]
+])
+$ld1 = lede("What we build", "Useful things, delivered in days rather than weeks.", "AI-assisted tools do the typing. An experienced person decides what gets built, checks the result and answers for it.")
+$dfaq = faqs([
+  ["What does development cost?", "AI-assisted application development is $120/hour. We agree on scope and costs before starting, so there are no surprises."],
+  ["Who owns the code?", "You do. Delivery is Git-based, and you get full ownership of everything we build for you."],
+  ["Do I have to host it with you?", "No. Your project can be hosted on RentaNet or on your own server."],
+  ["Is the work done by a person or by AI?", "Both. AI-assisted tools speed up the building, and an experienced person oversees the work, reviews what is produced and is the one you talk to."]
+])
+$body = <<EOF
+${head}
+<section class="section tight">
+<div class="wrap">
+${ld1}
+${d1}
+</div>
+</section>
+<section class="section alt">
+<div class="wrap split2">
+<div data-reveal="left">
+<span class="eyebrow">How it works</span>
+<h2>You describe it. We build it. You own it.</h2>
+<p>Start with a conversation about what you need. We&rsquo;ll agree on the scope and the cost before any work begins.</p>
+<p>This website was built the same way.</p>
+</div>
+<div class="steps" data-stagger>
+<div class="step"><div><h3>You describe what you need.</h3><p>A site, a tool, a script. Plain language is fine.</p></div></div>
+<div class="step"><div><h3>We agree on the scope.</h3><p>What gets built, what it costs, and when.</p></div></div>
+<div class="step"><div><h3>We build it.</h3><p>AI-assisted development with experienced human oversight.</p></div></div>
+<div class="step"><div><h3>You own the code.</h3><p>Hosted on RentaNet or on your own server.</p></div></div>
+</div>
+</div>
+</section>
+<section class="section">
+<div class="wrap">
+<div class="feature" data-reveal>
+<div><span class="num">What you get</span><h2>Work you can keep building on.</h2><p>Every project is delivered as code you can read, move and extend, with a history of how it got there.</p><div class="tile mt"><div class="rate">$120<small> / hour</small></div><p>Scope and cost agreed before work starts.</p></div></div>
+${d2}
+</div>
+</div>
+</section>
+<section class="section alt">
+<div class="wrap">
+<div class="lede" data-reveal><span class="eyebrow">Questions</span><h2>Before you ask.</h2></div>
+${dfaq}
+</div>
+</section>
+${cta}
+EOF
+write_page("/development/", {title: "AI-Assisted Development | RentaNet",
+  desc: "Websites, applications, scripts and automation built with AI-assisted tools and experienced human oversight. $120/hour, scope agreed first, and you own the code.",
+  body: $body, page: "development", legacy: true})

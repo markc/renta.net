@@ -1,0 +1,48 @@
+-- / (home). Styles: assets/pages/home.css.
+
+-- The opening drawing: the receiver, its lead hanging in six narrowing
+-- coils, and the last turn running under the phone number (set in HTML over
+-- the artboard) to the three points of the logo.
+fn home_call_art()
+  $at = {x: 340, y: 236, rot: -28, scale: 1.1}
+  $c = hs_at($hs_cord, $at)
+  $dir = hs_turn($hs_cord_dir, $at)
+  $axis = [118, 424, 100, 470, 130, 520, 112, 566]
+  $coil = cord_coil({axis: $axis, turns: 6, r0: 30, r1: 15, lean: 0.5})
+  $t0 = hs_bez($axis, 0)
+  $t1 = hs_bez($axis, 1)
+  $lead = "M" .. hs_n($c[0]) .. " " .. hs_n($c[1]) .. "C" .. hs_n($c[0] + $dir[0] * 28) .. " " .. hs_n($c[1] + $dir[1] * 28) .. " " .. hs_n($coil.sx - $t0.tx * 24) .. " " .. hs_n($coil.sy - $t0.ty * 24) .. " " .. hs_n($coil.sx) .. " " .. hs_n($coil.sy)
+  $tail = "C" .. hs_n($coil.ex + $t1.tx * 16) .. " " .. hs_n($coil.ey + $t1.ty * 16) .. " 144 592 172 592H566"
+  $h = "<svg class=\"call-svg\" viewBox=\"0 0 640 650\" aria-hidden=\"true\" focusable=\"false\">" .. hs_defs("call")
+  $h = $h .. cord_run($lead) .. $coil.svg .. cord_run("M" .. hs_n($coil.ex) .. " " .. hs_n($coil.ey) .. $tail)
+  $h = $h .. "<g class=\"call-points\"><path d=\"M566 592L594 566L612 598Z\"/><circle class=\"lt\" cx=\"594\" cy=\"566\" r=\"7\"/><circle class=\"lt\" cx=\"612\" cy=\"598\" r=\"7\"/><circle class=\"rd\" cx=\"566\" cy=\"592\" r=\"9\"/></g>"
+  $h = $h .. "<g class=\"call-receiver\">" .. hs_place(hs_receiver("call"), $at) .. "</g>"
+  return $h .. "</svg>"
+end
+
+fn home_call()
+  $art = home_call_art()
+  $h = <<EOF
+<section class="call">
+<div class="wrap call-grid">
+<div class="call-copy">
+<h1>Managed Linux hosting. <span class="red">Pick up the phone.</span></h1>
+<p class="call-lead">We look after your website, email and DNS. Call and speak to a person who knows your setup.</p>
+<p class="call-actions"><a class="btn red" href="/pricing/">Plans from $79/year ${ico.arrow}</a> <a class="go" href="/services/">All services ${ico.arrow}</a></p>
+<p class="call-down"><a href="#services">What do you need a hand with?</a></p>
+</div>
+<div class="call-art">
+${art}
+<p class="call-line"><a class="call-num" href="${tel}">${phone}</a> <span class="call-hours">${hours}</span></p>
+</div>
+</div>
+</section>
+EOF
+  return $h
+end
+
+$home_ld = "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"RentaNet\",\"url\":\"https://renta.net/\",\"foundingDate\":\"1998\",\"telephone\":\"+61419530037\",\"email\":\"admin@renta.net\",\"areaServed\":\"AU\",\"description\":\"Managed Linux hosting, business email, Linux support and AI-assisted development. Australian owned since 1998.\"}</script>"
+
+write_page("/", {title: "Managed Linux Hosting &amp; Personal Support | RentaNet",
+  desc: "Australian owned since 1998. Fully managed Linux hosting from $79/year, business email, Linux support and AI-assisted development. Call 0419 530 037.",
+  body: home_call(), head: $home_ld, page: "home"})

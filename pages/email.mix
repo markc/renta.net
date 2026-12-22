@@ -1,0 +1,52 @@
+-- /email/ (pre-redesign content, to be rebuilt)
+
+$head = page_head("Email &amp; domains", "Make the right connection.",
+  "Business email hosting, domain registration, DNS management and mail migration, with help on SPF, DKIM, DMARC and spam filtering.",
+  head_actions($mail .. "?subject=Email%20enquiry", "Discuss your email needs", "/pricing/", "Hosting plans"))
+$e1 = tiles("grid3", [
+  {ico: "mail", title: "Business email", text: "Mailboxes at your own domain, readable from your phone, your laptop and the web, and kept in step across all of them."},
+  {ico: "globe", title: "Domain registration", text: "Register a new name or bring an existing one. We keep renewals and name server settings in order."},
+  {ico: "network", title: "DNS management", text: "The records that point your domain at your website and mail, kept correct as things change."},
+  {ico: "wrench", title: "Mail migration", text: "Moving from another provider? We plan the move, copy existing mail across and agree the timing with you first."},
+  {ico: "shield", title: "Spam filtering", text: "Server-side filtering that stops the obvious junk before it reaches you, with a Junk folder you can check and correct."},
+  {ico: "eye", title: "Delivery problems", text: "Mail landing in someone&rsquo;s junk folder, or not arriving at all? We&rsquo;ll find out why and explain it in plain language."}
+])
+$e2 = tiles("grid3", [
+  {ico: "lock", title: "SPF", text: "A public list of the servers allowed to send mail for your domain. Receivers check it to spot mail sent from somewhere it shouldn&rsquo;t be."},
+  {ico: "shield", title: "DKIM", text: "A signature added to every message you send. It lets the receiver confirm the mail really came from your domain and was not altered on the way."},
+  {ico: "eye", title: "DMARC", text: "Your instruction to receivers on what to do with mail that fails those checks, and a way to get reports on who is sending as you."}
+])
+$le1 = lede("What we look after", "Email that works, at your own address.", "Email is the part of being online that people notice first when it goes wrong. We set it up properly and stay on the other end of the phone.")
+$le2 = lede("Authentication, explained", "Three records that decide whether your mail is trusted.", "Large mail providers increasingly expect all three. Getting them right is one of the most effective things you can do for delivery, and we set them up as part of the job.")
+$le3 = lede("Questions", "Help that fits the job.", "")
+$efaq = faqs([
+  ["My mail is going to the recipient&rsquo;s junk folder. Can you fix it?", "Usually, yes. We start by checking your SPF, DKIM and DMARC records and how the sending server is set up, then explain what we found and what will change. Some causes sit with the receiving provider, and we&rsquo;ll tell you when that is the case."],
+  ["Can you move my existing mailboxes?", "Yes. Mail migration is part of what we do. We agree on the scope and timing first, then copy the existing mail across so nothing is lost in the move."],
+  ["Do I need a hosting plan to get email?", "Email is part of every managed hosting plan, alongside your website and DNS. If you only need help with an existing mail setup, that is covered by hands-on support at $60/hour."],
+  ["Can you register or transfer my domain?", "Yes. Tell us the name you have or the one you want and we&rsquo;ll take it from there."]
+])
+$body = <<EOF
+${head}
+<section class="section tight">
+<div class="wrap">
+${le1}
+${e1}
+</div>
+</section>
+<section class="section alt">
+<div class="wrap">
+${le2}
+${e2}
+</div>
+</section>
+<section class="section">
+<div class="wrap">
+${le3}
+${efaq}
+</div>
+</section>
+${cta}
+EOF
+write_page("/email/", {title: "Business Email &amp; Domains | RentaNet",
+  desc: "Business email hosting, domain registration, DNS management and mail migration, with SPF, DKIM, DMARC and spam filtering set up properly.",
+  body: $body, page: "email", legacy: true})

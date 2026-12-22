@@ -1,0 +1,225 @@
+-- The red handset: receiver, cups and coiled cord as reusable SVG parts.
+-- Colours come from the .hs-* and .cord-* classes in assets/site.css, so the
+-- same markup works in both themes. Every helper returns a string of SVG
+-- (cord_coil returns a map). All of it is decoration: put it in an <svg> with
+-- aria-hidden="true" and say what matters in HTML.
+--
+--   hs_defs(id)            <defs> with the hatch patterns; once in each <svg>,
+--                          with an id that is unique on the page
+--   hs_receiver(id)        the whole receiver on a 500 x 260 artboard, lying flat,
+--                          mouthpiece (cord end) on the left, earpiece on the right
+--   hs_cup(id, kind)       one cup on its own ("mouth" or "ear"), 140 x 150,
+--                          the lead joining at the top centre (70, 8)
+--   hs_place(svg, o)       wrap parts in a <g>: {x, y, rot, scale, cx, cy} turns and
+--                          scales about (cx, cy) and moves that point to x, y
+--   hs_at(point, o)        where a point on the artboard lands after hs_place
+--   cord_coil(o)           coiled lead along a cubic Bezier; returns {svg, sx, sy, ex, ey}
+--   cord_run(d)            a plain stretch of lead along path data d
+--   handset_svg(o)         a complete tilted receiver for small uses
+--
+-- $hs_cord is where the lead leaves the receiver, on its own artboard, and
+-- $hs_cord_dir the direction it leaves in.
+
+$hs_cord = [33, 153]
+$hs_cord_dir = [-0.8, 0.6]
+
+fn hs_n($x)
+  return to_string(round($x, 1))
+end
+
+fn hs_defs($id)
+  return "<defs><pattern id=\"" .. $id .. "-hatch\" width=\"7\" height=\"7\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(38)\"><path class=\"hs-hatchline\" d=\"M0 3.500H7\"/></pattern>" ..
+    "<pattern id=\"" .. $id .. "-shadow\" width=\"6\" height=\"6\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(-45)\"><path class=\"hs-shadowline\" d=\"M0 3H6\"/></pattern></defs>"
+end
+
+-- Holes in concentric rings on a foreshortened cap. $rings = [[fraction, count], ...]
+fn hs_holes($cx, $cy, $rx, $ry, $rings, $size)
+  $h = "<ellipse class=\"hs-hole\" cx=\"" .. hs_n($cx) .. "\" cy=\"" .. hs_n($cy) .. "\" rx=\"" .. hs_n($size) .. "\" ry=\"" .. hs_n($size * $ry / $rx) .. "\"/>"
+  $n = 0
+  for $r in $rings
+    $n = $n + 1
+    for $i in range(0, $r[1] - 1)
+      $a = 2 * pi() * ($i + 0.5 * ($n % 2)) / $r[1]
+      $x = $cx + $rx * $r[0] * cos($a)
+      $y = $cy + $ry * $r[0] * sin($a)
+      $h = $h .. "<ellipse class=\"hs-hole\" cx=\"" .. hs_n($x) .. "\" cy=\"" .. hs_n($y) .. "\" rx=\"" .. hs_n($size) .. "\" ry=\"" .. hs_n($size * $ry / $rx) .. "\"/>"
+    end
+  end
+  return $h
+end
+
+-- A cup face seen from below: rim, bezel, perforated cap and a rim light.
+fn hs_face($cx, $cy, $rx, $ry, $kind)
+  $k = $ry / $rx
+  $h = "<ellipse class=\"hs-face\" cx=\"" .. hs_n($cx) .. "\" cy=\"" .. hs_n($cy) .. "\" rx=\"" .. hs_n($rx) .. "\" ry=\"" .. hs_n($ry) .. "\"/>"
+  $h = $h .. "<ellipse class=\"hs-mark\" cx=\"" .. hs_n($cx) .. "\" cy=\"" .. hs_n($cy + 0.5) .. "\" rx=\"" .. hs_n($rx - 7) .. "\" ry=\"" .. hs_n(($rx - 7) * $k) .. "\"/>"
+  $h = $h .. "<ellipse class=\"hs-cap\" cx=\"" .. hs_n($cx) .. "\" cy=\"" .. hs_n($cy + 1) .. "\" rx=\"" .. hs_n($rx - 13) .. "\" ry=\"" .. hs_n(($rx - 13) * $k) .. "\"/>"
+  if $kind == "ear" then
+    $h = $h .. hs_holes($cx, $cy + 1, $rx - 13, ($rx - 13) * $k, [[0.3, 6], [0.58, 12], [0.84, 18]], 3.1)
+  else
+    $h = $h .. hs_holes($cx, $cy + 1, $rx - 13, ($rx - 13) * $k, [[0.36, 6], [0.72, 12]], 3.5)
+  end
+  -- light catching the near lip of the rim
+  $ax = $cx - $rx * 0.86
+  $ay = $cy + $ry * 0.4
+  $bx = $cx - $rx * 0.26
+  $by = $cy + $ry * 0.93
+  $h = $h .. "<path class=\"hs-light w3\" d=\"M" .. hs_n($ax) .. " " .. hs_n($ay) .. "A" .. hs_n($rx - 3) .. " " .. hs_n($ry - 2) .. " 0 0 0 " .. hs_n($bx) .. " " .. hs_n($by) .. "\"/>"
+  return $h
+end
+
+$hs_body = "M38 210V194C38 178 56 166 62 146C68 112 90 82 130 66C202 38 302 38 372 66C412 82 436 112 442 146C448 166 462 178 462 194V210A66 31 0 0 1 330 210V194C330 178 348 166 350 150C352 130 334 116 304 110C272 103 232 103 200 110C170 116 148 130 150 150C152 166 162 178 162 194V210A62 29 0 0 1 38 210Z"
+
+fn hs_receiver($id)
+  $hatch = "fill=\"url(#" .. $id .. "-hatch)\""
+  $h = "<path class=\"hs-shadow\" fill=\"url(#" .. $id .. "-shadow)\" transform=\"translate(16 18)\" d=\"" .. $hs_body .. "\"/>"
+  -- the sleeve where the lead leaves, tucked behind the body
+  $h = $h .. "<path class=\"hs-boot\" d=\"M57 116L29.200 145.600Q27 156 38.800 158.400L75 140Z\"/>"
+  $h = $h .. "<path class=\"hs-mark\" d=\"M46 128L60.400 147.200M37.600 136.800L49.600 152.800\"/>"
+  $h = $h .. "<path class=\"hs-body\" d=\"" .. $hs_body .. "\"/>"
+  -- lit band along the back of the grip
+  $h = $h .. "<path class=\"hs-lit\" d=\"M92 100C104 84 118 76 134 70C204 43 300 43 368 70C386 77 400 88 412 102C398 94 384 89 366 85C300 64 204 64 136 86C120 91 106 96 92 100Z\"/>"
+  -- underside of the grip, in shade
+  $under = "M150 150C148 130 170 116 200 110C232 103 272 103 304 110C334 116 352 130 350 150C346 127 328 107 300 97C270 87 234 87 204 97C176 107 154 127 150 150Z"
+  $h = $h .. "<path class=\"hs-shade\" d=\"" .. $under .. "\"/><path " .. $hatch .. " d=\"" .. $under .. "\"/>"
+  $h = $h .. "<path class=\"hs-mark\" d=\"M150 150C154 127 176 107 204 97C234 87 270 87 300 97C328 107 346 127 350 150\"/>"
+  -- shaded side of each cup: the flare (hatched) and the rim band under it
+  $mf = "M162 194C162 178 152 166 150 150L138 144C136 154 138 163 142 172.700A62 29 0 0 1 162 194Z"
+  $mb = "M162 210A62 29 0 0 0 142 188.700V172.700A62 29 0 0 1 162 194Z"
+  $ef = "M462 194C462 178 448 166 442 146L428 138C426 150 430 160 436 169.300A66 31 0 0 1 462 194Z"
+  $eb = "M462 210A66 31 0 0 0 440 186.900V170.900A66 31 0 0 1 462 194Z"
+  $h = $h .. "<path class=\"hs-shade\" d=\"" .. $mf .. $mb .. $ef .. $eb .. "\"/><path " .. $hatch .. " d=\"" .. $mf .. $ef .. "\"/>"
+  -- rim bands
+  $h = $h .. "<path class=\"hs-mark\" d=\"M38 194A62 29 0 0 1 162 194M330 194A66 31 0 0 1 462 194\"/>"
+  -- edge light along the back (shows on navy)
+  $h = $h .. "<path class=\"hs-edge\" d=\"M66 132C74 102 96 82 131 68.500C203 40.500 301 40.500 371 68.500C400 80 420 98 432 122\"/>"
+  -- highlights: crescent along the grip, a glint, and one down each cup
+  $h = $h .. "<path class=\"hs-light w8\" d=\"M152 73C214 51 290 51 344 70\"/><path class=\"hs-light w8\" d=\"M364 78L373 82.500\"/>"
+  $h = $h .. "<path class=\"hs-light w5\" d=\"M51 190C53 177 63 168 69 152M343 190C345 177 356 168 359 154\"/>"
+  $h = $h .. hs_face(100, 210, 62, 29, "mouth") .. hs_face(396, 210, 66, 31, "ear")
+  return "<g class=\"hs\">" .. $h .. "</g>"
+end
+
+-- One cup on its own, facing down. Artboard 140 x 150; a lead joins at (70, 8).
+fn hs_cup($id, $kind)
+  $hatch = "fill=\"url(#" .. $id .. "-hatch)\""
+  $h = "<path class=\"hs-body\" d=\"M8 104V88C8 72 26 60 32 40C36 22 50 8 70 8C90 8 104 22 108 40C114 60 132 72 132 88V104A62 29 0 0 1 8 104Z\"/>"
+  $f = "M132 88C132 72 114 60 108 40L96 36C96 48 104 58 112 66.700A62 29 0 0 1 132 88Z"
+  $h = $h .. "<path class=\"hs-shade\" d=\"" .. $f .. "M132 104A62 29 0 0 0 112 82.700V66.700A62 29 0 0 1 132 88Z\"/><path " .. $hatch .. " d=\"" .. $f .. "\"/>"
+  $h = $h .. "<path class=\"hs-mark\" d=\"M8 88A62 29 0 0 1 132 88\"/><path class=\"hs-light w5\" d=\"M21 84C23 71 33 62 39 46\"/>"
+  $h = $h .. hs_face(70, 104, 62, 29, $kind)
+  return "<g class=\"hs\">" .. $h .. "</g>"
+end
+
+-- Placement. $o = {x, y, rot, scale, cx, cy}: scale and turn about (cx, cy),
+-- by default the middle of the receiver, then move that point to x, y.
+fn hs_place($svg, $o)
+  $cx = $o.cx ?? 250
+  $cy = $o.cy ?? 130
+  $s = $o.scale ?? 1
+  $t = "translate(" .. hs_n($o.x) .. " " .. hs_n($o.y) .. ") rotate(" .. hs_n($o.rot ?? 0) .. ") scale(" .. to_string($s) .. ") translate(" .. hs_n(0 - $cx) .. " " .. hs_n(0 - $cy) .. ")"
+  return "<g transform=\"" .. $t .. "\">" .. $svg .. "</g>"
+end
+
+fn hs_at($p, $o)
+  $cx = $o.cx ?? 250
+  $cy = $o.cy ?? 130
+  $s = $o.scale ?? 1
+  $a = ($o.rot ?? 0) * pi() / 180
+  $dx = ($p[0] - $cx) * $s
+  $dy = ($p[1] - $cy) * $s
+  return [$o.x + $dx * cos($a) - $dy * sin($a), $o.y + $dx * sin($a) + $dy * cos($a)]
+end
+
+-- A direction (unit vector) after the same turn.
+fn hs_turn($v, $o)
+  $a = ($o.rot ?? 0) * pi() / 180
+  return [$v[0] * cos($a) - $v[1] * sin($a), $v[0] * sin($a) + $v[1] * cos($a)]
+end
+
+-- Point and unit tangent on a cubic Bezier $b = [x0, y0, x1, y1, x2, y2, x3, y3].
+fn hs_bez($b, $t)
+  $u = 1 - $t
+  $x = $u * $u * $u * $b[0] + 3 * $u * $u * $t * $b[2] + 3 * $u * $t * $t * $b[4] + $t * $t * $t * $b[6]
+  $y = $u * $u * $u * $b[1] + 3 * $u * $u * $t * $b[3] + 3 * $u * $t * $t * $b[5] + $t * $t * $t * $b[7]
+  $dx = 3 * $u * $u * ($b[2] - $b[0]) + 6 * $u * $t * ($b[4] - $b[2]) + 3 * $t * $t * ($b[6] - $b[4])
+  $dy = 3 * $u * $u * ($b[3] - $b[1]) + 6 * $u * $t * ($b[5] - $b[3]) + 3 * $t * $t * ($b[7] - $b[5])
+  $l = hypot($dx, $dy)
+  if $l == 0 then $l = 1 end
+  return {x: $x, y: $y, tx: $dx / $l, ty: $dy / $l}
+end
+
+-- A coiled lead along a cubic Bezier axis.
+--   {axis: [x0, y0, ... x3, y3], turns: 6, r0: 22, r1: 12, lean: 0.5, steps: 10}
+-- r0 to r1 narrows the coils; lean tips each loop along the axis. The lead
+-- starts and ends on the same side of the axis (returned as sx, sy and ex,
+-- ey), travelling along it, so a cord_run can meet either end smoothly:
+-- for an axis running down the page that side is the right.
+fn cord_coil($o)
+  $b = $o.axis
+  $turns = $o.turns ?? 6
+  $r0 = $o.r0 ?? 22
+  $r1 = $o.r1 ?? $r0
+  $lean = $o.lean ?? 0.5
+  $m = $o.steps ?? 10
+  $back = ""
+  $front = ""
+  $shine = ""
+  $sx = 0
+  $sy = 0
+  $ex = 0
+  $ey = 0
+  for $k in range(0, $turns - 1)
+    for $half in [0, 1]
+      $d = ""
+      $g = ""
+      for $j in range(0, $m)
+        $f = $half + $j / $m
+        $phi = pi() * ($f - 0.5)
+        $s = ($k + $f / 2) / $turns
+        $p = hs_bez($b, $s)
+        $r = $r0 + ($r1 - $r0) * $s
+        $x = $p.x - $p.ty * $r * sin($phi) + $p.tx * $r * $lean * cos($phi)
+        $y = $p.y + $p.tx * $r * sin($phi) + $p.ty * $r * $lean * cos($phi)
+        $d = $d .. (if $j == 0 then "M" else "L" end) .. hs_n($x) .. " " .. hs_n($y)
+        if $half == 0 and $j >= $m * 0.3 and $j <= $m * 0.7 then
+          $g = $g .. (if $g == "" then "M" else "L" end) .. hs_n($x) .. " " .. hs_n($y)
+        end
+        if $k == 0 and $half == 0 and $j == 0 then
+          $sx = $x
+          $sy = $y
+        end
+        $ex = $x
+        $ey = $y
+      end
+      if $half == 0 then
+        $front = $front .. $d
+        $shine = $shine .. $g
+      else
+        $back = $back .. $d
+      end
+    end
+  end
+  $svg = "<g class=\"cord\"><path class=\"cord-o\" d=\"" .. $back .. "\"/><path class=\"cord-b\" d=\"" .. $back .. "\"/>" ..
+    "<path class=\"cord-o\" d=\"" .. $front .. "\"/><path class=\"cord-f\" d=\"" .. $front .. "\"/>" ..
+    "<path class=\"cord-h\" transform=\"translate(-1 -1.500)\" d=\"" .. $shine .. "\"/></g>"
+  return {svg: $svg, sx: $sx, sy: $sy, ex: $ex, ey: $ey}
+end
+
+-- A plain stretch of lead.
+fn cord_run($d)
+  return "<g class=\"cord\"><path class=\"cord-o\" d=\"" .. $d .. "\"/><path class=\"cord-f\" d=\"" .. $d .. "\"/></g>"
+end
+
+-- A complete receiver for small decorative uses: {id: "x", rot: -28, cls: "extra"}.
+-- Size it in CSS by width; the viewBox fits the turned receiver and its shadow.
+fn handset_svg($o)
+  $id = $o.id ?? "hs"
+  $rot = $o.rot ?? -28
+  $cls = $o.cls ?? ""
+  $a = abs($rot) * pi() / 180
+  $w = 470 * cos($a) + 250 * sin($a) + 30
+  $h = 470 * sin($a) + 250 * cos($a) + 30
+  $body = hs_place(hs_receiver($id), {x: $w / 2, y: $h / 2, rot: $rot, cy: 140})
+  return "<svg class=\"handset " .. $cls .. "\" viewBox=\"0 0 " .. hs_n($w) .. " " .. hs_n($h) .. "\" aria-hidden=\"true\" focusable=\"false\">" .. hs_defs($id) .. $body .. "</svg>"
+end

@@ -1,0 +1,69 @@
+-- /about/ (pre-redesign content, to be rebuilt)
+
+$head = page_head("About RentaNet", "Independent since 1998.",
+  "We&rsquo;ve been helping Australians get online since 1998. Reliable infrastructure, straightforward pricing and an expert who answers the phone.",
+  head_actions($tel, "Call " .. $phone, $mail, "admin@renta.net"))
+$a1 = tiles("grid4", [
+  {ico: "globe", title: "Australian owned", text: "Owned and operated in Australia, and independent since the day we started."},
+  {ico: "chat", title: "Personal support", text: "Phone and email, seven days a week. You talk to someone who knows your setup."},
+  {ico: "server", title: "Fully managed", text: "Updates, security and backups are our job, not another thing on your list."},
+  {ico: "terminal", title: "Built on Linux", text: "More than 28 years of Linux experience behind every server we look after."}
+])
+$a2 = ticks("ticks one", [
+  ["Routine work, done promptly", "Package updates, certificate renewals, DNS changes and monitoring are handled with AI-assisted tools"],
+  ["A person in charge", "An experienced Linux engineer supervises the work and answers for it"],
+  ["A direct relationship", "The same people from the first conversation to the next upgrade"],
+  ["Scope agreed first", "For anything beyond routine management, we agree on what and how much before starting"]
+])
+$la1 = lede("What we stand for", "Experienced people. Personal service.", "A small, independent host is a different thing from a large one. You get fewer layers, plainer answers and someone who remembers what you run.")
+$body = <<EOF
+${head}
+<section class="section tight">
+<div class="wrap">
+${la1}
+${a1}
+</div>
+</section>
+<section class="section alt">
+<div class="wrap">
+<div class="stats" data-reveal>
+<div class="stat"><b><span data-count="1998" data-from="1960">1998</span></b><span>The year we started</span></div>
+<div class="stat"><b><span data-count="28">28</span><i>+</i></b><span>Years of Linux experience</span></div>
+<div class="stat"><b><span data-count="7">7</span><i>.</i></b><span>Days a week, 10am to 6pm AEST</span></div>
+<div class="stat"><b><span data-count="4">4</span></b><span>Hosting plans from one simple formula</span></div>
+</div>
+</div>
+</section>
+<section class="section">
+<div class="wrap">
+<div class="feature" data-reveal>
+<div><span class="num">How we work</span><h2>Modern tools. Experienced hands.</h2><p>We combine decades of experience with AI-assisted operations to handle routine work efficiently, under expert human supervision.</p><p>You get a direct relationship with someone who understands your systems, from the first conversation to the next upgrade.</p><a class="more" href="/services/">See our services ${ico.arrow}</a></div>
+${a2}
+</div>
+</div>
+</section>
+<section class="section alt">
+<div class="wrap split2">
+<div data-reveal="left">
+<span class="eyebrow">The details</span>
+<h2>Who you&rsquo;re dealing with.</h2>
+<p>RentaNet provides managed Linux hosting, business email, Linux support and development for businesses and individuals across Australia.</p>
+<p>Billing and support tickets run through the same client portal as our related service, <a class="more" href="https://spiderweb.com.au" target="_blank" rel="noopener">Spiderweb</a>, which offers WordPress and email hosting.</p>
+</div>
+<div class="table-wrap" data-reveal><table>
+<tbody>
+<tr><td>Trading name</td><td>RentaNet</td></tr>
+<tr><td>Established</td><td>1998</td></tr>
+<tr><td>ABN</td><td><a href="https://www.abr.business.gov.au/SearchByAbn.aspx?SearchText=69851855459" target="_blank" rel="noreferrer noopener">69 851 855 459</a></td></tr>
+<tr><td>Phone</td><td><a href="${tel}">${phone}</a></td></tr>
+<tr><td>Email</td><td><a href="${mail}">admin@renta.net</a></td></tr>
+<tr><td>Hours</td><td>10am &ndash; 6pm AEST, 7 days</td></tr>
+<tr><td>Client portal</td><td><a href="https://my.spiderweb.com.au" target="_blank" rel="noopener">my.spiderweb.com.au</a></td></tr>
+</tbody></table></div>
+</div>
+</section>
+${cta}
+EOF
+write_page("/about/", {title: "About | RentaNet",
+  desc: "RentaNet is an independent Australian host, helping people get online since 1998. Managed Linux hosting with personal phone and email support, seven days a week.",
+  body: $body, page: "about", legacy: true})

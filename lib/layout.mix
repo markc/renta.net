@@ -1,0 +1,173 @@
+-- The frame every page shares: masthead, footer directory, <head>, and the
+-- writer. Included by build.mix after data.mix and icons.mix.
+--
+--   write_page(path, {title, desc, body, page, head?, legacy?})
+--     page    short name ("home", "pricing"). If assets/pages/<page>.css or
+--             assets/pages/<page>.js exists it is loaded on that page only,
+--             with a content-hash version.
+--     head    extra markup for <head> (the home JSON-LD block)
+--     legacy  true while a page still uses the pre-redesign components
+
+fn asset_v($rel)
+  return left(hash_file($root .. "/assets/" .. $rel), 10)
+end
+
+fn current($path, $href)
+  if $path == $href then
+    return " aria-current=\"page\""
+  end
+  return ""
+end
+
+fn nav_html($path)
+  $svc_here = ""
+  if $path == "/services/" or $path == "/email/" or $path == "/development/" or $path == "/linux/" then
+    $svc_here = " here"
+  end
+  $c_home = current($path, "/")
+  $c_svc = current($path, "/services/")
+  $c_email = current($path, "/email/")
+  $c_dev = current($path, "/development/")
+  $c_linux = current($path, "/linux/")
+  $c_price = current($path, "/pricing/")
+  $c_about = current($path, "/about/")
+  $h = <<EOF
+<ul class="nav">
+<li><a href="/"${c_home}>Home</a></li>
+<li class="has-sub${svc_here}"><button class="sub-btn" type="button" aria-expanded="false" aria-controls="sub-services">Services ${ico.chev}</button>
+<ul class="sub" id="sub-services">
+<li><a href="/services/"${c_svc}>All services</a></li>
+<li><a href="/pricing/">Managed hosting</a></li>
+<li><a href="/email/"${c_email}>Email &amp; domains</a></li>
+<li><a href="/development/"${c_dev}>Development</a></li>
+<li><a href="/linux/"${c_linux}>Linux support</a></li>
+</ul></li>
+<li><a href="/pricing/"${c_price}>Pricing</a></li>
+<li><a href="/about/"${c_about}>About</a></li>
+<li><a class="ext" href="https://my.spiderweb.com.au" target="_blank" rel="noopener">Client portal ${ico.ext}</a></li>
+<li class="nav-mail"><a href="${mail}">Email admin@renta.net</a></li>
+</ul>
+EOF
+  return $h
+end
+
+fn layout($o)
+  $nav = nav_html($o.path)
+  $canon = $site .. $o.path
+  $desc = html_escape($o.desc)
+  $extra = $o.head ?? ""
+  $page = $o.page ?? ""
+  $css = "<link rel=\"stylesheet\" href=\"/rn/site.css?v=" .. asset_v("site.css") .. "\">"
+  $js = "<script defer src=\"/rn/site.js?v=" .. asset_v("site.js") .. "\"></script>"
+  if $o.legacy ?? false then
+    $css = $css .. "\n<link rel=\"stylesheet\" href=\"/rn/legacy.css?v=" .. asset_v("legacy.css") .. "\">"
+  end
+  if $page != "" and is_file($root .. "/assets/pages/" .. $page .. ".css") then
+    $css = $css .. "\n<link rel=\"stylesheet\" href=\"/rn/pages/" .. $page .. ".css?v=" .. asset_v("pages/" .. $page .. ".css") .. "\">"
+  end
+  if $page != "" and is_file($root .. "/assets/pages/" .. $page .. ".js") then
+    $js = $js .. "\n<script defer src=\"/rn/pages/" .. $page .. ".js?v=" .. asset_v("pages/" .. $page .. ".js") .. "\"></script>"
+  end
+  $vth = asset_v("theme.js")
+  $h = <<EOF
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${o.title}</title>
+<meta name="description" content="${desc}">
+<link rel="canonical" href="${canon}">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0d2030">
+<script src="/rn/theme.js?v=${vth}"></script>
+<link rel="preload" href="/rn/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/rn/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
+${css}
+<link rel="icon" href="/favicon.ico">
+<link rel="prefetch" href="/ai.txt">
+<meta property="og:site_name" content="RentaNet">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${o.title}">
+<meta property="og:description" content="${desc}">
+<meta property="og:url" content="${canon}">
+${extra}
+${js}
+</head>
+<body class="page-${page}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+<div class="wrap mast-in">
+<a class="logo" href="/" aria-label="RentaNet home">${ico.logo}<span>Renta<b>NET</b></span></a>
+<button class="mast-btn menu-btn" type="button" aria-expanded="false" aria-controls="nav"><span class="menu-ico" aria-hidden="true"><i></i><i></i><i></i></span><span class="sr">Menu</span></button>
+<nav id="nav" aria-label="Main">
+${nav}
+</nav>
+<a class="btn red small mast-mail" href="${mail}">Email us</a>
+<button class="mast-btn theme-toggle" type="button" aria-label="Switch colour mode">
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle class="sun" cx="12" cy="12" r="4.500"/><path class="rays" d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300l1.800 1.800M16.900 16.900l1.800 1.800M5.300 18.700l1.800-1.800M16.900 7.100l1.800-1.800"/><path class="moon" d="M19.500 14.200A8 8 0 0 1 9.800 4.500a8 8 0 1 0 9.700 9.700z"/></svg>
+</button>
+</div>
+</header>
+<main id="main">
+${o.body}
+</main>
+<footer class="foot">
+<div class="wrap">
+<div class="foot-grid">
+<div class="foot-brand">
+<a class="logo" href="/">${ico.logo}<span>Renta<b>NET</b></span></a>
+<p>Independent Australian hosting. Experienced people. Personal service. Since 1998.</p>
+</div>
+<div>
+<h2>Explore</h2>
+<ul>
+<li><a href="/services/">Our services</a></li>
+<li><a href="/pricing/">Hosting plans</a></li>
+<li><a href="/email/">Email &amp; domains</a></li>
+<li><a href="/development/">Development</a></li>
+<li><a href="/linux/">Linux support</a></li>
+<li><a href="/about/">About RentaNet</a></li>
+</ul>
+</div>
+<div>
+<h2>Customers</h2>
+<ul>
+<li><a href="https://my.spiderweb.com.au" target="_blank" rel="noopener">Client portal</a></li>
+<li><a href="/login">Site sign in</a></li>
+<li><a href="https://spiderweb.com.au/privacy-policy/" target="_blank" rel="noopener">Privacy policy</a></li>
+<li><a href="https://spiderweb.com.au" target="_blank" rel="noopener">Spiderweb</a></li>
+</ul>
+</div>
+<div class="foot-touch">
+<h2>Get in touch</h2>
+<ul>
+<li><a href="${tel}">${phone}</a></li>
+<li><a href="${mail}">admin@renta.net</a></li>
+<li>10am &ndash; 6pm AEST, 7 days</li>
+</ul>
+</div>
+</div>
+<div class="foot-base">
+<span>&copy; ${year} RentaNet. Australian owned and operated.</span>
+<span><a href="https://www.abr.business.gov.au/SearchByAbn.aspx?SearchText=69851855459" target="_blank" rel="noreferrer noopener">ABN 69 851 855 459</a> · Described for AI in <a href="/ai.txt">ai.txt</a> (<a href="https://aitxt.ing" target="_blank" rel="noopener">aitxt.ing</a>)</span>
+</div>
+</div>
+</footer>
+</body>
+</html>
+EOF
+  return $h
+end
+
+fn write_page($path, $o)
+  $o.path = $path
+  $html = layout($o)
+  $file = $dist .. $path
+  if ends_with($path, "/") then
+    $file = $file .. "index.html"
+  end
+  mkdir(dirname($file))
+  write_file($file, $html)
+  push($urls, $path)
+end

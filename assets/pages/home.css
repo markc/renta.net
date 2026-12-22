@@ -1,0 +1,21 @@
+/* Home. */
+
+/* ---------- 1. the call ---------- */
+.call { padding: clamp(32px, 6vw, 72px) 0 0; overflow: clip; }
+.call-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 24px; align-items: center; }
+.call-copy { padding-bottom: 48px; }
+.call h1 { max-width: 11ch; }
+.call h1 .red { display: block; }
+.call-lead { margin-top: 28px; max-width: 30rem; font-size: clamp(1.1875rem, 1.7vw, 1.4375rem); line-height: 1.45; }
+.call-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 36px; }
+.call-down { margin-top: 28px; font-size: 1rem; color: var(--ink2); }
+.call-art { position: relative; container-type: inline-size; margin: 0 -56px 0 -40px; }
+.call-svg { width: 100%; height: auto; overflow: visible; }
+.call-line { position: absolute; left: 31.5%; top: 81.6%; margin: 0; display: grid; gap: 2.6cqw; }
+.call-num { font: 800 9.8cqw/1 var(--display); letter-spacing: -.045em; white-space: nowrap; text-decoration: none; font-variant-numeric: tabular-nums; }
+.call-hours { font: 500 clamp(.8125rem, 2.7cqw, 1rem)/1.2 var(--mono); color: var(--ink2); padding-top: 3.4cqw; }
+.call-points path { fill: none; stroke: var(--blue); stroke-width: 2; }
+.call-points .lt { fill: var(--page); stroke: var(--hs-line); stroke-width: 3; }
+:root[data-theme="dark"] .call-points .lt { fill: var(--ink); }
+.call-points .rd { fill: var(--hs-red); stroke: var(--hs-line); stroke-width: 3; }
+.call-glint { fill: none; stroke: var(--hs-light); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 5 100; stroke-dashoffset: 6; opacity: 0; }

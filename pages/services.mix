@@ -1,0 +1,90 @@
+-- /services/ (pre-redesign content, to be rebuilt)
+
+$head = page_head("Services", "One experienced partner. Your whole online world.",
+  "Hosting, email, development and Linux expertise, with a direct line to someone who knows your setup.",
+  head_actions("/pricing/", "Plans from $79/year", $mail, "Let&rsquo;s talk"))
+$t1 = ticks("ticks", [
+  ["Proxmox containers", "Your own managed Linux container, not a shared account"],
+  ["NVMe storage", "Fast solid-state storage on every plan"],
+  ["Web, mail and DNS", "The MixViu service stack in one place"],
+  ["Content management", "Publish and update pages without touching the server"],
+  ["Managed for you", "Updates, SSL certificates, monitoring and daily backups"],
+  ["Debian VMs", "Available for workloads that need a full virtual machine"]
+])
+$t2 = ticks("ticks", [
+  ["Business email", "Mailboxes at your own domain"],
+  ["Domain registration", "Register and renew through us"],
+  ["DNS management", "Records kept correct as things change"],
+  ["Mail migration", "Move existing mailboxes without losing mail"],
+  ["SPF, DKIM, DMARC", "Authentication set up and explained"],
+  ["Spam filtering", "Sensible defaults, tuned to your mail"]
+])
+$t3 = ticks("ticks", [
+  ["Responsive websites", "Built to work on every screen"],
+  ["Applications", "Tools shaped around how you work"],
+  ["Scripts and automation", "Routine jobs done reliably"],
+  ["Git-based delivery", "A clear history of every change"],
+  ["Full ownership", "The code is yours to keep"],
+  ["Scope agreed first", "$120/hour, with no work before we agree"]
+])
+$t4 = ticks("ticks", [
+  ["Server administration", "Debian, Ubuntu, Alpine and Rocky Linux"],
+  ["Proxmox clusters", "Virtual machines, containers and migrations"],
+  ["Security", "Hardening, firewalls and certificates"],
+  ["Networking", "DNS, WireGuard VPNs, IPv4 and IPv6"],
+  ["CachyOS desktops", "Installation and ongoing support"],
+  ["Remote assistance", "Over SSH or a call, from $60/hour"]
+])
+$also = tiles("grid3", [
+  {ico: "server", title: "Managed Debian VMs", text: "A full virtual machine on dedicated resources for workloads that need one, managed the same way as our containers. By arrangement."},
+  {ico: "wrench", title: "Your existing VPS", text: "Already have a server with BinaryLane, Vultr or DigitalOcean? You keep paying your provider for the box and we look after it. By arrangement."},
+  {ico: "cluster", title: "Proxmox cluster management", text: "Multi-node clusters, high availability planning, live migration and backup orchestration. Already running Proxmox? We can take over management of your existing cluster."}
+])
+$vmstack = tiles("grid4", [
+  {ico: "globe", title: "Web server", items: ["nginx with HTTP/2", "PHP 8.4 FPM with OPcache", "Let&rsquo;s Encrypt certificates", "Compression enabled"]},
+  {ico: "database", title: "Databases", items: ["MariaDB", "SQLite for lightweight apps", "Redis caching available", "Automated backups"]},
+  {ico: "mail", title: "Mail server", items: ["Postfix SMTP with TLS", "Dovecot IMAP", "Postscreen and Rspamd", "SPF, DKIM and DMARC"]},
+  {ico: "shield", title: "Security", items: ["SSH key authentication", "nftables firewall", "CrowdSec intrusion prevention", "Regular security updates"]}
+])
+$l1 = lede("Also available", "When a container isn&rsquo;t the right shape.", "Most customers are well served by a managed container. For everything else, tell us what you&rsquo;re running and we&rsquo;ll quote for your workload.")
+$l2 = lede("On a managed Debian server", "Production software, configured and maintained.", "What a traditional managed virtual machine typically runs. You don&rsquo;t need to know any of it to use it, but it helps to know it&rsquo;s there.")
+$body = <<EOF
+${head}
+<section class="section tight">
+<div class="wrap">
+<div class="feature" id="hosting" data-reveal>
+<div><span class="num">01 / Managed hosting</span><h2>A home for your website and email.</h2><p>Proxmox containers with NVMe storage and the <a href="https://mixviu.ai" target="_blank" rel="noopener">MixViu</a> service stack. Web, mail, DNS and content management, maintained under expert supervision.</p><p>Managed Debian VMs are available for workloads that need them.</p><a class="more" href="/pricing/">Plans from $79/year ${ico.arrow}</a></div>
+${t1}
+</div>
+<div class="feature" id="email" data-reveal>
+<div><span class="num">02 / Email &amp; domains</span><h2>Make the right connection.</h2><p>Business email hosting, domain registration, DNS management, mail migration and help with SPF, DKIM, DMARC and spam filtering.</p><p>We&rsquo;ll help you make sense of delivery problems and choose the right setup.</p><a class="more" href="/email/">Email and domains ${ico.arrow}</a></div>
+${t2}
+</div>
+<div class="feature" id="development" data-reveal>
+<div><span class="num">03 / AI-assisted development</span><h2>Make your next idea happen.</h2><p>Responsive websites, applications, scripts and automation built using AI-assisted tools and experienced human oversight.</p><p>Git-based delivery and full ownership of the code. Development is $120/hour, with scope agreed before work starts.</p><a class="more" href="/development/">How development works ${ico.arrow}</a></div>
+${t3}
+</div>
+<div class="feature" id="linux" data-reveal>
+<div><span class="num">04 / Linux &amp; infrastructure</span><h2>Expert help, without the runaround.</h2><p>Server administration, Proxmox clusters, security, networking and CachyOS desktops.</p><p>Practical troubleshooting and remote assistance via SSH or a call, from $60/hour.</p><a class="more" href="/linux/">Explore Linux support ${ico.arrow}</a></div>
+${t4}
+</div>
+</div>
+</section>
+<section class="section alt">
+<div class="wrap">
+${l1}
+${also}
+</div>
+</section>
+<section class="section">
+<div class="wrap">
+${l2}
+${vmstack}
+</div>
+</section>
+${marquee}
+${cta}
+EOF
+write_page("/services/", {title: "Services | RentaNet",
+  desc: "Managed Linux hosting, business email and domains, AI-assisted development and Linux support from one experienced Australian partner.",
+  body: $body, page: "services", legacy: true})

@@ -8,11 +8,20 @@ AI-assisted development.
 
 | Path | What |
 |---|---|
-| `build.mix` | The generator and all page copy. Writes `dist/`. |
+| `build.mix` | The generator. Includes `lib/` and `pages/`, writes `dist/`. |
+| `lib/data.mix` | Plans, prices and other facts shared by the pages. |
+| `lib/icons.mix` | Line icons and the logo. |
+| `lib/handset.mix` | The red handset: receiver, cups and coiled cord as SVG parts. |
+| `lib/layout.mix` | Masthead, footer directory, `<head>` and `write_page()`. |
+| `lib/parts.mix` | Small shared parts: contact links, the AEST day bar, paper, docket and terminal artefacts. |
+| `lib/legacy.mix` | Helpers for pages still on the pre-redesign components. |
+| `pages/<name>.mix` | One page each: its copy, its drawings and its `write_page()` call. |
+| `assets/` | `site.css`, `site.js`, `theme.js`, fonts. Published under `/rn/`. |
+| `assets/pages/<name>.css`, `.js` | A page's own styles and script, loaded on that page only. |
+| `assets/legacy.css` | Pre-redesign component styles, loaded only by pages that pass `legacy: true`. |
+| `static/` | Copied to the web root as is: `favicon.ico`, `ai.txt`. |
 | `deploy.mix` | Build, rsync to the web server, refresh the `/` handler, purge the CDN. |
 | `serve.mix` | Local preview of `dist/` on http://127.0.0.1:8099. |
-| `assets/` | `site.css`, `site.js`, `theme.js` and self-hosted fonts. Published under `/rn/`. |
-| `static/` | Copied to the web root as is: `favicon.ico`, `ai.txt`. |
 | `webd/home.mix` | The webd handler that serves `/` with security headers. |
 | `deploy.conf.example.mix` | Template for the local, untracked `deploy.conf.mix`. |
 
@@ -23,19 +32,33 @@ mix build.mix && mix serve.mix     # preview
 mix deploy.mix                     # publish
 ```
 
-Prices, plan sizes and the technology strip are data at the top of
-`build.mix`. The capacity calculator on the pricing page uses the same
-formula as the plans: $19/year base plus $20/year per resource unit.
+`mix lint build.mix` checks the entry script. The files it includes share its
+scope, so linting one of them alone reports the shared names as undefined;
+only a parse error there means anything.
 
-## Notes
+Prices and plan sizes are data in `lib/data.mix`, and `static/ai.txt` is the
+authority for every fact on the site. The capacity calculator on the pricing
+page uses the same formula as the plans: $19/year base plus $20/year per
+resource unit.
 
+## Conventions
+
+- **Red is a person, blue is the machine.** Red marks the phone number, a
+  human decision or the thing you press to reach someone. Blue marks software
+  and automation. Neither is decoration.
+- **Numbers are drawn to scale** wherever they are drawn at all.
+- **Paper and terminal artefacts keep their material in both themes**
+  (`.paper`, `.docket`, `.term` in `site.css`).
 - **No inline scripts or styles.** The home page is served with a strict
-  Content-Security-Policy (`script-src 'self'; style-src 'self'`), so
-  animation delays are classes and the theme is set by `theme.js`.
+  Content-Security-Policy (`script-src 'self'; style-src 'self'`). SVG
+  presentation attributes are fine, and scripts may set `el.style`.
+- **Everything reads without JavaScript** and holds still under
+  `prefers-reduced-motion`. `theme.js` adds `.js` to `<html>`; anything a
+  script reveals later must be visible by default.
 - **Assets live under `/rn/`**, not `/assets/`: the web server keeps its own
   shared files at `/assets/` and they take precedence.
-- Light and dark themes share one set of CSS custom properties; the toggle is
-  in the top right and the choice is kept in `localStorage`.
-- All motion is switched off under `prefers-reduced-motion`.
+- Light and dark themes share one set of CSS custom properties. The toggle is
+  in the top right and the choice is kept in `localStorage`; without
+  JavaScript the page follows the system setting.
 - The pre-2026-11 site (hand-written HTML with `base.css`/`site.css`) is in
   the git history.

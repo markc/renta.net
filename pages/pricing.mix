@@ -1,0 +1,97 @@
+-- /pricing/ (pre-redesign content, to be rebuilt)
+
+$head = page_head("Managed hosting plans", "The capacity you need. The care you expect.",
+  "Annual plans for managed Linux containers. Web, mail and DNS in one place, with updates, SSL, monitoring and backups handled for you.",
+  head_actions("#calculator", "Work out your capacity", $mail, "Ask a question"))
+$fit = tiles("grid4", map($plans, fn($p) = {ico: "server", title: $p.name, rate: "$" .. to_string($p.price) .. "<small> / year</small>", text: $p.fit}))
+$l_fit = lede("Which plan fits?", "The same stack at every size.", "Every container runs the same services. The only thing that changes between plans is capacity.")
+$l_calc = lede("Capacity calculator", "One base. One unit price.", "Every plan follows the same sum: a $19/year base plus $20/year for each resource unit. A unit is 1 vCPU, 1 GB of memory or 10 GB of NVMe storage. Move the sliders to see what your setup would cost.")
+$l_rates = lede("Add-ons and rates", "No tiers to decode.", "Grow one unit at a time, and pay by the hour only for work outside routine management.")
+$l_faq = lede("Questions", "A few useful details.", "If yours isn&rsquo;t here, call or email and ask.")
+$pfaq = faqs($faq_pricing)
+$body = <<EOF
+${head}
+<section class="section tight">
+<div class="wrap">
+${plan_html}
+${inc}
+<p class="note" data-reveal>Annual prices in AUD. Contact us to confirm your requirements, total cost and any migration work before ordering.</p>
+</div>
+</section>
+
+<section class="section alt" id="calculator">
+<div class="wrap">
+${l_calc}
+<div class="calc" data-reveal="scale">
+<div class="calc-controls">
+<div class="presets" role="group" aria-label="Start from a plan">
+<button type="button" data-set="1,1,10">Lite</button>
+<button type="button" data-set="2,2,20">Standard</button>
+<button type="button" data-set="3,4,40">Plus</button>
+<button type="button" data-set="4,8,80">Max</button>
+</div>
+<div class="slider"><label for="c-cpu">Processor <output id="o-cpu" for="c-cpu">2 vCPU</output></label><input type="range" id="c-cpu" min="1" max="8" step="1" value="2"><small>$20/year per vCPU</small></div>
+<div class="slider"><label for="c-ram">Memory <output id="o-ram" for="c-ram">2 GB</output></label><input type="range" id="c-ram" min="1" max="16" step="1" value="2"><small>$20/year per GB</small></div>
+<div class="slider"><label for="c-disk">NVMe storage <output id="o-disk" for="c-disk">20 GB</output></label><input type="range" id="c-disk" min="10" max="160" step="10" value="20"><small>$20/year per 10 GB</small></div>
+</div>
+<div class="calc-out">
+<span class="eyebrow">Your estimate</span>
+<div class="total">$<span id="o-total">139</span><small> / year</small></div>
+<div class="per">about $<span id="o-month">11.58</span> a month</div>
+<ul>
+<li><span>Base</span><span>$19</span></li>
+<li><span>Resource units</span><span><span id="o-units">6</span> &times; $20</span></li>
+</ul>
+<div class="units" aria-hidden="true"></div>
+<div class="unit-key" aria-hidden="true"><span><i class="c"></i> vCPU</span><span><i class="r"></i> memory</span><span><i></i> storage</span></div>
+<a class="btn mt" id="o-mail" href="${mail}">Enquire about this setup ${ico.arrow}</a>
+</div>
+</div>
+<p class="note" data-reveal>An estimate for a fully managed container in AUD. We&rsquo;ll confirm the total and any migration work before you order. Need more than the sliders allow? Ask us.</p>
+</div>
+</section>
+
+<section class="section">
+<div class="wrap">
+${l_fit}
+${fit}
+</div>
+</section>
+
+<section class="section alt">
+<div class="wrap">
+${l_rates}
+<div class="grid2" data-stagger>
+<div class="table-wrap"><table>
+<thead><tr><th>Add capacity</th><th>Per year</th></tr></thead>
+<tbody>
+<tr><td>+1 vCPU<small>For busier sites</small></td><td>$20</td></tr>
+<tr><td>+1 GB memory<small>For memory-hungry applications</small></td><td>$20</td></tr>
+<tr><td>+10 GB NVMe storage<small>For growing mail archives and databases</small></td><td>$20</td></tr>
+<tr><td>Bulk storage<small>For archives and backups</small></td><td>Ask us</td></tr>
+<tr><td>Dedicated IPv4<small>When a workload needs its own address</small></td><td>Ask us</td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table>
+<thead><tr><th>Support and development</th><th>Rate</th></tr></thead>
+<tbody>
+<tr><td>Routine management<small>Updates, SSL, monitoring, daily backups, email support</small></td><td>Included</td></tr>
+<tr><td>Hands-on support<small>Remote help over SSH or a call</small></td><td>$60/hour</td></tr>
+<tr><td>Linux consulting<small>Administration, security, networking</small></td><td>$60/hour</td></tr>
+<tr><td>AI-assisted development<small>Websites, applications, scripts, automation</small></td><td>$120/hour</td></tr>
+<tr><td>Managed VMs and existing servers<small>Debian VMs, or your BinaryLane, Vultr or DigitalOcean VPS</small></td><td>By quote</td></tr>
+</tbody></table></div>
+</div>
+</div>
+</section>
+
+<section class="section" id="faq">
+<div class="wrap">
+${l_faq}
+${pfaq}
+</div>
+</section>
+${cta}
+EOF
+write_page("/pricing/", {title: "Hosting Plans &amp; Pricing | RentaNet",
+  desc: "Managed Linux containers from $79/year. Four plans built from one formula: $19 base plus $20 per vCPU, GB of memory or 10 GB of NVMe. Work out your own capacity.",
+  body: $body, page: "pricing", legacy: true})
