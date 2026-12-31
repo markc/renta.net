@@ -1,100 +1,63 @@
--- The small red text check.
---
--- The site has one red, #e11d2e, in both themes. It clears 3:1 on every ground
--- but not 4.5:1 on navy, so red lettering is for large type only: 24px, or
--- 19px at weight 700 and up, at its smallest rendered size. Smaller text is
--- ink with a red mark beside it (a bar, a dot, an underline) or white on a red
--- chip. Icons and glyph marks may be red at any size.
---
--- This check keeps a pink for small text from creeping back: the build fails
--- if a rule sets `color: var(--red)` on a selector that is not listed here.
--- To add one, measure its smallest rendered size first, and say what it is.
+-- The brand red carries white button text, but fails AA for small letters
+-- on navy. Only the large, bold wordmark uses it for text. Links use the
+-- theme's own foreground, checked here against every shared surface.
 
-$red_ok = [
-  -- large type, shared
-  "h1.red", "h2.red", "h1 .red", "h2 .red",
-  ".logo b",                              -- 24px at 800; 21.6px on phones
-  ".js .nav > li > a[aria-current]",      -- compact menu: 22px at 700
-  -- icons and marks, shared
-  ".go svg", ".mast-btn:hover",
-  -- home
-  ".dir-go",                              -- arrow icon
-  ".dir-row:hover .dir-task", ".dir-row:focus-visible .dir-task",   -- 24px at 700 and up
-  ".cap-note svg",                        -- the hand-drawn arrow
-  ".ans p:has(> b)::before",              -- the large question mark
-  -- about
-  ".letter-body p:first-child::first-letter",   -- drop cap
-  ".reg-logo b",                          -- 24px at 800
-  -- services, pricing, email, development, linux: large type
-  ".directory h1", ".cutaway h3.red", ".symptoms b", ".formula strong", ".sum", ".quick", ".brace b",
-  ".to-address", ".direct .contact-tel", ".support dd", ".index h3:target",
-  -- and their icons and glyph marks
-  ".plans svg", "summary::after", "summary::marker"
-]
+fn red_channel($byte)
+  $v = $byte / 255
+  if $v <= 0.04045 then return $v / 12.92 end
+  return pow(($v + 0.055) / 1.055, 2.4)
+end
 
--- Pages whose owner has not yet reconciled its selectors with the list above.
--- A rule in one of these is reported, not failed. Empty this at the merge.
-$red_pending = []
+fn red_luminance($hex)
+  if len($hex) == 3 then $hex = re_replace($hex, "(.)", "$1$1") end
+  $rgb = bytes_from_hex($hex)
+  return 0.2126 * red_channel($rgb[0]) + 0.7152 * red_channel($rgb[1]) + 0.0722 * red_channel($rgb[2])
+end
+
+fn red_check_theme($selector, $body)
+  $values = {}
+  for $m in re_find($body, '--(link|page|page2|card)\s*:\s*#([a-fA-F0-9]{3}|[a-fA-F0-9]{6})\s*(;|$)')
+    $values[$m.groups[0]] = red_luminance($m.groups[1])
+  end
+  for $key in ["link", "page", "page2", "card"]
+    if $values[$key] == nil then
+      raise("RED_CHECK", $selector .. " needs a hex colour for --" .. $key)
+    end
+  end
+  for $ground in ["page", "page2", "card"]
+    $a = $values.link
+    $b = $values[$ground]
+    if (max($a, $b) + 0.05) / (min($a, $b) + 0.05) < 4.5 then
+      raise("RED_CHECK", $selector .. " --link falls below 4.5:1 on --" .. $ground)
+    end
+  end
+end
 
 fn red_check($root)
-  $files = [$root .. "/assets/site.css"]
-  for $f in sort(glob($root .. "/assets/pages/*.css"))
-    push($files, $f)
-  end
-  $bad = 0
-  $held = 0
-  for $f in $files
-    $name = strip_suffix(basename($f), ".css")
-    $pending = contains($red_pending, $name)
-    $css = re_replace(read_file($f), "(?s)/\\*.*?\\*/", "")
-    for $chunk in split($css, "}")
-      $parts = split($chunk, "{")
+  $site_css = $root .. "/assets/site.css"
+  $themes = [":root", ':root[data-theme="dark"]', ':root:not([data-theme])']
+  $checked = []
+  for $file in concat([$site_css], sort(glob($root .. "/assets/pages/*.css")))
+    $css = re_replace(read_file($file), '(?s)/\*.*?\*/', "")
+    for $rule in split($css, "}")
+      $parts = split($rule, "{")
       if len($parts) < 2 then continue end
+      $selector = trim($parts[len($parts) - 2])
       $body = $parts[len($parts) - 1]
-      if not re_match($body, "(^|[;\\s])color\\s*:\\s*var\\(--red") then continue end
-      for $sel in split($parts[len($parts) - 2], ",")
-        $sel = trim(re_replace($sel, "\\s+", " "))
-        if contains($red_ok, $sel) then continue end
-        if $pending then
-          print("red-check: pending  " .. $name .. ".css  " .. $sel)
-          $held = $held + 1
-        else
-          print("red-check: FAIL  " .. $name .. ".css  " .. $sel .. "  sets red lettering; see lib/redcheck.mix")
-          $bad = $bad + 1
-        end
+      if re_match($body, '--(link|page|page2|card)\s*:') then
+        red_check_theme($selector, $body)
+        if $file == $site_css then push($checked, $selector) end
+      end
+      -- Keep text on the palette. White text is used on solid red buttons.
+      for $m in re_find($body, '(?i)(^|;)\s*color\s*:\s*([^;!]+)')
+        $value = trim($m.groups[1])
+        if $selector == ".logo b" and $value == "var(--red)" then continue end
+        if contains(["var(--link)", "var(--ink)", "var(--ink2)", "var(--blue)", "var(--page)", "inherit", "#fff"], $value) then continue end
+        raise("RED_CHECK", basename($file) .. " " .. $selector .. " uses " .. $value .. " for text. Use --link for red lettering.")
       end
     end
   end
-  -- No second red anywhere: none of the reds the site used before may come
-  -- back, in a stylesheet or in a drawing built in pages/ or lib/. (Written
-  -- here without the hash, so this file does not find itself.)
-  $old = ["ba2534", "ff777e", "ff5263", "d3222f", "e23543", "d0021b", "dc1428",    -- text and accent reds
-    "e4404b", "f25560", "a81826", "8d1220", "b12331", "8d1826"]                    -- handset faces and shades
-  for $f in sort(glob($root .. "/pages/*.mix"))
-    push($files, $f)
-  end
-  for $f in sort(glob($root .. "/lib/*.mix"))
-    push($files, $f)
-  end
-  for $f in $files
-    $file = basename($f)
-    $name = strip_suffix(strip_suffix($file, ".css"), ".mix")
-    $pending = contains($red_pending, $name) and not contains($f, "/lib/")
-    for $m in re_find(read_file($f), "(?i)#(" .. join($old, "|") .. ")")
-      if $pending then
-        print("red-check: pending  " .. $file .. "  old red " .. $m.match)
-        $held = $held + 1
-      else
-        print("red-check: FAIL  " .. $file .. "  old red " .. $m.match)
-        $bad = $bad + 1
-      end
-    end
-  end
-  if $bad > 0 then
-    print("red-check: " .. to_string($bad) .. " problem(s)")
-    exit(1)
-  end
-  if $held > 0 then
-    print("red-check: " .. to_string($held) .. " rule(s) pending in pages not yet reconciled")
+  for $theme in $themes
+    if not contains($checked, $theme) then raise("RED_CHECK", "Missing colour scheme " .. $theme) end
   end
 end
