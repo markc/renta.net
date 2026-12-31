@@ -4,7 +4,6 @@
 (() => {
   'use strict';
   const root = document.documentElement;
-  window.rentanetReady = true;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
@@ -67,56 +66,10 @@
       root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
       try { localStorage.setItem('rentanet-theme', root.dataset.theme); } catch (e) { /* private mode */ }
       label();
-      dispatchEvent(new Event('themechange'));
     });
   }
 
-  /* ---------- [data-watch]: add .seen the first time it scrolls into view ----------
-     For things that draw, stamp, wipe, count, rise or fade in (see "motion" in
-     site.css). The finished state must be the default; only hide or move
-     things under `.js [data-watch]:not(.seen)`.
-     Anything already on screen, or above it, when the page loads gets .seen
-     and .now together: it is simply there, with no motion, so nothing in the
-     first view or at a deep link's target can arrive late.
-
-     data-watch="play" is the exception, for drawings only (never text, a
-     price or a control): it waits until it can be watched. It gets .seen when
-     half of it is in view, or half a screen of it when it is taller than the
-     screen, and that includes straight after load, so a drawing that
-     straddles the bottom of the first screen plays when the reader reaches
-     it and not before. It gets .now only if it is wholly above the screen at
-     load (a deep link further down), or for printing. */
-  const watched = $$('[data-watch]');
-  if (watched.length) {
-    const seeAll = () => watched.forEach((el) => el.classList.add('seen', 'now'));
-    if (!('IntersectionObserver' in window)) seeAll();
-    else {
-      const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-        /* a tenth of it in view, or any of it when it is too tall for that */
-        if (!e.isIntersecting || (e.intersectionRatio < 0.1 && e.boundingClientRect.height < innerHeight * 4)) return;
-        e.target.classList.add('seen');
-        io.unobserve(e.target);
-      }), { rootMargin: '0px 0px -12% 0px', threshold: [0, 0.1] });
-      const steps = [];
-      for (let i = 0; i <= 40; i += 1) steps.push(i / 40);
-      const playIo = new IntersectionObserver((entries) => entries.forEach((e) => {
-        const need = Math.min(e.boundingClientRect.height, innerHeight) / 2;
-        if (!e.isIntersecting || e.intersectionRect.height < need - 1) return;
-        e.target.classList.add('seen');
-        playIo.unobserve(e.target);
-      }), { threshold: steps });
-      watched.forEach((el) => {
-        const box = el.getBoundingClientRect();
-        if (el.getAttribute('data-watch') === 'play') {
-          if (box.bottom <= 0) el.classList.add('seen', 'now');
-          else playIo.observe(el);
-        } else if (box.top < innerHeight) el.classList.add('seen', 'now');
-        else io.observe(el);
-      });
-    }
-    /* printing shows every part, whether or not it was scrolled to */
-    addEventListener('beforeprint', seeAll);
-  }
+  root.classList.add('js');
 
   /* ---------- printing: every answer open ---------- */
   let shut = [];
@@ -129,40 +82,27 @@
     shut = [];
   });
 
-  /* ---------- .fonts-ok: the display face has really loaded ----------
-     For drawings laid over type and measured from Manrope (the lead through
-     the 8 on About). Without this class they stay hidden and the type is plain. */
-  if (document.fonts && document.fonts.load) {
-    document.fonts.load('800 1em Manrope').then((faces) => {
-      if (faces.length) root.classList.add('fonts-ok');
-    }).catch(() => {});
-  }
-
   /* ---------- the day in AEST ----------
      AEST is UTC+10 all year, so no time zone database and no place name is
      needed. The wording stays within the published hours. */
   const clock = (h, m) => `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')}${h < 12 ? 'am' : 'pm'}`;
   const hour = (d) => `${((d.getHours() + 11) % 12) + 1}${d.getMinutes() ? ':' + String(d.getMinutes()).padStart(2, '0') : ''}${d.getHours() < 12 ? 'am' : 'pm'}`;
-  $$('[data-daybar]').forEach((bar) => {
-    const mark = $('.daybar-now', bar), say = $('[data-daybar-now]', bar), local = $('[data-daybar-local]', bar);
-    /* The hours are already printed beside the contact details, so with
-       scripts on the fixed sentence gives way to the time and the answer. */
-    const fixed = $('[data-daybar-static]', bar);
-    if (fixed) fixed.hidden = true;
+  const status = $('.phone-status');
+  if (status) {
     const tick = () => {
-      const t = new Date(Date.now() + 10 * 3600e3);
-      const h = t.getUTCHours(), m = t.getUTCMinutes();
-      mark.hidden = false;
-      mark.style.left = `${(((h * 60 + m) / 1440) * 100).toFixed(2)}%`;
-      say.textContent = `${clock(h, m)} AEST \u00b7 ${h >= 10 && h < 18 ? 'Inside' : 'Outside'} phone hours.`;
+      const now = new Date();
+      const t = new Date(now.getTime() + 10 * 3600e3);
+      const h = t.getUTCHours();
+      let text = clock(h, t.getUTCMinutes()) + ' AEST · ' +
+        (h >= 10 && h < 18 ? 'Open now.' : 'Outside phone hours.');
+      if (now.getTimezoneOffset() !== -600) {
+        const open = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+        const close = new Date(open.getTime() + 8 * 3600e3);
+        text += ' On your clock, phone hours are ' + hour(open) + ' to ' + hour(close) + '.';
+      }
+      status.textContent = text;
     };
     tick();
     setInterval(tick, 30000);
-    const d = new Date();
-    if (d.getTimezoneOffset() !== -600) {
-      const open = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 0, 0));
-      const shut = new Date(open.getTime() + 8 * 3600e3);
-      local.textContent = `On your clock, phone hours are ${hour(open)} to ${hour(shut)}.`;
-    }
-  });
+  }
 })();

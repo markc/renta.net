@@ -1,194 +1,33 @@
--- Support line, bench and desktop tour.
-$linux_coil = cord_coil({axis:[76,266,110,266,190,266,236,266], turns:7, r0:23, r1:14})
-$linux_receiver = hs_place(hs_receiver("linux-hs"), {x:223,y:114,scale:.82,rot:-17})
--- The lead leaves the coil, crosses into a terminal window and becomes the
--- prompt. The cursor after it is the machine's, so it is blue.
-$linux_wire = cord_run("M58 184Q11 243 76 243")
-$linux_prompt = cord_run("M236 252C266 252 262 228 292 228L352 263L292 298")
--- The handset takes its own id prefix: hs_defs("linux") would define a second
--- "linux-hatch" beside the bench pattern below.
-$linux_defs = hs_defs("linux-hs")
-$linux_art = <<EOF
-<svg viewBox="0 0 500 345" aria-hidden="true">
-${linux_defs}
-<rect class="dw-shadow" x="261" y="191" width="232" height="146" rx="9"/>
-<rect class="linux-term" x="254" y="184" width="232" height="146" rx="9"/>
-<path class="linux-term-bar" d="M254 205H486M268 195h1M279 195h1M290 195h1"/>
-<rect class="linux-cursor" x="374" y="270" width="46" height="30" rx="2"/>
-${linux_wire}<g class="linux-prompt">${linux_prompt}</g>${linux_coil.svg}${linux_receiver}
-</svg>
-EOF
-$linux_servers = <<EOF
-<svg viewBox="0 0 600 300" class="bench" aria-hidden="true">
-<defs>
-<pattern id="linux-grille" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.7" fill="var(--blue)" stroke="none"/></pattern>
-<pattern id="linux-hatch" width="7" height="7" patternTransform="rotate(38)" patternUnits="userSpaceOnUse"><path d="M1 0V7" stroke="var(--blue)" stroke-width="2"/></pattern>
-<g id="linux-bay">
-<path d="M0 0H173V31H0Z"/>
-<path d="M11 8H59V23H11ZM70 8H118V23H70Z" fill="url(#linux-grille)" stroke-width="1.5"/>
-<circle cx="153" cy="16" r="5" fill="var(--blue)"/>
-<path d="M130 11v9m7-9v9" stroke-width="2"/></g>
-<g id="linux-node">
-<path d="M0 0L35-23H208V8L173 31H0Z"/>
-<path d="M173 0l35-23V8L173 31Z" fill="url(#linux-hatch)"/>
-<use href="#linux-bay"/></g>
-<g id="linux-label"><circle r="20" stroke="var(--page)" fill="var(--blue)"/></g>
-</defs>
-<path data-watch d="M16 269L74 238H600V269Z" stroke="none" fill="url(#linux-hatch)"/>
-<path d="M0 270H600"/>
-<path d="M54 250V74L106 42H232V218L180 250Z"/>
-<path d="M54 74H180L232 42M180 74V250"/>
-<path d="M188 83L224 60V206L188 228Z" fill="url(#linux-hatch)" stroke-width="1.5"/>
-<path d="M64 86H168V119H64Z" fill="var(--blue)"/>
-<path d="M73 96h64m-64 10h38" stroke="var(--page)"/>
-<circle cx="154" cy="102" r="5" stroke="var(--page)" fill="none"/>
-<path d="M65 130H168V237H65Z" fill="url(#linux-grille)"/>
-<g fill="none" stroke-width="2"><circle cx="116" cy="183" r="44"/><circle cx="116" cy="183" r="34"/><circle cx="116" cy="183" r="23"/><path d="M78 145l76 76m0-76-76 76"/></g>
-<circle cx="116" cy="183" r="11" fill="var(--blue)"/>
-<use href="#linux-node" x="300" y="219"/><use href="#linux-node" x="300" y="178"/><use href="#linux-node" x="300" y="137"/>
-<path d="M308 135V95l35-23h160v39l-34 24Z" fill="var(--page)"/>
-<path d="M308 95H469L503 72M469 95V135"/>
-<path d="M322 108h34v13h-34zm47 0h34v13h-34zm47 0h34v13h-34z" fill="var(--blue)"/>
-<path pathLength="100" d="M232 175C295 175 221 257 298 257H519Q543 257 543 230T570 204H600" stroke="var(--blue)" stroke-width="5" fill="none"/>
-<path d="M88 40V20H42M376 72V32H421" fill="none"/>
-<use href="#linux-label" x="36" y="22"/><use href="#linux-label" x="429" y="32"/>
-<text x="36" y="30">1</text><text x="429" y="40">2</text>
-</svg>
-EOF
-$linux_desks = <<EOF
-<svg viewBox="0 0 600 300" class="bench" aria-hidden="true">
-<defs>
-<g id="linux-port"><path d="M0 0H20V14H0Z" fill="var(--ink)"/><path d="M4 2v5m6-5v5m6-5v5" stroke-width="2" stroke="var(--page)"/></g>
-</defs>
-<path data-watch d="M0 238H520L586 269H0Z" stroke="none" fill="url(#linux-hatch)"/>
-<path d="M0 270H600"/>
-<path class="inlet" pathLength="100" d="M0 204H85" stroke="var(--blue)" stroke-width="5" fill="none"/>
-<path class="monitor" pathLength="100" d="M231 180C281 180 220 240 385 240" stroke="var(--blue)" stroke-width="5" fill="none"/>
-<path d="M44 212L86 175H258V214L216 250H44Z"/>
-<path d="M44 212H216L258 175M216 212V250L258 214V175Z" fill="url(#linux-hatch)"/>
-<use href="#linux-port" x="54" y="225"/><use href="#linux-port" x="82" y="225"/><use href="#linux-port" x="110" y="225"/><use href="#linux-port" x="138" y="225"/>
-<circle cx="190" cy="232" r="6" fill="var(--blue)"/>
-<path class="patch" pathLength="100" d="M78 232C61 232 46 261 91 261H170Q213 261 213 232H196" stroke="var(--blue)" stroke-width="4" fill="none"/>
-<path d="M393 180v40l-40 10H490l-39-10V180Z"/>
-<rect x="291" y="43" width="262" height="160" rx="9"/>
-<path d="M303 55H541V184H303Z" fill="var(--page)"/>
-<path d="M303 161L395 95 467 147 507 118 541 148V184H303Z" fill="url(#linux-hatch)" stroke="var(--blue)"/>
-<circle cx="489" cy="87" r="17" fill="var(--blue)" stroke="none"/>
-<rect x="323" y="76" width="117" height="82" rx="4"/>
-<path d="M323 94H440M338 108l10 9-10 9m15 0h17" fill="none"/>
-<path d="M322 237H495L520 261H300Z"/>
-<path d="M318 247H499M310 254H507" stroke="var(--blue)" stroke-dasharray="9 3" stroke-width="4"/>
-<path d="M540 256Q538 225 559 235Q591 261 540 256Z"/>
-<path d="M121 174V112H84M400 42V22H359" fill="none"/>
-<use href="#linux-label" x="70" y="112"/><use href="#linux-label" x="342" y="22"/>
-<text x="70" y="120">3</text><text x="342" y="30">4</text>
-</svg>
-EOF
-$linux_tour = <<EOF
-<svg viewBox="0 0 720 450" class="bench tour" aria-hidden="true">
-<defs>
-<linearGradient id="linux-sky" x2="0" y2="1"><stop stop-color="var(--blue)" stop-opacity=".72"/><stop offset="1" stop-color="var(--page)"/></linearGradient>
-<g id="linux-folder"><path d="M0 0H20L29 8H57V44H0Z" fill="var(--page2)"/><path d="M0 14H61L56 45H0Z" fill="var(--blue)"/><path d="M7 52H49" stroke-width="2"/></g>
-</defs>
-<rect x="5" y="5" width="710" height="440" rx="18"/>
-<path d="M20 20H700V429H20Z" fill="url(#linux-sky)"/>
-<circle cx="582" cy="116" r="55" stroke="none"/>
-<path d="M20 196Q135 84 248 186T479 206Q605 99 700 169V410H20Z" fill="var(--page)" stroke="none"/>
-<path d="M20 240Q101 171 267 238T565 226Q642 175 700 186V410H20Z" fill="var(--blue)" opacity=".6" stroke="none"/>
-<path d="M20 328Q135 201 330 292T700 232V410H20Z" fill="var(--blue)" stroke="none"/>
-<path d="M20 334C215 247 450 454 700 269V410H20Z" fill="url(#linux-hatch)" stroke="var(--page)" stroke-width="2"/>
-<rect x="115" y="86" width="382" height="229" rx="9" fill="var(--hard)" opacity=".35"/>
-<rect x="106" y="77" width="382" height="229" rx="9"/>
-<path d="M106 112H488M191 112V306M119 95h18m8 0h15M455 86l16 16m0-16-16 16"/>
-<path d="M120 140h53m-53 18h39m-39 18h47m-47 18h53" stroke-width="5" stroke="var(--blue)"/>
-<use href="#linux-folder" x="213" y="134"/><use href="#linux-folder" x="305" y="134"/><use href="#linux-folder" x="397" y="134"/>
-<use href="#linux-folder" x="213" y="222"/><use href="#linux-folder" x="305" y="222"/>
-<path d="M408 218h30l11 12v39h-41Z"/><path d="M415 240h25m-25 8h18"/>
-<rect x="30" y="368" width="660" height="51" rx="8"/>
-<path d="M46 381l13 13-13 13m12-26 13 13-13 13" stroke="var(--blue)" stroke-width="5" fill="none"/>
-<use href="#linux-folder" transform="translate(96 380) scale(.54)"/>
-<circle cx="164" cy="394" r="15" fill="var(--blue)"/><path d="M197 382h25v25h-25Z"/>
-<path d="M579 388q13-15 26 0m-21 6q8-9 16 0m-10 6h4m30-14h33v16h-33zm36 5v6" fill="none"/>
-<path d="M60 370V322H84M488 130H544M633 368V319H608" fill="none" stroke="var(--ink)" stroke-width="4"/>
-<use href="#linux-label" x="93" y="322"/><use href="#linux-label" x="554" y="130"/><use href="#linux-label" x="596" y="319"/>
-<text x="93" y="330">1</text><text x="554" y="138">2</text><text x="596" y="327">3</text>
-</svg>
-EOF
--- Each step has its own drawing, so the guide needs no script to follow.
-fn linux_step($id, $title, $art, $tasks)
+fn linux_step($id, $title, $tasks)
   $linux_tasks = join(map($tasks, fn($item) = "<label><input type=\"checkbox\"><span>" .. $item .. "</span></label>"), "")
   $linux_step_html = <<EOF
 <li id="${id}">
-<svg viewBox="0 0 240 160" class="bench step" aria-hidden="true">${art}</svg>
 <h3>${title}</h3><div>${linux_tasks}</div>
 </li>
 EOF
   return $linux_step_html
 end
 
-$linux_iso = <<EOF
-<rect x="16" y="18" width="170" height="119" rx="9"/>
-<path d="M16 43H186M27 30h6m5 0h6m5 0h6M40 68h77M40 82h53"/>
-<path d="M39 96h81v25H39Z" fill="var(--blue)"/>
-<path d="M77 99v17m-9-10 9 10 9-10" stroke="var(--page)" fill="none"/>
-<path d="M146 59h54l22 22v72h-76ZM200 59v22h22"/>
-<circle cx="184" cy="114" r="27" fill="url(#linux-hatch)"/><circle cx="184" cy="114" r="9"/>
-EOF
-$linux_usb = <<EOF
-<g transform="rotate(-22 120 75)">
-<path d="M28 52H101V100H28Z"/>
-<path d="M40 61h14v10H40Zm0 20h14v10H40Z" fill="var(--ink)"/>
-<rect x="80" y="40" width="137" height="72" rx="22" fill="var(--blue)"/>
-<path d="M101 51V101M113 76h59M143 76l12-13h14M132 76l12 13h15" stroke="var(--page)" fill="none"/>
-<circle cx="176" cy="76" r="5" stroke="var(--page)"/>
-<path d="M195 66v20" stroke-width="7" stroke-linecap="round"/>
-</g>
-<rect x="41" y="139" width="158" height="12" rx="6"/><path d="M48 145H148" stroke-width="7" stroke="var(--blue)"/>
-EOF
-$linux_boot = <<EOF
-<rect x="12" y="9" width="216" height="140" rx="8"/>
-<path d="M28 28H133M28 43H184M28 116H117M28 130H91" stroke-width="5"/>
-<path d="M12 56H228V99H12Z" fill="var(--blue)"/>
-<path d="M35 69l10 9-10 9" stroke="var(--page)" fill="none"/>
-<text x="120" y="85">USB</text>
-EOF
-$linux_disk = <<EOF
-<path d="M24 37L55 10H211V118L182 146H24Z"/>
-<path d="M24 37H182V146M182 37L211 10M182 146V37L211 10V118Z" fill="url(#linux-hatch)"/>
-<circle cx="85" cy="91" r="47" fill="var(--blue)"/><circle cx="85" cy="91" r="34" fill="none" stroke="var(--page)"/>
-<circle cx="85" cy="91" r="12"/><path d="M158 126L105 83 148 111Z"/>
-<circle cx="151" cy="121" r="10"/><path d="M35 48h6m116 0h8M35 135h6"/>
-<path d="M181 57l47 78H134Z" fill="var(--red-solid)"/><path d="M181 85V110m0 6v7" stroke="white" stroke-width="7"/>
-EOF
-$linux_start = <<EOF
-<rect x="16" y="10" width="211" height="133" rx="8"/>
-<path d="M16 107l74-50 68 35 69-48V117H16Z" fill="url(#linux-hatch)"/>
-<path d="M16 117H227M67 130h22m9 0h17m80 0h17"/>
-<rect x="26" y="36" width="102" height="81" rx="5"/>
-<path d="M40 54h66m-66 14h43m-43 14h52m-52 14h31" stroke="var(--blue)" stroke-width="5"/>
-<circle cx="37" cy="129" r="10" fill="var(--blue)"/>
-<path d="M45 128l36 7-10 8 5 12H60l-4-12Z" fill="var(--red)"/>
-EOF
-$linux_steps = linux_step("download", "Download CachyOS", $linux_iso, [
+$linux_steps = linux_step("download", "Download CachyOS", [
   "Go to <a href=\"https://cachyos.org\">cachyos.org</a> and choose Download. Choose the desktop image for your PC.",
   "Save the .iso file somewhere easy to find. You’ll select KDE Plasma during installation."
 ])
-$linux_steps = $linux_steps .. linux_step("write-usb", "Create a bootable USB", $linux_usb, [
+$linux_steps = $linux_steps .. linux_step("write-usb", "Create a bootable USB", [
   "Open a USB writer such as Rufus on Windows or balenaEtcher on a Mac.",
   "Plug in your USB stick. Select the CachyOS .iso and check the USB name and capacity.",
   "<b>Writing erases the selected USB.</b> Copy anything you need off it first. Start writing and wait until it finishes."
 ])
-$linux_steps = $linux_steps .. linux_step("boot", "Boot from the USB", $linux_boot, [
+$linux_steps = $linux_steps .. linux_step("boot", "Boot from the USB", [
   "Leave the USB plugged in and restart. Tap the boot menu key as the computer starts. Try F12, F2 or Del, depending on the machine.",
   "Choose the USB drive. Wait for CachyOS to load, then connect to the internet."
 ])
-$linux_steps = $linux_steps .. linux_step("erase", "Install CachyOS", $linux_disk, [
+$linux_steps = $linux_steps .. linux_step("erase", "Install CachyOS", [
   "Launch the installer. Choose your language, location and keyboard.",
   "<strong>Check the target drive. If unsure, stop and call " .. tel_link("") .. ".</strong> Choose <b>Erase disk</b> only to replace Windows and remove everything on that disk.",
   "Choose KDE Plasma, then set your username and password. Read the summary and check the disk again before confirming.",
   "Allow about 10 to 20 minutes for installation. Restart and remove the USB when prompted."
 ])
-$linux_steps = $linux_steps .. linux_step("login", "Start your desktop", $linux_start, [
+$linux_steps = $linux_steps .. linux_step("login", "Start your desktop", [
   "Log in with the password you created. Open the application launcher at the bottom left.",
   "Use Dolphin to find your files and Firefox to browse the web. Use the software manager to install any apps you need."
 ])
@@ -196,29 +35,28 @@ $linux_steps = $linux_steps .. linux_step("login", "Start your desktop", $linux_
 $linux_tel = tel_link("contact-tel")
 $linux_mail = mail_link("contact-mail", "Linux support")
 $linux_contact = contact_links("Linux support")
-$linux_day = daybar()
+$linux_day = phone_status()
 $linux_body = <<EOF
 <div class="wrap">
 <header class="direct">
-<div><h1>Linux support</h1>${linux_tel}
-<p class="mono">${hours}</p>
-<p>Quick questions are free by phone or email. Hands-on help and Linux consulting are $60/hour.</p>
+<div><h1>Linux support</h1><p>${linux_tel} · ${hours}</p>
+<p>Quick questions are free by phone or email. Hands-on help and Linux consulting are <span class="nowrap">$60/hour</span>.</p>
 <p><a class="btn red" href="${mail}?subject=Linux%20support">Email for support ${ico.arrow}</a></p></div>
-${linux_art}
+
 <nav aria-label="Linux desktop"><b>28+ years of Linux experience</b><a class="go" href="#cachyos">CachyOS tour ${ico.arrow}</a><a class="go" href="#install">Install guide ${ico.arrow}</a></nav>
 </header>
-<section class="systems">
+<section>
 <h2>Examples of systems we support</h2>
 <div class="panorama">
-<div>${linux_servers}
+<div>
 <ol><li><b>Server administration</b>Debian, Ubuntu, Alpine and Rocky Linux. We set up servers and look after security, certificates, backups and monitoring.</li>
 <li><b>Proxmox clusters</b>Virtual machines, containers, migration and high availability planning. We can manage an existing cluster.</li></ol></div>
-<div>${linux_desks}
+<div>
 <ol start="3"><li><b>Mail and networking</b>Delivery problems, authentication, DNS, WireGuard VPNs, IPv4 and IPv6.</li>
 <li><b>Linux desktops</b>Help with <a href="#install">installing CachyOS</a>, getting to know KDE Plasma and maintaining your desktop.</li></ol></div>
 </div></section>
 <section id="tools">
-<div><h2 data-watch="rise">Software index</h2>
+<div><h2>Software index</h2>
 <nav aria-label="Software"><a href="#web">Web</a> / <a href="#data">Data</a> / <a href="#mail">Mail</a> / <a href="#network">Network</a></nav></div>
 <div class="index">
 <div><h3 id="web">Web</h3><dl>
@@ -247,7 +85,6 @@ ${linux_art}
 <h2>CachyOS with KDE Plasma</h2>
 <p>Moving from Windows? We recommend <a href="https://cachyos.org">CachyOS</a>, a Linux distribution based on Arch, with the <a href="https://kde.org/plasma-desktop">KDE Plasma</a> desktop.</p>
 <div class="desktop">
-<figure data-watch="fade">${linux_tour}<figcaption class="mono">Illustrated desktop example</figcaption></figure>
 <ol><li><b>Application launcher</b>Open programs from the bottom left, like the Windows Start menu.</li>
 <li><b>Dolphin</b>Browse folders and move files, much as you would in File Explorer.</li>
 <li><b>System tray</b>Find network and sound controls at the other end of the taskbar.</li></ol></div>
@@ -257,7 +94,7 @@ ${linux_art}
 <p>With ZFS, a snapshot can take you back to an earlier state after a troublesome update. A snapshot on the same drive won’t help if the drive fails. Keep a separate backup.</p></div>
 </div></section>
 <div class="wrap">
-<section class="switch"><h2 data-watch="rise">Is the switch a good fit?</h2>
+<section class="switch"><h2>Is the switch a good fit?</h2>
 <dl>
 <dt>Free to use, with no licence fee</dt><dd>Which Windows apps do you rely on? Can you open your files in a Linux alternative?</dd>
 <dt>Open source and customisable</dt><dd>How do you prefer to organise windows, menus and shortcuts?</dd>
@@ -274,9 +111,9 @@ ${linux_art}
 <ol>${linux_steps}</ol></div>
 <p>For help with any step, call ${linux_tel}.</p>
 </section>
-<section class="support"><h2 data-watch="fade">Support options</h2>
+<section><h2>Support options</h2>
 <p>We agree on scope and cost before we start.</p>
-<dl><dt>Quick questions by phone or email</dt><dd>Free</dd>
+<dl class="rates"><dt>Quick questions by phone or email</dt><dd>Free</dd>
 <dt>Hands-on help over SSH or a call, and Linux consulting</dt><dd>$60/hour</dd>
 <dt><a href="/development/">AI-assisted development</a> for scripts, applications and automation</dt><dd>$120/hour</dd></dl>
 </section>
@@ -286,7 +123,7 @@ ${linux_art}
 <details><summary>When can I contact you?</summary><p>${hours}. Call ${linux_tel} or email ${linux_mail}.</p></details>
 <details><summary>Can you take over a server someone else set up?</summary><p>Yes. We can manage a Debian VM, existing VPS or Proxmox cluster by arrangement. We’ll look at the setup and explain what we find.</p></details></div>
 </section>
-<section class="prepare"><h2 data-watch="rise">Which system?<br>What changed?<br>What did the message say?</h2>
+<section><h2>Which system? What changed? What did the message say?</h2>
 <p>Leave out private details and keep passwords out of email.</p>
 ${linux_contact}${linux_day}</section></div>
 EOF

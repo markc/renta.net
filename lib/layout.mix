@@ -30,6 +30,7 @@ fn nav_html($path)
   $c_linux = current($path, "/linux/")
   $c_price = current($path, "/pricing/")
   $c_about = current($path, "/about/")
+  $nav_phone = if $path == "/" then "<li class=\"nav-contact\"><a href=\"" .. $tel .. "\">Call " .. $phone .. "</a></li>" else "" end
   $h = <<EOF
 <ul class="nav">
 <li><a href="/"${c_home}>Home</a></li>
@@ -44,7 +45,8 @@ fn nav_html($path)
 <li><a href="/pricing/"${c_price}>Pricing</a></li>
 <li><a href="/about/"${c_about}>About</a></li>
 <li><a class="ext" href="https://my.spiderweb.com.au" target="_blank" rel="noopener">Client portal ${ico.ext}</a></li>
-<li class="nav-mail"><a href="${mail}">Email admin@renta.net</a></li>
+${nav_phone}
+<li class="nav-contact"><a href="${mail}">Email admin@renta.net</a></li>
 </ul>
 EOF
   return $h
@@ -56,6 +58,8 @@ fn layout($o)
   $desc = html_escape($o.desc)
   $extra = $o.head ?? ""
   $page = $o.page ?? ""
+  $status = if $page == "home" then phone_status() else "" end
+  $brand = if $page == "home" then "Independent. Australian owned and operated since 1998. 28+ years of Linux experience." else "Independent Australian hosting. Experienced people. Personal service. Since 1998." end
   $css = "<link rel=\"stylesheet\" href=\"/rn/site.css?v=" .. asset_v("site.css") .. "\">"
   $js = "<script defer src=\"/rn/site.js?v=" .. asset_v("site.js") .. "\"></script>"
   if $page != "" and is_file($root .. "/assets/pages/" .. $page .. ".css") then
@@ -113,7 +117,7 @@ ${o.body}
 <div class="foot-grid">
 <div class="foot-brand">
 <a class="logo" href="/">${ico.logo}<span>Renta<b>NET</b></span></a>
-<p>Independent Australian hosting. Experienced people. Personal service. Since 1998.</p>
+<p>${brand}</p>
 </div>
 <div>
 <h2>Explore</h2>
@@ -142,6 +146,7 @@ ${o.body}
 <li><a href="${mail}">admin@renta.net</a></li>
 <li>10am &ndash; 6pm AEST, 7 days</li>
 </ul>
+${status}
 </div>
 </div>
 <div class="foot-base">

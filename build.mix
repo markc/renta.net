@@ -3,7 +3,7 @@
 -- Static site generator for renta.net.
 --   mix build.mix          writes ./dist
 --
--- lib/      shared data, drawing parts and the page frame
+-- lib/      shared data, components and the page frame
 -- pages/    one file per page; each ends with write_page(...)
 -- assets/   site.css, site.js, theme.js and fonts, published under /rn/
 --           (webd serves its own shared files at /assets/). A page's own
@@ -30,7 +30,6 @@ $urls = []
 
 include "lib/icons.mix"
 include "lib/data.mix"
-include "lib/handset.mix"
 include "lib/layout.mix"
 include "lib/parts.mix"
 include "lib/redcheck.mix"
