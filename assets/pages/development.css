@@ -4,7 +4,7 @@ main h3, .conversation b { display: block; margin-bottom: .35rem; }
 .conversation { background: var(--page2); }
 .conversation ol { list-style: decimal; padding-left: 1.25rem; }
 .conversation li::marker { font-weight: 700; }
-.code { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem var(--gap); align-items: start; }
+.code { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto 1fr; gap: 1rem var(--gap); align-items: start; }
 .code h2 { grid-column: 1 / -1; margin-bottom: 0; }
 .code > div { grid-row: span 3; }
 .code .sample { margin-bottom: 1rem; }
