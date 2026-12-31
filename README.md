@@ -29,7 +29,7 @@ Prefix page-specific names with the page name.
 | `pages/<name>.mix` | Page markup and its `write_page()` call. |
 | `assets/` | Shared CSS, theme and navigation scripts and local fonts. Published under `/rn/`. |
 | `assets/pages/` | Stylesheets named after each page. Only Pricing and Linux have extra scripts. |
-| `static/` | Copied to the web root, including `favicon.ico` and `ai.txt`. |
+| `static/` | Copied to the web root, including the icons and `ai.txt`. `favicon.ico` (16, 32 and 48 px) is drawn from `favicon.svg`, a heavier cut of the logo. |
 | `serve.mix` | Local preview server for `dist/`. |
 | `webd/home.mix` | Serves `/` with security headers. |
 | `deploy.mix` | Publishing runs a build, syncs the files, refreshes the home handler and purges the CDN. |
@@ -59,7 +59,9 @@ Prefix page-specific names with the page name.
   `--page`, `--page2` and `--card` in each theme. Keep the brand red
   `#e11d2e` for fills with white text, the logo mark and the large bold
   wordmark. Use shared colour properties for other text.
-- All sections render on load. No scroll triggers or decorative motion.
+- All sections render on load. No scroll triggers. The one animation is the
+  masthead logo: every 20 seconds a signal runs round the triangle for about
+  two seconds. It is off under `prefers-reduced-motion`.
   The compact menu, current phone status, calculator controls and print
   button enhance the HTML. Without scripts, navigation, hours, the Standard
   estimate and the install checklist remain available.

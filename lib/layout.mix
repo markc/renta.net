@@ -69,6 +69,7 @@ fn layout($o)
     $js = $js .. "\n<script defer src=\"/rn/pages/" .. $page .. ".js?v=" .. asset_v("pages/" .. $page .. ".js") .. "\"></script>"
   end
   $vth = asset_v("theme.js")
+  $vico = asset_v("../static/favicon.svg")
   $h = <<EOF
 <!doctype html>
 <html lang="en-AU">
@@ -84,7 +85,9 @@ fn layout($o)
 <link rel="preload" href="/rn/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/rn/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
 ${css}
-<link rel="icon" href="/favicon.ico">
+<link rel="icon" href="/favicon.ico?v=${vico}" sizes="32x32">
+<link rel="icon" href="/favicon.svg?v=${vico}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=${vico}">
 <link rel="prefetch" href="/ai.txt">
 <meta property="og:site_name" content="RentaNet">
 <meta property="og:type" content="website">
