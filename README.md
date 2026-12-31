@@ -49,6 +49,11 @@ Prefix page-specific names with the page name.
 
 ## Conventions
 
+- **The design is settled (31 December 2026).** Update facts and wording as
+  needed, but ask the owner before changing the look, layout or motion. The
+  approved version is tag `approved-2026-12-31`; the one before it is
+  `before-calmer-site`.
+
 - `static/ai.txt` is the authority for facts. Both plan comparisons use
   `lib/data.mix`. The calculator uses the same annual price in AUD, a $19
   base plus $20 per resource unit.
